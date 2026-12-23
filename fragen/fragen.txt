@@ -1,0 +1,877 @@
+; Fragenkatalog "Fahrschule" - eigene, neu geschriebene Uebungsfragen
+; (kein amtlicher Fragenkatalog). Rechtsstand: Deutschland, Dezember 2026.
+;
+; Aufbau:  # Thema
+;          ? Punkte Bild Frage      (Bild "-" = ohne Bild)
+;          + richtige Antwort
+;          - falsche Antwort
+;          ! Erklaerung
+; Bilder:  Z1.. Verkehrszeichen, T50 Tempolimit, A1-A4 Ampel, W1-W3 Lampen,
+;          K.... Kreuzung: ich, von rechts, entgegen, von links (g/l/r/-), Regel
+
+# Gefahren erkennen
+? 4 - Ein Ball rollt zwischen geparkten Autos auf die Straße. Wie reagieren Sie?
++ Sofort bremsen und bremsbereit bleiben
++ Damit rechnen, dass ein Kind hinterherläuft
+- Hupen und mit gleichem Tempo weiterfahren
+! Wo ein Ball ist, ist oft auch ein Kind. Kinder achten beim Spielen nicht auf den Verkehr.
+? 4 - Eine ältere Frau steht unschlüssig am Straßenrand. Was ist klug?
++ Tempo verringern und sie im Auge behalten
+- Kurz aufblenden, damit sie stehen bleibt
+- Schnell vorbeifahren, bevor sie losgeht
+! Ältere Menschen schätzen Tempo und Entfernung manchmal falsch ein. Geben Sie ihnen Zeit.
+? 4 - Sie fahren an einer langen Reihe parkender Autos vorbei. Welche Gefahren lauern hier?
++ Eine Autotür kann plötzlich aufgehen
++ Jemand tritt zwischen den Autos hervor
++ Ein Auto kann ohne Blinken ausparken
+- Keine, parkende Autos bewegen sich nicht
+! Halten Sie genug Seitenabstand und achten Sie auf Personen in den Autos, Räder und Rücklichter.
+? 3 - Nach Tagen ohne Regen beginnt es leicht zu nieseln. Warum ist die Straße jetzt besonders glatt?
++ Staub, Öl und Wasser bilden einen Schmierfilm
+- Weil Regentropfen auf Asphalt gefrieren
+- Weil Reifen bei Nässe härter werden
+! Erst kräftiger Regen wäscht den Schmierfilm weg. Bis dahin hilft nur: runter vom Gas.
+? 4 - Woran können Sie Aquaplaning erkennen?
++ Die Lenkung fühlt sich plötzlich ganz leicht an
++ Die Motordrehzahl kann ohne Gasgeben ansteigen
+- Das Auto zieht kräftiger als sonst
+! Die Reifen schwimmen auf dem Wasser auf und verlieren den Kontakt zur Straße.
+? 5 - Ihr Auto schwimmt auf einer Wasserfläche auf. Was tun Sie?
++ Fuß vom Gas, auskuppeln und das Lenkrad gerade halten
+- Kräftig gegenlenken
+- Gas geben, um schnell durchzukommen
+! Warten Sie, bis die Reifen wieder greifen. Hektisches Lenken führt danach zum Schleudern.
+? 4 - An welchen Stellen bildet sich im Winter besonders früh Glätte?
++ Auf Brücken
++ In schattigen Waldstücken
+- In Tunneln
+- Vor Tankstellen
+! Brücken kühlen von oben und unten aus. Im Wald hält sich Feuchtigkeit, die Sonne fehlt.
+? 4 - Ein Reh springt kurz vor Ihnen über die Landstraße. Was ist richtig?
++ Bremsen und mit weiteren Tieren rechnen
++ Das Fernlicht abblenden
+- Mit Fernlicht das Tier von der Straße treiben
+- In den Gegenverkehr ausweichen
+! Rehe sind selten allein. Grelles Licht lähmt die Tiere, und riskantes Ausweichen ist meist schlimmer.
+? 4 - Warum werden Motorräder von Autofahrern leicht übersehen?
++ Ihre schmale Silhouette verschwindet im toten Winkel
++ Dachpfosten im Auto können sie verdecken
+- Weil Motorräder tagsüber ohne Licht fahren müssen
+! Schauen Sie vor dem Abbiegen und Spurwechsel zweimal hin. Motorräder sind oft schneller da als gedacht.
+? 4 - Sie wollen rechts abbiegen. Rechts neben Ihnen verläuft ein Radweg. Worauf kommt es an?
++ Mit Schulterblick auf Radfahrer achten
++ Geradeaus fahrende Radfahrer durchlassen
+- Zügig abbiegen, Radfahrer müssen warten
+! Radfahrer im toten Winkel sieht man nur mit Schulterblick. Beim Abbiegen haben sie Vorrang.
+? 4 - Vor Ihnen fährt ein Lkw, der rechts abbiegen will, zunächst nach links. Was bedeutet das?
++ Er holt aus, um die Kurve zu schaffen
+- Er macht Ihnen rechts Platz zum Vorbeifahren
+- Der Fahrer hat sich umentschieden
+! Fahren Sie nie rechts neben einen abbiegenden Lkw. Dort sieht der Fahrer Sie nicht.
+? 3 - Sie fahren aus dem Wald auf eine Brücke mit starkem Seitenwind. Was hilft?
++ Tempo verringern
++ Das Lenkrad mit beiden Händen festhalten
+- Beschleunigen, damit das Auto stabiler liegt
+! Seitenwind trifft oft schlagartig: auf Brücken, an Waldschneisen und beim Überholen von Lkw.
+? 4 - Sie werden nachts von einem entgegenkommenden Auto geblendet. Was tun Sie?
++ Langsamer fahren
++ Zum rechten Fahrbahnrand schauen
+- Selbst das Fernlicht einschalten
+- Kurz die Augen schließen
+! Nach dem Blenden braucht das Auge einige Sekunden. In dieser Zeit fahren Sie fast blind.
+? 3 - Warum sind Elektroautos für Fußgänger eine besondere Gefahr?
++ Bei niedrigem Tempo sind sie kaum zu hören
+- Weil sie keine Bremslichter haben
+- Weil sie überall Vorrang haben
+! Rechnen Sie als Fahrer damit, dass man Sie nicht bemerkt - etwa auf Parkplätzen.
+? 4 Z5 Dieses Zeichen steht am Straßenrand. Was sagt es Ihnen?
++ Hier ist eine Gefahrstelle
+- Hier müssen Sie anhalten
+- Hier endet die Vorfahrtstraße
+! Das Ausrufezeichen im roten Dreieck warnt allgemein. Oft nennt ein Zusatzschild den Grund.
+? 4 - Kinder stehen an einer Haltestelle, gegenüber naht ihr Bus. Was kann passieren?
++ Sie rennen ohne zu schauen über die Straße
+- Nichts, der Bus wartet ja immer
+- Sie bleiben sicher stehen, bis Sie vorbei sind
+! Wer den Bus erreichen will, denkt nicht an Autos. Bremsbereit und langsam fahren!
+? 3 - Sie fahren im Herbst bei tief stehender Sonne. Welche Folgen hat das?
++ Sie können geblendet werden
++ Ampelfarben sind schlechter zu erkennen
+- Der Bremsweg verkürzt sich
+! Sonnenblende, saubere Scheiben und mehr Abstand helfen. Auch andere können geblendet sein.
+? 4 - Laub liegt auf nasser Straße. Wie wirkt sich das aus?
++ Der Bremsweg wird länger
++ In Kurven kann das Auto rutschen
+- Laub verbessert den Halt der Reifen
+! Nasses Laub ist fast so rutschig wie Schneematsch.
+
+# Tempo und Abstand
+? 4 - Wie schnell dürfen Sie mit dem Auto innerorts höchstens fahren, wenn kein Schild etwas anderes sagt?
++ 50 km/h
+- 30 km/h
+- 60 km/h
+! Ab der gelben Ortstafel gelten 50 km/h - auch wenn noch keine Häuser zu sehen sind.
+? 3 - Welches Höchsttempo gilt für Pkw ohne Anhänger auf einer gewöhnlichen Landstraße?
++ 100 km/h
+- 80 km/h
+- 120 km/h
+! Das ist die Obergrenze bei besten Bedingungen, kein Tempo, das man fahren muss.
+? 3 - Welche Richtgeschwindigkeit wird auf Autobahnen empfohlen?
++ 130 km/h
+- 120 km/h
+- 150 km/h
+! Wer schneller fährt, kann bei einem Unfall mithaften, selbst wenn er ihn nicht verursacht hat.
+? 5 - Wie lang ist der Anhalteweg nach der Faustformel bei 50 km/h auf trockener Straße?
++ 40 Meter
+- 25 Meter
+- 15 Meter
+- 65 Meter
+! Reaktionsweg 5 x 3 = 15 m, Bremsweg 5 x 5 = 25 m, zusammen 40 m.
+? 5 - Wie lang ist der Anhalteweg nach der Faustformel bei 100 km/h?
++ 130 Meter
+- 100 Meter
+- 80 Meter
+- 60 Meter
+! Reaktionsweg 10 x 3 = 30 m, Bremsweg 10 x 10 = 100 m, zusammen 130 m.
+? 4 - Wie lang ist der Reaktionsweg bei 80 km/h nach der Faustformel?
++ 24 Meter
+- 64 Meter
+- 8 Meter
+! Tempo durch 10 mal 3: 8 x 3 = 24 m. So weit fahren Sie, bevor die Bremse überhaupt wirkt.
+? 4 - Sie verdoppeln Ihr Tempo. Was geschieht mit dem Bremsweg?
++ Er wird viermal so lang
+- Er wird doppelt so lang
+- Er bleibt gleich, nur der Reaktionsweg wächst
+! Der Bremsweg wächst mit dem Quadrat des Tempos: 30 km/h = 9 m, 60 km/h = 36 m.
+? 4 - Welchen Abstand halten Sie außerorts nach der Faustregel "halber Tacho" bei 100 km/h?
++ Etwa 50 Meter
+- Etwa 20 Meter
+- Etwa 100 Meter
+! 50 m ist der Abstand zwischen zwei Leitpfosten. Bei Nässe und schlechter Sicht mehr!
+? 4 - Wie messen Sie unterwegs einen sicheren Abstand am einfachsten?
++ Zwei Sekunden zählen, nachdem der Vordermann einen festen Punkt passiert hat
+- Den Abstand mit der Lichthupe abschätzen
+- So nah fahren, dass das Kennzeichen gerade lesbar ist
+! "Einundzwanzig, zweiundzwanzig" - erst dann sollten Sie selbst am festen Punkt sein.
+? 5 - Dichter Nebel, Sie sehen weniger als 50 Meter weit. Wie schnell dürfen Sie höchstens fahren?
++ 50 km/h
+- 80 km/h
+- 100 km/h, wenn die Straße gerade ist
+! Bei Sichtweite unter 50 m gilt überall höchstens 50 km/h. Oft ist sogar das zu schnell.
+? 4 T70 Was gilt ab diesem Schild?
++ Sie dürfen höchstens 70 km/h fahren
+- Sie müssen mindestens 70 km/h fahren
+- 70 km/h ist nur eine Empfehlung
+! Roter Rand bedeutet Verbot: Schneller als 70 km/h ist hier nicht erlaubt.
+? 4 - Wovon hängt es ab, welches Tempo richtig ist?
++ Von Straße, Verkehr, Sicht und Wetter
++ Vom eigenen Können und Befinden
+- Nur von den Schildern
+! Die erlaubte Höchstgeschwindigkeit ist eine Grenze. Das passende Tempo ist oft niedriger.
+? 5 - Wie schnell dürfen Sie auf einer unübersichtlichen, schmalen Straße ohne Mittellinie fahren?
++ So, dass Sie auf der halben überschaubaren Strecke anhalten können
+- So, dass Sie gerade noch vor der Kurve bremsen können
+- Immer 100 km/h, wenn kein Schild steht
+! Kommt Ihnen jemand entgegen, braucht auch er Platz zum Anhalten. Darum nur halbe Sicht.
+? 4 - Bei welchem Abstand zum Vordermann wird Ihr Risiko deutlich größer?
++ Wenn Sie weniger als den halben Tachowert in Metern halten
+- Wenn Sie mehr als drei Sekunden Abstand lassen
+- Wenn Sie so viel Platz lassen, dass andere einscheren
+! Zu dichtes Auffahren ist eine der häufigsten Unfallursachen und kann als Nötigung gelten.
+? 3 - Warum fährt man nach langer Autobahnfahrt in der Stadt oft zu schnell?
++ Das Gefühl für Tempo hat sich an die hohe Geschwindigkeit gewöhnt
+- Der Tacho zeigt nach der Autobahn weniger an
+- Die Reifen sind noch warm
+! Schauen Sie nach der Ausfahrt bewusst auf den Tacho.
+? 4 - Ein Auto hinter Ihnen fährt sehr dicht auf. Was ist vernünftig?
++ Ruhig bleiben und Vorbeifahren ermöglichen
++ Selbst mehr Abstand nach vorne halten
+- Kurz stark bremsen, um ihn zu warnen
+! Mehr Abstand nach vorn erlaubt Ihnen sanftes Bremsen. So bleibt auch dem Drängler Zeit.
+? 4 - Mit welchem Tempo fährt ein Pkw mit Anhänger auf der Autobahn, wenn keine Sondererlaubnis (Tempo-100-Plakette) da ist?
++ Höchstens 80 km/h
+- Höchstens 100 km/h
+- Höchstens 130 km/h
+! 100 km/h gibt es nur mit Plakette und passender technischer Ausstattung.
+
+# Vorfahrt
+? 5 Kgg--0 Kein Schild, keine Ampel. Sie fahren im blauen Auto. Wer fährt zuerst?
++ Das rote Auto, denn es kommt von rechts
+- Ich, denn ich fahre geradeaus
+- Wer schneller ist
+! Ohne Zeichen gilt rechts vor links. Rot kommt von rechts und hat Vorfahrt.
+? 5 Kg--g0 Kein Schild, keine Ampel. Sie fahren im blauen Auto. Was ist richtig?
++ Ich darf vor dem grünen Auto fahren
+- Ich muss das grüne Auto durchlassen
+! Grün kommt von links. Aus dessen Sicht sind Sie von rechts und haben Vorfahrt.
+? 5 Kl-g-0 Sie wollen mit dem blauen Auto links abbiegen. Was müssen Sie tun?
++ Das gelbe Auto durchfahren lassen
+- Vor dem gelben Auto abbiegen
+- Hupen und fahren
+! Wer links abbiegt, lässt den geradeaus fahrenden Gegenverkehr durch.
+? 5 Kgg-g1 Sie nähern sich im blauen Auto dieser Kreuzung. Was gilt?
++ Ich muss Rot und Grün durchlassen
+- Nur Rot hat Vorfahrt vor mir
+- Nur Grün hat Vorfahrt vor mir
+! "Vorfahrt gewähren" gilt für den Querverkehr von beiden Seiten.
+? 5 Kg--g2 Sie fahren im blauen Auto auf der Vorfahrtstraße. Was gilt?
++ Ich habe Vorfahrt und bleibe trotzdem aufmerksam
+- Das grüne Auto darf zuerst fahren
+! Ihr Schild gibt Ihnen Vorfahrt. Erzwingen dürfen Sie sie nicht, falls Grün nicht wartet.
+? 5 Kgg--3 Was müssen Sie an dieser Kreuzung tun?
++ Immer an der Haltlinie oder Sichtlinie anhalten
++ Das rote Auto durchlassen
+- Nur anhalten, wenn jemand kommt
+! Beim Stoppschild müssen die Räder stillstehen, auch wenn die Straße leer ist.
+? 5 Kgl--0 Kein Schild. Sie fahren im blauen Auto geradeaus, Rot will links abbiegen. Wer darf zuerst?
++ Das rote Auto
+- Ich, denn Rot ist Linksabbieger
+! Linksabbieger warten nur auf den Gegenverkehr. Rot kommt aber von rechts und hat Vorfahrt.
+? 5 Kg-l-0 Sie fahren geradeaus, Gelb will links abbiegen. Wer wartet?
++ Das gelbe Auto
+- Ich
+! Linksabbieger warten auf den Gegenverkehr.
+? 5 Klg-g2 Sie wollen auf der Vorfahrtstraße links abbiegen. Von rechts kommt Rot, von links Grün. Wer darf zuerst?
++ Ich im blauen Auto
+- Das rote Auto
+- Das grüne Auto
+! Sie haben Vorfahrt vor dem Querverkehr. Nur Gegenverkehr müssten Sie durchlassen.
+? 5 Kggg-0 Von rechts kommt Rot, Gelb kommt entgegen. Alle wollen geradeaus. Wer muss auf wen warten?
++ Ich warte auf Rot
++ Rot wartet auf Gelb
+- Gelb wartet auf mich
+! Jeder schaut nach rechts: Von mir aus kommt Rot von rechts, von Rot aus kommt Gelb von rechts.
+? 4 Z14 Sie fahren in einen Kreisverkehr mit diesem Schild ein, darüber steht "Vorfahrt gewähren". Was ist richtig?
++ Fahrzeuge im Kreis haben Vorfahrt
++ Beim Einfahren wird nicht geblinkt
++ Beim Ausfahren wird rechts geblinkt
+- Beim Einfahren muss links geblinkt werden
+! Nicht blinken beim Einfahren, blinken beim Ausfahren - dann wissen Wartende Bescheid.
+? 5 Z1 Wo müssen Sie bei diesem Schild anhalten, wenn es keine Haltlinie gibt?
++ Dort, wo Sie die andere Straße überblicken können
+- Genau neben dem Schild, dann ohne Halt weiter
+- Gar nicht, ohne Linie reicht langsames Rollen
+! Ohne Haltlinie halten Sie an der Sichtlinie. Dort entscheiden Sie, ob frei ist.
+? 5 Z2 Was verlangt dieses Schild?
++ Den Querverkehr durchlassen
++ Rechtzeitig langsamer werden
+- In jedem Fall anhalten
+! Anhalten müssen Sie nur, wenn es nötig ist. Zeigen Sie durch Ihr Tempo, dass Sie warten.
+? 4 Z3 Was bedeutet dieses Schild?
++ Sie sind auf einer Vorfahrtstraße
++ Außerorts ist Parken auf der Fahrbahn verboten
+- Die Vorfahrt gilt nur an der nächsten Kreuzung
+! Die Vorfahrt gilt, bis sie durch ein anderes Zeichen endet.
+? 4 Z4 Was sagt dieses Schild aus?
++ Sie haben Vorfahrt an der nächsten Kreuzung
+- Sie haben Vorfahrt bis zum Ende der Straße
+- An der nächsten Kreuzung gilt rechts vor links
+! Der dicke Pfeil mit Querbalken gilt nur für die eine folgende Kreuzung.
+? 4 Z6 Wer hat an der nächsten Kreuzung Vorfahrt?
++ Wer von rechts kommt
+- Wer auf der breiteren Straße fährt
+- Wer geradeaus fährt
+! Das Kreuz im Dreieck kündigt eine Kreuzung mit rechts vor links an.
+? 4 - Sie kommen aus einem Feldweg auf eine Landstraße. Schilder gibt es nicht. Was gilt?
++ Ich muss alle auf der Landstraße durchlassen
+- Es gilt rechts vor links
+! Wer aus einem Feld- oder Waldweg kommt, muss immer warten.
+? 4 - Sie fahren von einem Grundstück über einen abgesenkten Bordstein auf die Straße. Wer hat Vorrang?
++ Alle anderen, auch Fußgänger auf dem Gehweg
+- Ich, wenn ich von rechts komme
+- Ich, wenn ich vorher hupe
+! Beim Einfahren darf niemand gefährdet werden. Lassen Sie sich notfalls einweisen.
+? 5 - Hinter Ihnen naht ein Einsatzwagen mit Blaulicht und Martinshorn. Was tun Sie?
++ Sofort freie Bahn schaffen
++ Notfalls vorsichtig an die Seite fahren und halten
+- Beschleunigen und vorausfahren
+! Blaulicht und Horn zusammen heißen: sofort Platz machen, ohne andere zu gefährden.
+? 5 - Ein Polizist steht mitten auf der Kreuzung mit ausgebreiteten Armen und schaut Sie an. Die Ampel zeigt Grün. Was gilt?
++ Ich muss anhalten
+- Ich darf fahren, die Ampel geht vor
+! Zeichen der Polizei gehen vor Ampeln, Schildern und Regeln. Brust oder Rücken heißt: Halt.
+
+# Fahren, Abbiegen, Parken
+? 4 - Welche Reihenfolge ist vor dem Abbiegen richtig?
++ Spiegel, Blinker, Einordnen, Schulterblick, Abbiegen
+- Abbiegen, Blinker, Spiegel
+- Schulterblick erst nach dem Abbiegen
+! Der zweite Schulterblick direkt vor dem Abbiegen kann Leben retten.
+? 5 - Sie biegen links ab. Fußgänger wollen die Straße überqueren, in die Sie einbiegen. Was gilt?
++ Ich lasse sie durch und warte wenn nötig
+- Sie müssen warten, weil ich fahre
+- Ich fahre zwischen ihnen hindurch
+! Beim Abbiegen haben Fußgänger Vorrang, auch ohne Zebrastreifen und Ampel.
+? 5 - Wann ist Überholen verboten?
++ Bei unklarer Verkehrslage
++ Wenn der Gegenverkehr behindert werden könnte
++ Am Zebrastreifen
+- Immer, wenn jemand langsamer fährt als erlaubt
+! Überholen Sie nur, wenn Sie den ganzen Weg überblicken und sicher wieder einscheren können.
+? 4 - Mit welchem Seitenabstand überholen Sie innerorts einen Radfahrer?
++ Mindestens 1,5 Meter
+- Mindestens 50 Zentimeter
+- 1 Meter genügt immer
+! Radfahrer können schwanken oder Schlaglöchern ausweichen. Reicht der Platz nicht: dahinter bleiben.
+? 4 - Welcher Mindestabstand gilt außerorts beim Überholen von Radfahrern?
++ 2 Meter
+- 1 Meter
+- 1,5 Meter
+! Außerorts ist das Tempo höher und der Luftsog stärker.
+? 4 - Sie werden gerade überholt. Was dürfen Sie auf keinen Fall?
++ Schneller fahren
++ Nach links lenken
+- Etwas Gas wegnehmen
+! Wer beschleunigt, verlängert das Überholen und bringt alle in Gefahr.
+? 5 - Ein Linienbus mit Warnblinker rollt auf eine Haltestelle zu. Was gilt für Sie dahinter?
++ Ich darf ihn nicht überholen
+- Ich darf ihn zügig überholen
+- Ich darf nur mit Hupe überholen
+! Solange der Bus mit Warnblinklicht heranfährt, ist Überholen verboten.
+? 5 - Ein Bus steht mit Warnblinker an der Haltestelle. Wie kommen Sie vorbei?
++ Mit Schrittgeschwindigkeit und genug Abstand
++ Auch der Gegenverkehr muss Schritt fahren
+- Mit 30 km/h, wenn niemand aussteigt
+! Fahrgäste dürfen nicht gefährdet werden. Notfalls müssen Sie warten.
+? 4 - Ab wann gilt Halten als Parken?
++ Wenn Sie das Auto verlassen
++ Wenn Sie länger als drei Minuten halten
+- Erst nach zehn Minuten
+! Kurz: Wer aussteigt und weggeht oder länger als drei Minuten steht, parkt.
+? 3 - Wie viel Platz muss vor einer Kreuzung ohne Radweg mindestens frei bleiben, wenn Sie parken?
++ 5 Meter
+- 2 Meter
+- 15 Meter
+! So behalten andere freie Sicht. Verläuft rechts ein baulicher Radweg, sind es 8 Meter.
+? 3 - Wie weit vor und hinter einem Haltestellenschild ist Parken verboten?
++ Je 15 Meter
+- Je 5 Meter
+- Je 50 Meter
+! Busse brauchen den Platz zum An- und Abfahren.
+? 4 Z12 Was ist hier verboten?
++ Halten auf der Fahrbahn
++ Parken auf der Fahrbahn
+- Das Durchfahren der Straße
+! Das volle Kreuz steht für absolutes Haltverbot. Auch kurzes Aussteigenlassen ist nicht erlaubt.
+? 3 Z13 Was ist bei diesem Schild erlaubt?
++ Bis zu drei Minuten halten
++ Ohne Verzögerung be- und entladen
+- Eine Stunde parken mit Parkscheibe
+! Ein Schrägstrich bedeutet eingeschränktes Haltverbot.
+? 3 - Sie parken am Berg mit dem Heck nach unten, rechts ist ein Bordstein. Wie sichern Sie das Auto?
++ Feststellbremse anziehen
++ Gang einlegen oder Wählhebel auf P
++ Vorderräder so einschlagen, dass sie am Bordstein Halt finden
+- Nur den Leerlauf einlegen
+! Doppelt gesichert ist besser: Löst sich die Bremse, hält der Gang oder der Bordstein.
+? 4 - Ein Fahrstreifen endet, der Verkehr staut sich. Wie funktioniert das Reißverschlussverfahren?
++ Bis zur Engstelle vorfahren und dort abwechselnd einfädeln
+- So früh wie möglich die Spur wechseln
+- Wer auf der freien Spur ist, muss niemanden hereinlassen
+! Wird der Platz bis zum Ende genutzt, bleibt der Stau kürzer.
+? 4 - Sie wollen rückwärts aus einer Parklücke fahren. Was gehört dazu?
++ Nach allen Seiten schauen, nicht nur in die Kamera
++ Sich einweisen lassen, wenn die Sicht fehlt
+- Sich auf den Warnton verlassen
+! Kleine Kinder sind für Kamera und Sensoren manchmal unsichtbar.
+? 3 - In welcher Straße dürfen Sie auch am linken Rand parken?
++ In einer Einbahnstraße
+- In jeder Straße innerorts
+- Auf einer Vorfahrtstraße
+! Sonst wird rechts geparkt, in Fahrtrichtung.
+? 4 - Wann dürfen Sie innerorts hupen?
++ Wenn Sie sich oder andere gefährdet sehen
+- Wenn der Vordermann bei Grün träumt
+- Um jemanden abzuholen
+! Außerorts dürfen Sie auch hupen, um ein Überholen anzukündigen.
+? 5 Z16 Sie nähern sich einem Zebrastreifen. Eine Person will erkennbar hinüber. Was gilt?
++ Langsam heranfahren und anhalten
++ Hier darf nicht überholt werden
+- Weiterfahren, solange sie noch auf dem Gehweg steht
+! Fußgänger und Rollstuhlfahrer haben am Zebrastreifen Vorrang.
+? 4 - Der Verkehr stockt. Direkt vor Ihnen liegt ein Zebrastreifen. Was tun Sie?
++ Davor warten, bis dahinter Platz ist
+- Auf dem Streifen halten, das geht schnell vorbei
+! Wer darauf steht, zwingt Fußgänger zu gefährlichen Umwegen.
+
+# Verkehrszeichen und Ampeln
+? 4 Z7 Was bedeutet dieses Schild?
++ Hier dürfen Sie nicht hineinfahren
+- Hier dürfen Sie nicht parken
+- Hier beginnt eine Sackgasse
+! Es steht meist am Ende einer Einbahnstraße. Dahinter kommt Ihnen Verkehr entgegen!
+? 4 Z8 Für wen ist diese Straße gesperrt?
++ Für Fahrzeuge aller Art
+- Nur für Lkw
+- Nur für Motorräder
+! Der leere rote Ring sperrt für alle Fahrzeuge. Ein Rad schieben darf man.
+? 4 Z11 Was ist ab hier verboten?
++ Mehrspurige Kraftfahrzeuge zu überholen
++ Motorräder mit Beiwagen zu überholen
+- Fahrräder zu überholen
+! Das Verbot schützt vor allem dort, wo die Sicht nicht reicht.
+? 3 Z10 Was endet an dieser Stelle?
++ Alle Streckenverbote wie Tempolimit und Überholverbot
+- Die Vorfahrtstraße
+- Die Autobahn
+! Danach gelten wieder die allgemeinen Regeln, etwa 100 km/h auf der Landstraße.
+? 3 Z17 Was gilt in der Straße hinter diesem Schild?
++ Sie dürfen nur in Pfeilrichtung fahren
++ Mit Zusatzschild können Radfahrer entgegenkommen
+- Hier gilt immer Vorfahrt
+! In vielen Einbahnstraßen ist der Radverkehr in Gegenrichtung freigegeben.
+? 5 Z18 Was müssen Sie an diesem Kreuz beachten?
++ Schienenfahrzeuge haben Vorrang
++ Mit mäßigem Tempo heranfahren
+- Es gilt rechts vor links
+! Das Andreaskreuz steht vor Bahnübergängen. Ein Zug kann weder ausweichen noch schnell halten.
+? 5 - Am Bahnübergang blinkt oder leuchtet das rote Licht, die Schranke ist noch offen. Was tun Sie?
++ Vor dem Andreaskreuz warten
+- Schnell noch hinüberfahren
+- Auf den Schienen halten und schauen
+! Bei Rot ist das Überqueren verboten - auch mit offener Schranke.
+? 3 Z19 Was kündigt dieses Schild an?
++ Die Straße hat am Ende keine Durchfahrt
+- Eine Kreuzung mit Vorfahrt nach links
+- Einen Parkplatz
+! Manchmal zeigt das Schild, dass Fußgänger und Radfahrer trotzdem durchkommen.
+? 5 A1 Die Ampel zeigt dieses Licht. Was tun Sie?
++ Vor der Kreuzung anhalten
+- Rechts abbiegen, wenn frei ist
+! Rot heißt Halt. Rechts abbiegen geht nur mit dem Grünpfeil-Schild - und erst nach dem Anhalten.
+? 4 A2 Was bedeutet Rot und Gelb zusammen?
++ Gleich wird es Grün, noch nicht losfahren
+- Sie dürfen schon fahren
+- Die Ampel ist gestört
+! Nutzen Sie die Zeit: Gang einlegen und schauen, ob die Kreuzung wirklich frei ist.
+? 4 A3 Die Ampel wechselt von Grün auf dieses Licht. Was ist richtig?
++ Anhalten, wenn das gefahrlos möglich ist
+- Gas geben, um noch durchzukommen
+- Ohne Rücksicht voll bremsen
+! Gelb heißt: vor der Kreuzung auf das nächste Zeichen warten. Den Hintermann im Blick behalten!
+? 4 A4 Die Ampel zeigt Grün, aber hinter der Kreuzung staut es sich. Was tun Sie?
++ Vor der Kreuzung warten
+- In die Kreuzung einfahren und dort warten
+! Wer in der Kreuzung steht, blockiert den Querverkehr, sobald dieser Grün bekommt.
+? 5 Z21 Die Ampel ist rot, daneben hängt dieses Schild. Was gilt?
++ Zuerst an der Haltlinie anhalten
++ Dann vorsichtig rechts abbiegen, wenn niemand behindert wird
+- Ohne Halt rechts abbiegen
+! Der Grünpfeil wirkt wie ein Stoppschild. Fußgänger und Querverkehr haben Vorrang.
+? 3 Z22 Worauf weist dieses Schild hin?
++ Auf eine starke Gefällstrecke
+- Auf eine Steigung
+- Auf Glätte
+! Vor dem Gefälle zurückschalten: Der Motor bremst mit, die Bremsen bleiben kühl.
+? 4 Z23 Wie verhalten Sie sich bei diesem Schild?
++ Vor der Kurve bremsen, nicht erst darin
++ Rechts bleiben und die Kurve nicht schneiden
+- In der Kurve überholen
+! In der Kurve brauchen die Reifen ihren Halt zum Lenken, nicht zum Bremsen.
+? 3 Z24 Womit rechnen Sie nach diesem Schild?
++ Die Fahrbahn wird schmaler
++ Gegenverkehr kann mehr Platz brauchen
+- Die Straße bekommt eine zweite Spur
+! Tempo verringern und notfalls vor der engen Stelle warten.
+? 4 Z31 Wer darf an der Engstelle zuerst fahren?
++ Der Gegenverkehr
+- Ich
+! Der rote Pfeil steht für Sie: Wer Rot hat, wartet.
+? 4 Z30 Wer hat an dieser Engstelle Vorrang?
++ Ich
+- Der Gegenverkehr
+! Ihr Pfeil ist der große weiße. Fahren Sie trotzdem nur, wenn der andere wirklich wartet.
+? 4 Z27 Was gilt in diesem Bereich?
++ Höchstens 30 km/h, bis die Zone endet
++ An Kreuzungen gilt meist rechts vor links
+- 30 km/h gilt nur bis zur nächsten Kreuzung
+! Ein Zonenschild wirkt im ganzen Gebiet, auch nach dem Abbiegen.
+? 3 Z29 Was bedeutet dieses blaue Schild?
++ Fahrzeuge, die nicht mindestens so schnell fahren können, dürfen hier nicht fahren
+- Hier darf man höchstens so schnell fahren
+! Blau heißt Gebot. Bei Glätte, Stau oder schlechter Sicht dürfen Sie langsamer sein.
+? 3 Z28 Was beginnt an diesem gelben Schild?
++ Das Tempolimit von 50 km/h
++ Die geschlossene Ortschaft
+- Eine Tempo-30-Zone
+! Schon ab dem Schild gilt 50. Also vorher Gas wegnehmen, nicht erst dahinter.
+
+# Autobahn und Landstraße
+? 4 Z15 Was gilt auf einer Straße mit diesem Schild?
++ Wenden und Rückwärtsfahren sind verboten
++ Halten ist auch auf dem Seitenstreifen verboten
+- Radfahrer dürfen am Rand fahren
+! Nur Fahrzeuge, die bauartbedingt schneller als 60 km/h fahren, dürfen auf die Autobahn.
+? 5 - Wo wird bei Stau auf einer dreispurigen Autobahn die Rettungsgasse gebildet?
++ Zwischen dem linken und dem mittleren Fahrstreifen
+- Zwischen dem mittleren und dem rechten Fahrstreifen
+- Auf dem Seitenstreifen
+! Merkhilfe rechte Hand: Der Daumen ist die linke Spur, daneben ist die Gasse.
+? 5 - Wann müssen Sie die Rettungsgasse bilden?
++ Sobald der Verkehr nur noch mit Schrittgeschwindigkeit rollt oder steht
+- Erst, wenn das Blaulicht zu sehen ist
+- Nur, wenn ein Schild es verlangt
+! Stehen die Autos erst dicht an dicht, ist es zu spät zum Rangieren.
+? 4 - Wie fahren Sie richtig auf die Autobahn auf?
++ Auf dem Beschleunigungsstreifen zügig Tempo aufnehmen
++ Den Verkehr auf der Autobahn durchlassen
+- Am Anfang des Streifens anhalten und warten
+! Nutzen Sie den ganzen Streifen. Spiegel, Blinker und Schulterblick gehören dazu.
+? 5 - Ein Falschfahrer wird im Radio für Ihre Strecke gemeldet. Was tun Sie?
++ Rechts fahren und nicht überholen
++ Tempo verringern und Abstand halten
+- Auf der linken Spur bleiben, um besser zu sehen
+! Falschfahrer glauben oft, rechts zu fahren - das ist Ihre linke Spur.
+? 5 - Sie haben Ihre Ausfahrt verpasst. Was ist erlaubt?
++ Bis zur nächsten Ausfahrt weiterfahren
+- Auf dem Seitenstreifen zurücksetzen
+- An der Mittelleitplanke wenden
+! Ein kleiner Umweg kostet Minuten, Rückwärtsfahren vielleicht Leben.
+? 4 - Wie sichern Sie auf der Autobahn ein liegen gebliebenes Auto?
++ Warnblinklicht einschalten
++ Warnweste anziehen und Warndreieck weit genug aufstellen
++ Hinter die Leitplanke gehen
+- Im Auto sitzen bleiben und warten
+! Das Dreieck gehört auf Autobahnen mindestens 150 m vor die Pannenstelle.
+? 4 - Auf der Autobahn ist rechts frei. Wo fahren Sie?
++ Rechts
+- In der Mitte, da stört man niemanden
+- Links, wenn man mindestens 130 fährt
+! Es gilt das Rechtsfahrgebot. Die mittlere Spur ist erlaubt, wenn rechts ab und zu jemand fährt.
+? 4 - Darf man auf der Autobahn rechts überholen?
++ Nur ausnahmsweise bei Kolonnen mit geringem Tempo und kleinem Unterschied
+- Ja, wenn der Vordermann links trödelt
+- Ja, immer mit Lichthupe
+! Steht links die Schlange oder fährt höchstens 60 km/h, darf rechts bis 20 km/h schneller gefahren werden.
+? 4 - Sie überholen auf der Landstraße ein Auto, das 80 fährt, mit 100 km/h. Wie lang ist der Weg dafür etwa?
++ Mehrere Hundert Meter
+- Rund 50 Meter
+- Rund 100 Meter
+! Sie sind nur 20 km/h schneller. Der Gegenverkehr kommt in derselben Zeit genauso weit.
+? 5 - Sie kommen mit den rechten Rädern auf das weiche Bankett. Was tun Sie?
++ Gas wegnehmen und behutsam zurücklenken
+- Das Lenkrad sofort kräftig nach links reißen
+- Voll beschleunigen
+! Ruckartiges Lenken schleudert das Auto oft in den Gegenverkehr.
+? 3 - Wie weit stehen die Leitpfosten auf gerader Strecke normalerweise auseinander?
++ 50 Meter
+- 25 Meter
+- 100 Meter
+! Praktisch zum Schätzen: Sehen Sie nur einen Pfosten weit, gelten höchstens 50 km/h.
+? 3 - Warum steigen auf Landstraßen die Unfallfolgen so stark an?
++ Es gibt Gegenverkehr, Bäume und unübersichtliche Kurven
+- Weil dort keine Verkehrsregeln gelten
+- Weil Landstraßen immer nass sind
+! Die meisten tödlichen Unfälle passieren auf Landstraßen, nicht auf Autobahnen.
+? 4 - Vor einem Tunnel: Was gehört zum richtigen Verhalten?
++ Abblendlicht einschalten
++ Sonnenbrille abnehmen
+- Fernlicht einschalten
+- Im Tunnel wenden, wenn es sich staut
+! Mehr Abstand halten und sich die Notausgänge merken.
+? 5 - Ihr Auto brennt im Tunnel und fährt nicht mehr. Was ist wichtig?
++ Notruf absetzen, möglichst über die Notrufstation
++ Den Tunnel über den Notausgang verlassen
+- Im Auto auf die Feuerwehr warten
+! Rauch ist die größte Gefahr. Autoschlüssel stecken lassen und zu Fuß raus.
+? 3 - Sie fahren mit Fernlicht, ein Auto kommt entgegen. Was tun Sie?
++ Rechtzeitig abblenden
+- Erst abblenden, wenn der andere blinkt
+- Fernlicht anlassen und rechts schauen
+! Abblenden müssen Sie auch, wenn Sie dicht hinter jemandem fahren.
+
+# Alkohol, Handy, Führerschein
+? 5 - Sie sind in der Probezeit. Wie viel Alkohol dürfen Sie vor dem Fahren trinken?
++ Gar keinen
+- Ein Glas Bier
+- So viel, dass Sie unter 0,5 Promille bleiben
+! In der Probezeit und vor dem 21. Geburtstag gilt am Steuer ein Alkoholverbot.
+? 4 - Ab welchem Wert ist Fahren auch ohne Auffälligkeit eine Ordnungswidrigkeit, wenn man über 21 und nicht in der Probezeit ist?
++ Ab 0,5 Promille
+- Ab 0,8 Promille
+- Ab 1,1 Promille
+! Schon ab 0,3 Promille kann es bei Fahrfehlern oder einem Unfall strafbar sein.
+? 5 - Was bewirkt schon wenig Alkohol?
++ Man reagiert langsamer
++ Man überschätzt sich
+- Man sieht nachts besser
+! Gefährlich ist, dass man die eigene Schwäche selbst kaum bemerkt.
+? 4 - Wie wird man nach dem Trinken schneller wieder nüchtern?
++ Gar nicht, nur die Zeit hilft
+- Mit starkem Kaffee
+- Mit einer kalten Dusche
+! Der Körper baut nur etwa 0,1 bis 0,15 Promille pro Stunde ab. Restalkohol am Morgen beachten!
+? 5 - Was gilt für Cannabis und Autofahren in der Probezeit?
++ Es ist verboten, unter Cannabis-Einfluss zu fahren
+- Bis zu einem Joint ist erlaubt
+- Erlaubt, wenn man es ärztlich nicht braucht
+! Für Fahranfänger und unter 21 gilt ein Verbot, für andere ein Grenzwert von 3,5 ng THC je ml Blutserum.
+? 5 - Darf man während der Fahrt das Handy in die Hand nehmen?
++ Nein, auch nicht kurz an der roten Ampel
+- Ja, wenn man nur liest
+- Ja, wenn der Verkehr steht
+! Erlaubt ist es nur, wenn das Auto steht und der Motor ganz aus ist. Start-Stopp zählt nicht.
+? 4 - Sie schauen bei 50 km/h zwei Sekunden auf das Handy. Wie weit fahren Sie blind?
++ Etwa 28 Meter
+- Etwa 5 Meter
+- Etwa 10 Meter
+! Bei 50 km/h legt man rund 14 Meter in jeder Sekunde zurück.
+? 4 - Welche Zeichen verraten, dass Sie am Steuer zu müde werden?
++ Brennende Augen und häufiges Gähnen
++ Sie wissen nicht mehr, was Sie zuletzt gesehen haben
+- Sie achten auf jedes Schild
+! Lüften und laute Musik täuschen nur. Anhalten und 15 bis 20 Minuten schlafen hilft.
+? 3 - Wie lange dauert die Probezeit nach dem ersten Führerschein normalerweise?
++ Zwei Jahre
+- Ein Jahr
+- Drei Jahre
+! Bei schweren Verstößen kommen ein Aufbauseminar und zwei weitere Jahre dazu.
+? 4 - Ein Medikament macht laut Beipackzettel schläfrig. Was heißt das für Sie?
++ Vor dem Fahren Arzt oder Apotheke fragen
++ Im Zweifel nicht fahren
+- Fahren ist erlaubt, denn es ist ja verschrieben
+! Auch frei verkäufliche Mittel gegen Erkältung oder Allergie können müde machen.
+? 3 - Welche Papiere müssen Sie beim Autofahren dabeihaben?
++ Führerschein
++ Fahrzeugschein (Zulassungsbescheinigung Teil I)
+- Fahrzeugbrief (Zulassungsbescheinigung Teil II)
+! Teil II gehört nach Hause. Er wird beim Verkauf des Autos gebraucht.
+? 4 - Wie müssen Kinder unter 12 Jahren, die kleiner als 1,50 m sind, im Auto sitzen?
++ In einem geeigneten Kindersitz
+- Auf dem Schoß eines Erwachsenen
+- Einfach mit dem normalen Gurt
+! Der Sitz muss zu Größe und Gewicht passen und richtig befestigt sein.
+? 4 - Sie wollen eine Babyschale entgegen der Fahrtrichtung vorne einbauen. Was ist nötig?
++ Der Beifahrer-Airbag muss abgeschaltet sein
+- Der Airbag muss eingeschaltet sein
+- Das Fenster muss offen bleiben
+! Ein auslösender Airbag trifft die Schale mit enormer Wucht.
+? 4 - Wer ist dafür verantwortlich, dass Kinder im Auto gesichert sind?
++ Der Fahrer
+- Nur die Eltern
+- Die Kinder selbst ab 6 Jahren
+! Prüfen Sie vor der Abfahrt, ob alle richtig angeschnallt sind.
+? 4 - Sie haben sich gerade heftig gestritten und sind wütend. Was ist vernünftig?
++ Erst abkühlen, dann fahren
+- Sich beim schnellen Fahren abreagieren
+! Wut lenkt ab und macht riskant. Ein paar Schritte zu Fuß wirken Wunder.
+? 5 - Freunde wollen mit einem betrunkenen Fahrer mitfahren. Was tun Sie?
++ Vom Fahren abhalten und Taxi oder Nachtbus vorschlagen
++ Selbst nicht einsteigen
+- Mitfahren und gut aufpassen
+! Wer mitfährt, riskiert sein Leben und kann bei einem Unfall weniger Schadensersatz bekommen.
+
+# Technik und Ladung
+? 4 - Wie tief muss das Reifenprofil gesetzlich mindestens sein?
++ 1,6 Millimeter
+- 1,0 Millimeter
+- 3,0 Millimeter
+! Empfohlen werden 3 mm bei Sommer- und 4 mm bei Winterreifen, denn bei Nässe zählt jeder Millimeter.
+? 4 W1 Während der Fahrt leuchtet diese rote Lampe. Was tun Sie?
++ Sofort sicher anhalten und den Motor abstellen
+- Bis zur nächsten Inspektion weiterfahren
+- Den Motor hochdrehen
+! Fehlt der Öldruck, geht der Motor in kurzer Zeit kaputt.
+? 3 W2 Diese Lampe leuchtet beim Fahren. Was stimmt nicht?
++ Die Batterie wird nicht geladen
+- Der Tank ist leer
+- Das Fernlicht ist an
+! Lichtmaschine oder Keilriemen können defekt sein. Bald fällt der Strom aus.
+? 5 W3 Diese rote Lampe geht nach dem Lösen der Feststellbremse nicht aus. Was tun Sie?
++ Nicht weiterfahren und die Bremse prüfen lassen
+- Nur langsam fahren, dann geht es
+! Die Bremsflüssigkeit kann fehlen. Ohne sichere Bremse darf das Auto nicht fahren.
+? 4 - Was spüren Sie, wenn beim Vollbremsen das ABS arbeitet?
++ Das Bremspedal pulsiert
++ Das Auto bleibt lenkbar
+- Die Räder blockieren
+! Pedal fest treten und nicht loslassen. Ausweichen ist dabei möglich.
+? 4 - Welche Folgen hat zu niedriger Reifendruck?
++ Das Auto liegt schlechter auf der Straße
++ Der Reifen kann heiß werden und platzen
+- Der Verbrauch sinkt
+! Prüfen Sie den Druck bei kalten Reifen, am besten alle zwei Wochen und vor langen Fahrten.
+? 4 - Wann brauchen Sie in Deutschland Winterreifen?
++ Bei Glatteis, Schnee, Schneematsch, Eis- oder Reifglätte
+- Immer vom 1. Dezember bis 1. März
+- Nur in den Bergen
+! Die Pflicht hängt vom Wetter ab. Die Reifen brauchen das Alpine-Symbol (Berg mit Schneeflocke).
+? 4 - Wie laden Sie schwere Gepäckstücke in den Kofferraum?
++ Möglichst tief und nah an die Rücksitzlehne
++ Mit Gurten oder Netz gegen Verrutschen gesichert
+- Oben auf die leichten Sachen
+! Bei einer Vollbremsung wird ein loser Koffer zum Geschoss.
+? 3 - Ihre Ladung ragt mehr als einen Meter über die Rückstrahler hinaus. Was ist nötig?
++ Sie muss gekennzeichnet werden, zum Beispiel mit einer hellroten Fahne
+- Es genügt, langsam zu fahren
+- Der Warnblinker muss dauernd an sein
+! Bei Dunkelheit braucht es eine rote Leuchte und einen roten Rückstrahler.
+? 3 - Wie verändert schwere Dachladung das Fahren?
++ Das Auto neigt sich in Kurven stärker
++ Seitenwind wirkt kräftiger
+- Der Bremsweg wird kürzer
+! Dachlast laut Betriebsanleitung beachten und langsamer fahren.
+? 3 - Was müssen Sie im Auto dabeihaben?
++ Warndreieck
++ Warnweste
++ Verbandkasten
+- Ersatzkanister
+! Legen Sie die Weste griffbereit in den Innenraum, nicht unter das Gepäck.
+? 4 - Bis zu welcher zulässigen Gesamtmasse dürfen Sie mit Klasse B ein Auto fahren?
++ 3.500 kg
+- 2.500 kg
+- 7.500 kg
+! Ein Anhänger bis 750 kg geht immer. Ein schwererer nur, wenn beide zusammen höchstens 3.500 kg haben.
+? 3 - Ein neuer Pkw wird zugelassen. Wann muss er zum ersten Mal zur Hauptuntersuchung?
++ Nach drei Jahren
+- Nach einem Jahr
+- Nach fünf Jahren
+! Danach alle zwei Jahre. Die runde Plakette am hinteren Kennzeichen zeigt den Termin.
+? 3 - Wann dürfen Sie die Nebelschlussleuchte einschalten?
++ Wenn Sie durch Nebel weniger als 50 Meter weit sehen
+- Bei jedem Regen
+- Immer nachts auf der Autobahn
+! Bei besserer Sicht blendet sie den Hintermann und ist verboten.
+? 4 - Ihr Anhänger beginnt zu schlingern. Was ist richtig?
++ Sofort abbremsen und das Lenkrad festhalten
+- Gas geben, um ihn zu strecken
+- Schnell hin und her lenken
+! Ursache ist oft zu hohes Tempo oder falsch verteilte Ladung.
+? 3 - Wie sollte die Kopfstütze eingestellt sein?
++ Oberkante etwa auf Höhe des Scheitels, nah am Kopf
+- In Nackenhöhe
+- So weit hinten wie möglich
+! Richtig eingestellt schützt sie beim Auffahrunfall vor einer Halsverletzung.
+
+# Umwelt und Sparen
+? 3 - Wie fahren Sie sparsam?
++ Früh hochschalten
++ Vorausschauend rollen lassen
+- Jeden Gang voll ausdrehen
+! Gleichmäßiges Fahren spart Kraftstoff und schont Bremsen und Nerven.
+? 3 - Im Winter: Darf der Motor vor der Abfahrt im Stand warmlaufen?
++ Nein, das ist unnötiger Lärm und Abgas
+- Ja, zehn Minuten sind empfohlen
+! Kratzen Sie zuerst alle Scheiben frei und starten Sie erst dann.
+? 3 - Sie stehen länger an einer geschlossenen Schranke. Was ist sinnvoll?
++ Den Motor ausschalten
+- Den Motor ab und zu hochdrehen
+! Schon ab rund 20 Sekunden Wartezeit lohnt sich das Abschalten.
+? 3 - Was erhöht den Verbrauch unnötig?
++ Ein leerer Dachgepäckträger
++ Zu wenig Luft in den Reifen
+- Rollen mit eingelegtem Gang
+! Auch Ballast im Kofferraum und Kurzstrecken kosten viel Kraftstoff.
+? 3 - Wohin gehört altes Motoröl?
++ Zu einer Annahmestelle oder zurück zum Händler
+- In den Hausmüll
+- In den Gully
+! Schon ein Liter Öl kann sehr viel Trinkwasser verderben.
+? 2 - Ihr Auto verliert Öl auf dem Parkplatz. Warum müssen Sie handeln?
++ Öl verschmutzt Boden und Grundwasser
++ Zweiradfahrer können auf der Spur stürzen
+- Nur, weil es Flecken macht
+! Größere Ölspuren meldet man der Polizei oder Feuerwehr.
+? 2 - Wie lässt sich unnötiger Lärm vermeiden?
++ Türen leise schließen
++ Nicht mit hoher Drehzahl anfahren
+- Den Motor im Leerlauf laufen lassen
+! Besonders nachts und in Wohngebieten freuen sich die Nachbarn.
+? 3 - Welche Fahrten belasten die Umwelt pro Kilometer besonders stark?
++ Viele kurze Fahrten mit kaltem Motor
+- Gleichmäßige Fahrten über Land
+! Der kalte Motor verbraucht mehr, und der Katalysator wirkt noch nicht richtig.
+? 3 - Welches Tempo spart auf der Autobahn am meisten Kraftstoff oder Strom?
++ Gleichmäßige 100 bis 110 km/h
+- Gleichmäßige 160 km/h
+- Ständiger Wechsel zwischen 90 und 150 km/h
+! Der Luftwiderstand steigt mit dem Quadrat des Tempos.
+? 2 - Wo darf ein Auto nicht mit Shampoo gewaschen werden?
++ Auf unbefestigtem Boden, etwa auf einer Wiese
++ Am Bach oder See
+- In der Waschanlage
+! Waschanlagen fangen Öl und Schmutz auf. Viele Gemeinden verbieten das Waschen auf der Straße.
+? 3 - Was bringt es, mit anderen zusammen im Auto zu fahren?
++ Weniger Verkehr und weniger Abgase
++ Geteilte Kosten
+- Eine höhere Höchstgeschwindigkeit
+! Für kurze Wege sind Rad, Bus oder die eigenen Füße oft sogar schneller.
+? 3 - Wie bremst man ein Elektroauto oder Hybridauto sparsam ab?
++ Früh vom Gas gehen und die Energierückgewinnung nutzen
+- Spät und kräftig bremsen
+! Beim Rollen lädt der Motor als Generator die Batterie.
+
+# Unfall und Erste Hilfe
+? 5 - Sie kommen als Erster zu einem Unfall. Was tun Sie zuerst?
++ Anhalten und die Unfallstelle absichern
++ Dann den Notruf wählen und Erste Hilfe leisten
+- Fotos machen und weiterfahren
+! Erst sichern, dann rufen, dann helfen. Wer nicht hilft, macht sich strafbar.
+? 5 - Welche Nummer wählen Sie bei einem Notfall in ganz Europa?
++ 112
+- 911
+- 116 117
+! Die 112 funktioniert kostenlos in jedem Handynetz.
+? 4 - Was gehört in den Notruf?
++ Wo es passiert ist
++ Was passiert ist und wie viele Verletzte es gibt
+- Wer Schuld hat
+! Nicht auflegen, sondern auf Rückfragen der Leitstelle warten.
+? 5 - Eine Person ist bewusstlos, atmet aber normal. Was tun Sie?
++ In die stabile Seitenlage bringen
++ Die Atmung immer wieder prüfen
+- Etwas zu trinken geben
+! In Seitenlage bleiben die Atemwege frei. Niemals Bewusstlosen etwas einflößen.
+? 5 - Eine Person reagiert nicht und atmet nicht normal. Was tun Sie?
++ Notruf und sofort mit der Herzdruckmassage beginnen
+- In die Seitenlage bringen und warten
+- Die Beine massieren
+! Etwa 100 bis 120 Mal pro Minute, 5 bis 6 cm tief, bis der Rettungsdienst übernimmt.
+? 5 - Welcher Rhythmus gilt bei der Wiederbelebung Erwachsener?
++ 30 Mal drücken, 2 Mal beatmen
+- 5 Mal drücken, 5 Mal beatmen
+- 10 Mal drücken, 1 Mal beatmen
+! Wer nicht beatmen kann oder will, drückt ohne Pause weiter. Das hilft auch.
+? 4 - Eine Wunde am Arm blutet stark. Wie helfen Sie?
++ Auf die Wunde drücken
++ Einen Druckverband anlegen
+- Die Wunde mit Wasser ausspülen
+! Einmalhandschuhe aus dem Verbandkasten schützen Sie und den Verletzten.
+? 4 - Ein verunglückter Motorradfahrer ist bewusstlos. Darf man den Helm abnehmen?
++ Ja, vorsichtig und möglichst zu zweit
+- Nein, auf keinen Fall
+! Mit Helm lässt sich die Atmung nicht prüfen und freihalten. Kopf und Hals dabei stützen.
+? 4 - Woran erkennen Sie einen Schock?
++ Blasse, kalte und feuchte Haut
++ Zittern und Unruhe
+- Rote, warme Haut und gute Laune
+! Hinlegen, zudecken, beruhigen und nicht allein lassen.
+? 4 - Sie haben beim Ausparken ein Auto beschädigt, der Besitzer ist nicht da. Was ist richtig?
++ Angemessene Zeit warten, dann die Polizei verständigen
+- Einen Zettel hinterlassen und wegfahren genügt
+- Wegfahren, wenn der Schaden klein ist
+! Ein Zettel allein genügt nicht. Sonst ist es Unfallflucht, und das ist eine Straftat.
+? 4 - Bei welchem Unfall sollten Sie die Polizei rufen?
++ Wenn jemand verletzt ist
++ Wenn Alkohol oder Drogen im Spiel sind
+- Nur, wenn beide Autos nicht mehr fahren
+! Auch bei Streit, hohem Schaden oder einem Unfall mit Wild ist die Polizei richtig.
+? 3 - Zwei Autos haben sich leicht berührt, niemand ist verletzt. Was tun die Beteiligten?
++ Schnell zur Seite fahren, damit der Verkehr läuft
++ Namen, Anschrift und Versicherung austauschen
+- Mitten auf der Kreuzung stehen bleiben
+! Vorher Fotos von der Lage der Autos machen.
+? 4 - Wie weit entfernt stellen Sie auf der Landstraße das Warndreieck auf?
++ Etwa 100 Meter
+- Etwa 10 Meter
+- Etwa 25 Meter
+! Vor Kurven und Kuppen gehört es davor, damit andere rechtzeitig bremsen können.
+? 4 - Sie fahren an einer Unfallstelle vorbei, Helfer sind schon da. Was ist richtig?
++ Zügig und vorsichtig vorbeifahren
+- Langsam fahren und filmen
+- Anhalten und zuschauen
+! Gaffen behindert die Rettung. Fotos von Verletzten oder Toten sind strafbar.
+? 4 - Warum soll ein Verletzter schnell aus dem Auto geholt werden, wenn es brennt?
++ Weil Feuer und Rauch lebensgefährlich sind
+- Weil der Motor sonst kaputtgeht
+! Mit dem Rettungsgriff unter den Achseln ziehen. Eigene Sicherheit beachten!

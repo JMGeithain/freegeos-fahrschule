@@ -1,0 +1,659 @@
+/***********************************************************************
+ *
+ *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  DATEI:     flogik.goh  -  Ablauf der Runden, Bedienung, Sichern
+ *
+ *  Eine "Runde" ist eine Liste von Fragen (sList) mit einer aktuellen
+ *  Position (sPos). StartRound fuellt sie, LoadPos zeigt eine Frage,
+ *  CheckAnswer bewertet, GoNext geht weiter oder beendet die Runde.
+ *
+ ***********************************************************************/
+
+#pragma code_seg("LogicCode")
+
+/***********************************************************************
+ *              Random
+ ***********************************************************************
+ * ZWECK:       Zufallszahl von 0 bis n - 1.
+ * VORGEHEN:    Linearer Kongruenzgenerator; benutzt werden die oberen
+ *              Bits, weil die unteren sich zu regelmaessig wiederholen.
+ ***********************************************************************/
+static word
+Random(word n)
+{
+    sSeed = sSeed * 1103515245UL + 12345;
+    return (word) ((sSeed >> 16) & 0x7fff) % n;
+}
+
+/* Teil der Fragenliste mischen: von sList[from] an n Eintraege */
+static void
+Shuffle(word from, word n)
+{
+    word i, k, t;
+
+    for (i = n; i > 1; i--) {
+        k = Random(i);
+        t = sList[from + i - 1];
+        sList[from + i - 1] = sList[from + k];
+        sList[from + k] = t;
+    }
+}
+
+/* ---------- Zeitgeber ---------- */
+
+static void
+StopClock(void)
+{
+    if (sTimerOn) TimerStop(sTimer, sTimerId);
+    sTimerOn = FALSE;
+}
+/* naechsten Tick in einer Sekunde bestellen */
+static void
+StartClock(void)
+{
+    StopClock();
+    sTimer = TimerStart(TIMER_EVENT_ONE_SHOT, @FPanel, TPS, MSG_FP_TICK, 0, &sTimerId);
+    sTimerOn = TRUE;
+}
+
+/* ---------- Toene ---------- */
+
+/* kurzer Ton: hoch = richtig, tief = falsch. SST_CUSTOM_NOTE achtet
+ * selbst darauf, ob der Ton in den Voreinstellungen aus ist. */
+static void
+Beep(Boolean ok)
+{
+    if (sOpts & OPT_SOUND) {
+        UserStandardSound(SST_CUSTOM_NOTE, ok ? 1047 : 175, ok ? 8 : 16);
+    }
+}
+
+/* ---------- Knopfleiste ---------- */
+
+static void
+Enable(optr o, Boolean on)
+{
+    if (on) @call o::MSG_GEN_SET_ENABLED(VUM_NOW);
+    else @call o::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+}
+
+/***********************************************************************
+ *              UpdateButtons
+ ***********************************************************************
+ * ZWECK:       Nur die Knoepfe aktiv lassen, die gerade etwas bewirken.
+ * AUFGERUFEN:  nach jedem Wechsel von Seite, Frage oder Zustand
+ ***********************************************************************/
+static void
+UpdateButtons(void)
+{
+    Boolean quest = sMode != M_START && sMode != M_RESULT;
+    Boolean open = quest && sDone[sPos] == D_OPEN;
+
+    Enable(@FBHome, sMode != M_START);
+    Enable(@FBPrev, quest && sMode != M_QUIZ && sPos > 0);
+    Enable(@FBCheck, open && sMode != M_EXAM && sMode != M_REVIEW);
+    Enable(@FBNext, sMode == M_RESULT ||
+           (quest && (sMode != M_QUIZ || !open) &&
+            (sMode != M_EXAM || sPos + 1 < sCount)));
+    Enable(@FBMark, sMode == M_EXAM);
+    Enable(@FBJoker, open && sMode == M_QUIZ && sJoker && !sStruck);
+    Enable(@FBSubmit, sMode == M_EXAM);
+}
+
+/* neue Seite: Knoepfe und Anzeige nachziehen */
+static void
+ShowPage(void)
+{
+    UpdateButtons();
+    Redraw();
+}
+
+/***********************************************************************
+ *              LoadPos
+ ***********************************************************************
+ * ZWECK:       Frage an Position pos der Runde anzeigen. Im Quiz beginnt
+ *              damit die Zeit fuer diese Frage.
+ ***********************************************************************/
+static void
+LoadPos(word pos)
+{
+    sPos = pos;
+    sStruck = 0;
+    sTimeUp = FALSE;
+    sHint = NullOptr;
+    LoadQuestion(sList[pos]);
+    sFitted = FALSE;
+    if (sMode == M_QUIZ) sEnd = TimerGetCount() + (dword) QUIZ_SEC * TPS;
+    ShowPage();
+}
+
+/***********************************************************************
+ *              GoHome
+ ***********************************************************************
+ * ZWECK:       Zur Uebersicht. Der Lernstand wird dabei gesichert.
+ ***********************************************************************/
+static void
+GoHome(void)
+{
+    StopClock();
+    sMode = M_START;
+    sHint = NullOptr;
+    sHintNum = 0xffff;
+    WriteSettings();
+    ShowPage();
+}
+
+/***********************************************************************
+ *              MakePerm
+ ***********************************************************************
+ * ZWECK:       Reihenfolge der Antworten einer Frage festlegen.
+ * PARAMETER:   n  Zahl der Antworten
+ * RUECKGABE:   je 2 Bit: welche Antwort steht in Zeile 0, 1, 2, 3
+ ***********************************************************************/
+static byte
+MakePerm(word n)
+{
+    byte p[MAX_ANS], t, r = 0;
+    word i, k;
+
+    for (i = 0; i < MAX_ANS; i++) p[i] = (byte) i;
+    if (sOpts & OPT_MIX) {
+        for (i = n; i > 1; i--) {
+            k = Random(i);
+            t = p[i - 1];
+            p[i - 1] = p[k];
+            p[k] = t;
+        }
+    }
+    for (i = 0; i < MAX_ANS; i++) r |= (byte) (p[i] << (2 * i));
+    return r;
+}
+
+/***********************************************************************
+ *              PickExam
+ ***********************************************************************
+ * ZWECK:       30 Fragen fuer die Pruefung ziehen: aus jedem Thema
+ *              gleich viele, zusammen moeglichst genau 110 Punkte.
+ * VORGEHEN:    Erst drei zufaellige Fragen je Thema. Dann werden Fragen
+ *              gegen andere desselben Themas getauscht, solange die
+ *              Summe dadurch nicht weiter von 110 abweicht.
+ *              sGiven dient solange als Zwischenspeicher der Punkte.
+ ***********************************************************************/
+static void
+PickExam(void)
+{
+    word  i, k, q, t, tries, per = EXAM_NUM / NUM_THEMES;
+    sword diff = -EXAM_POINTS, d;
+
+    for (i = 0; i < EXAM_NUM; ) {
+        t = i / per;
+        q = themeFirst[t] + Random(themeFirst[t + 1] - themeFirst[t]);
+        for (k = 0; k < i && sList[k] != q; k++) ;
+        if (k < i) continue;                    /* schon gezogen */
+        LoadQuestion(q);
+        sList[i] = q;
+        sGiven[i] = qPoints;
+        diff += qPoints;
+        i++;
+    }
+    for (tries = 0; diff && tries < 300; tries++) {
+        i = Random(EXAM_NUM);
+        t = i / per;
+        q = themeFirst[t] + Random(themeFirst[t + 1] - themeFirst[t]);
+        for (k = 0; k < EXAM_NUM && sList[k] != q; k++) ;
+        if (k < EXAM_NUM) continue;
+        LoadQuestion(q);
+        d = diff - sGiven[i] + qPoints;
+        if ((d < 0 ? -d : d) <= (diff < 0 ? -diff : diff)) {
+            sList[i] = q;
+            sGiven[i] = qPoints;
+            diff = d;
+        }
+    }
+    sCount = EXAM_NUM;
+    Shuffle(0, sCount);
+}
+
+/***********************************************************************
+ *              StartRound
+ ***********************************************************************
+ * ZWECK:       Neue Runde beginnen.
+ * AUFGERUFEN:  Menues, Uebersicht
+ * PARAMETER:   mode   M_LEARN, M_ERROR, M_QUIZ oder M_EXAM
+ *              theme  Thema (nur M_LEARN) oder THEME_ALL
+ * VORGEHEN:    Beim Lernen kommen die Fragen in der Reihenfolge falsch,
+ *              neu, einmal richtig, sicher - innerhalb jeder Gruppe
+ *              gemischt. So steht vorn, was am meisten bringt.
+ ***********************************************************************/
+static void
+StartRound(byte mode, word theme)
+{
+    static const byte order[4] = { ST_WRONG, ST_NEW, ST_ONCE, ST_SAFE };
+    word g, q, i, first;
+
+    StopClock();
+    sTheme = theme;
+    sCount = 0;
+    if (mode == M_EXAM) {
+        PickExam();
+    } else {
+        for (g = 0; g < 4; g++) {
+            if (mode == M_ERROR && g) break;    /* nur die falschen */
+            first = sCount;
+            for (q = 0; q < NUM_ALL; q++) {
+                if (mode != M_QUIZ && qState[q] != order[g]) continue;
+                if (theme != THEME_ALL && ThemeOf(q) != theme) continue;
+                sList[sCount++] = q;
+            }
+            Shuffle(first, sCount - first);
+            if (mode == M_QUIZ) break;          /* Quiz: Lernstand egal */
+        }
+        if (mode == M_QUIZ && sCount > QUIZ_NUM) sCount = QUIZ_NUM;
+    }
+    if (!sCount) {                              /* nichts zu ueben */
+        GoHome();
+        sHint = (mode == M_ERROR) ? @StrKeineFehler : @StrLeer;
+        Redraw();
+        return;
+    }
+
+    memset(sGiven, 0, sizeof(sGiven));
+    memset(sDone, D_OPEN, sizeof(sDone));
+    memset(sMark, 0, sizeof(sMark));
+    for (i = 0; i < sCount; i++) {
+        LoadQuestion(sList[i]);
+        sPerm[i] = MakePerm(qNum);
+    }
+    sLives = QUIZ_LIVES;
+    sJoker = QUIZ_JOKER;
+    sScore = sStreak = 0;
+    sMode = mode;
+    if (mode == M_EXAM) sEnd = TimerGetCount() + (dword) EXAM_SEC * TPS;
+    LoadPos(0);
+    if (mode == M_EXAM || mode == M_QUIZ) StartClock();
+}
+
+/* Lernstand einer Frage nach einer Antwort fortschreiben */
+static void
+Learned(word q, Boolean ok)
+{
+    if (!ok) qState[q] = ST_WRONG;
+    else if (qState[q] < ST_ONCE) qState[q] = ST_ONCE;
+    else qState[q] = ST_SAFE;
+}
+
+/***********************************************************************
+ *              CheckAnswer
+ ***********************************************************************
+ * ZWECK:       Aktuelle Antwort bewerten und Loesung zeigen (Lernen,
+ *              Fehler, Quiz). Richtig ist sie nur, wenn genau alle
+ *              richtigen Antworten angekreuzt sind.
+ * AUFGERUFEN:  Knopf Pruefen, Enter, ClockTick bei Zeitablauf
+ * VORGEHEN:    Quizpunkte: 20 je Fragenpunkt plus 2 je uebrige Sekunde,
+ *              ab der dritten richtigen Antwort in Folge die Haelfte mehr.
+ ***********************************************************************/
+static void
+CheckAnswer(void)
+{
+    Boolean ok = sGiven[sPos] == qRight;
+    word    p;
+
+    if (sMode != M_LEARN && sMode != M_ERROR && sMode != M_QUIZ) return;
+    if (sDone[sPos] != D_OPEN) return;
+    if (!sGiven[sPos] && !sTimeUp) {            /* noch nichts angekreuzt */
+        sHint = @StrWaehlen;
+        if (sMode != M_QUIZ) Redraw();
+        return;
+    }
+    sDone[sPos] = ok ? D_RIGHT : D_WRONG;
+    Learned(sList[sPos], ok);
+    if (sMode == M_QUIZ) {
+        if (ok) {
+            sStreak++;
+            p = (word) qPoints * 20 + SecLeft() * 2;
+            if (sStreak >= 3) p += p / 2;
+            sScore += p;
+        } else {
+            sStreak = 0;
+            sLives--;
+        }
+    }
+    Beep(ok);
+    ShowPage();
+}
+
+/* Pruefung bestanden? (nach FinishExam) */
+static Boolean
+ExamPassed(void)
+{
+    return sErrPoints <= EXAM_MAXERR && sFives < 2;
+}
+
+/* Lage der Nummernreihe auf der Ergebnisseite */
+static sword
+ResultBoxY(void)
+{
+    return sH - FTR_H - 40;
+}
+
+/***********************************************************************
+ *              FinishExam
+ ***********************************************************************
+ * ZWECK:       Pruefung auswerten und Ergebnis zeigen.
+ * AUFGERUFEN:  Abgeben, Ablauf der Zeit
+ ***********************************************************************/
+static void
+FinishExam(void)
+{
+    word    i;
+    Boolean ok;
+
+    StopClock();
+    sErrPoints = sFives = sNumRight = 0;
+    for (i = 0; i < sCount; i++) {
+        LoadQuestion(sList[i]);
+        ok = sGiven[i] == qRight;
+        sDone[i] = ok ? D_RIGHT : D_WRONG;
+        if (ok) {
+            sNumRight++;
+        } else {
+            sErrPoints += qPoints;
+            if (qPoints == 5) sFives++;
+        }
+        Learned(sList[i], ok);
+    }
+    sLast = M_EXAM;
+    sMode = M_RESULT;
+    WriteSettings();
+    Beep(ExamPassed());
+    ShowPage();
+}
+
+/***********************************************************************
+ *              FinishRound
+ ***********************************************************************
+ * ZWECK:       Lernrunde oder Quiz beenden; Quizpunkte in die
+ *              Bestenliste einsortieren.
+ * AUFGERUFEN:  GoNext
+ ***********************************************************************/
+static void
+FinishRound(void)
+{
+    word i, k;
+
+    StopClock();
+    sNumRight = 0;
+    for (i = 0; i < sCount; i++) if (sDone[i] == D_RIGHT) sNumRight++;
+    sRank = 0xff;
+    if (sMode == M_QUIZ && sScore) {
+        for (i = 0; i < QUIZ_BEST && sBest[i] >= sScore; i++) ;
+        if (i < QUIZ_BEST) {
+            for (k = QUIZ_BEST - 1; k > i; k--) sBest[k] = sBest[k - 1];
+            sBest[i] = sScore;
+            sRank = (byte) i;
+        }
+    }
+    sLast = sMode;
+    sMode = M_RESULT;
+    WriteSettings();
+    ShowPage();
+}
+
+/* Knopf Weiter: naechste Frage, am Ende das Ergebnis */
+static void
+GoNext(void)
+{
+    if (sMode == M_START) return;
+    if (sMode == M_RESULT) {
+        GoHome();
+        return;
+    }
+    if (sMode == M_QUIZ && sDone[sPos] == D_OPEN) return;
+    if (sPos + 1 < sCount && (sMode != M_QUIZ || sLives)) {
+        LoadPos(sPos + 1);
+    } else if (sMode == M_REVIEW) {
+        sMode = M_RESULT;                       /* zurueck zum Ergebnis */
+        ShowPage();
+    } else if (sMode != M_EXAM) {
+        FinishRound();
+    }
+}
+
+static void
+GoPrev(void)
+{
+    if (sMode == M_START || sMode == M_RESULT || sMode == M_QUIZ) return;
+    if (sPos) LoadPos(sPos - 1);
+}
+
+/* Antwort in Zeile i an- oder abkreuzen */
+static void
+ToggleAnswer(word i)
+{
+    byte bit;
+
+    if (i >= qNum || sDone[sPos] != D_OPEN) return;
+    bit = (byte) (1 << ((sPerm[sPos] >> (2 * i)) & 3));
+    if (sStruck & bit) return;                  /* vom Joker gestrichen */
+    sGiven[sPos] ^= bit;
+    sHint = NullOptr;
+    RedrawAnswer(i);
+}
+
+/* Pruefung: Frage zum spaeteren Ansehen merken */
+static void
+ToggleMark(void)
+{
+    if (sMode != M_EXAM) return;
+    sMark[sPos] ^= 1;
+    if (BeginDirect()) {
+        PaintFooter();
+        EndDirect();
+    }
+}
+
+/***********************************************************************
+ *              UseJoker
+ ***********************************************************************
+ * ZWECK:       Quiz: eine falsche Antwort streichen. Gibt es keine
+ *              falsche, bleibt der Joker erhalten.
+ ***********************************************************************/
+static void
+UseJoker(void)
+{
+    byte wrong = (byte) (((1 << qNum) - 1) & ~qRight);
+    word i;
+
+    if (sMode != M_QUIZ || sDone[sPos] != D_OPEN || !sJoker || sStruck || !wrong) return;
+    do {
+        i = Random(qNum);
+    } while (!(wrong & (1 << i)));
+    sStruck = (byte) (1 << i);
+    sGiven[sPos] &= (byte) ~sStruck;
+    sJoker--;
+    ShowPage();
+}
+
+/***********************************************************************
+ *              ClockTick
+ ***********************************************************************
+ * ZWECK:       Einmal je Sekunde: Uhr nachziehen. Ist die Zeit um, wird
+ *              die Quizfrage bewertet oder die Pruefung abgegeben.
+ * AUFGERUFEN:  MSG_FP_TICK
+ ***********************************************************************/
+static void
+ClockTick(void)
+{
+    if (!sTimerOn) return;                      /* Tick kam noch nach StopClock */
+    sTimerOn = FALSE;
+    if (sMode != M_QUIZ && sMode != M_EXAM) return;
+    if (!SecLeft()) {
+        if (sMode == M_EXAM) {
+            FinishExam();
+            return;
+        }
+        if (sDone[sPos] == D_OPEN) {
+            sTimeUp = TRUE;
+            sGiven[sPos] = 0;                   /* zu spaet zaehlt als falsch */
+            CheckAnswer();
+        }
+    } else {
+        RedrawClock();
+    }
+    StartClock();
+}
+
+/* ---------- Maus und Tastatur ---------- */
+
+static Boolean
+InBox(const Box *b, sword x, sword y)
+{
+    return x >= b->l && x < b->r && y >= b->t && y < b->b;
+}
+
+/* Nummernreihe: welche Frage liegt unter x? 0xffff = keine */
+static word
+BoxAt(sword x)
+{
+    word i;
+
+    if (x < MARGIN) return 0xffff;
+    i = (word) (x - MARGIN) / ((sW - 2 * MARGIN) / EXAM_NUM);
+    return i < sCount ? i : 0xffff;
+}
+
+/***********************************************************************
+ *              HandleClick
+ ***********************************************************************
+ * ZWECK:       Mausklick je nach Seite auswerten.
+ * AUFGERUFEN:  MSG_META_START_SELECT
+ * PARAMETER:   x, y  Punkt in der Zeichenflaeche
+ ***********************************************************************/
+static void
+HandleClick(sword x, sword y)
+{
+    word i;
+
+    if (sMode == M_START) {
+        if (InBox(&sCard[0], x, y)) StartRound(M_LEARN, THEME_ALL);
+        else if (InBox(&sCard[1], x, y)) StartRound(M_ERROR, THEME_ALL);
+        else if (InBox(&sCard[2], x, y)) StartRound(M_QUIZ, THEME_ALL);
+        else if (InBox(&sCard[3], x, y)) StartRound(M_EXAM, THEME_ALL);
+        else {
+            for (i = 0; i <= NUM_THEMES; i++) {
+                if (InBox(&sRow[i], x, y)) {
+                    StartRound(M_LEARN, i);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    if (sMode == M_RESULT) {
+        if (sLast == M_EXAM && y >= ResultBoxY() && y < ResultBoxY() + 20 &&
+            (i = BoxAt(x)) != 0xffff) {
+            sMode = M_REVIEW;
+            LoadPos(i);
+        }
+        return;
+    }
+    if ((sMode == M_EXAM || sMode == M_REVIEW) && y >= sH - FTR_H) {
+        if ((i = BoxAt(x)) != 0xffff) LoadPos(i);
+        return;
+    }
+    for (i = 0; i < qNum; i++) {
+        if (y >= sAnsY[i] && y < sAnsY[i] + sAnsH[i] &&
+            x >= MARGIN && x < MARGIN + sColW) {
+            ToggleAnswer(i);
+            return;
+        }
+    }
+}
+
+/***********************************************************************
+ *              HandleKey
+ ***********************************************************************
+ * ZWECK:       Taste auswerten: 1-4 ankreuzen, Enter pruefen/weiter,
+ *              Pfeile blaettern, M merken, J Joker, F1 Hilfe.
+ * AUFGERUFEN:  MSG_META_KBD_CHAR
+ * PARAMETER:   ch  Zeichen, im oberen Byte die Zeichenklasse
+ * RUECKGABE:   TRUE, wenn die Taste verbraucht ist
+ ***********************************************************************/
+static Boolean
+HandleKey(word ch)
+{
+    byte    c = (byte) ch;
+    Boolean quest = sMode != M_START && sMode != M_RESULT;
+
+    if (quest && c >= '1' && c <= '4') {        /* auch Ziffernblock */
+        ToggleAnswer(c - '1');
+        return TRUE;
+    }
+    if ((ch >> 8) == CS_CONTROL) {
+        switch (c) {
+        case VC_ENTER:
+            if (sMode == M_START) return FALSE;
+            if (quest && sMode != M_EXAM && sMode != M_REVIEW &&
+                sDone[sPos] == D_OPEN) CheckAnswer();
+            else GoNext();
+            return TRUE;
+        case VC_RIGHT:
+            if (quest) GoNext();
+            return quest;
+        case VC_LEFT:
+            GoPrev();
+            return quest;
+        case VC_F1:
+            HelpSendHelpNotification(HT_NORMAL_HELP, "TOC", HELP_FILE);
+            return TRUE;
+        }
+        return FALSE;
+    }
+    if (c == 'm' || c == 'M') {
+        ToggleMark();
+        return TRUE;
+    }
+    if (c == 'j' || c == 'J') {
+        UseJoker();
+        return TRUE;
+    }
+    return FALSE;
+}
+
+/* ---------- Einstellungen in GEOS.INI ---------- */
+
+/***********************************************************************
+ *              ReadSettings / WriteSettings
+ ***********************************************************************
+ * ZWECK:       Optionen, Bestenliste und Lernstand lesen und sichern.
+ * VORGEHEN:    Der Lernstand der eingebauten Fragen wird nur uebernommen,
+ *              wenn ihre Anzahl noch stimmt - nach einer neuen Fassung
+ *              waeren die Nummern sonst verschoben. Eigene Fragen werden
+ *              nicht gesichert, weil ihre Datei sich aendern kann.
+ ***********************************************************************/
+static void
+ReadSettings(void)
+{
+    word w, size;
+
+    if (!InitFileReadInteger(INI_CAT, "Optionen", &w)) sOpts = (byte) (w & 3);
+    InitFileReadDataBuffer(INI_CAT, "Bestenliste", sBest, sizeof(sBest), &size);
+    if (!InitFileReadInteger(INI_CAT, "Fragen", &w) && w == NUM_BUILTIN) {
+        InitFileReadDataBuffer(INI_CAT, "Lernstand", qState, NUM_BUILTIN, &size);
+        for (w = 0; w < NUM_BUILTIN; w++) {
+            if (qState[w] > ST_SAFE) qState[w] = ST_NEW;
+        }
+    }
+}
+
+static void
+WriteSettings(void)
+{
+    InitFileWriteInteger(INI_CAT, "Optionen", sOpts);
+    InitFileWriteData(INI_CAT, "Bestenliste", sBest, sizeof(sBest));
+    InitFileWriteInteger(INI_CAT, "Fragen", NUM_BUILTIN);
+    InitFileWriteData(INI_CAT, "Lernstand", qState, NUM_BUILTIN);
+    InitFileCommit();
+}
+
+#pragma code_seg()

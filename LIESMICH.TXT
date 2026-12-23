@@ -1,0 +1,26 @@
+FAHRSCHULE 1.0 FöR FREEGEOS
+===========================
+
+öbungsprogramm fÅr die TheorieprÅfung (Klasse B): 171 eigene öbungsfragen,
+Lernen mit ErklÑrung, Fehler Åben, Quiz und PrÅfung.
+Es ist NICHT der amtliche Fragenkatalog. Ohne GewÑhr, Stand Dezember 2026.
+
+INSTALLATION
+  FAHRSC.GEO in den Ordner WORLD kopieren und "Fahrschule" îffnen.
+  Einstellungen und Lernstand: GEOS.INI, Abschnitt [Fahrschule]
+
+EIGENE FRAGEN
+  FRAGEN.TXT in den Ordner DOCUMENT kopieren (Aufbau steht in der Datei).
+  Kreuzung Kabcdn:  a ich (blau), b von rechts (rot), c entgegen (gelb),
+  d von links (grÅn); g geradeaus, l links, r rechts, - kein Auto;
+  n = 0 kein Schild, 1 Vorfahrt gewÑhren, 2 Vorfahrt, 3 Stopp
+
+TASTEN
+  1-4 ankreuzen   Enter prÅfen/weiter   Pfeile blÑttern
+  M merken        J Joker               F1 Hilfe
+
+HILFE
+  Hilfedatei "Fahrschule Hilfe" (USERDATA\HELP), Kontext TOC.
+  Vorschlag: HILFE\HILFE-VORSCHLAG.TXT
+
+2026 (c) Johannes Mîller, Syhra - Apache-Lizenz 2.0

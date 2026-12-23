@@ -1,0 +1,25 @@
+Vorschlag für die Hilfedatei "Fahrschule Hilfe" (USERDATA\HELP)
+Das Programm ruft den Kontext TOC auf ("?" in der Titelleiste und F1).
+
+--- Kontext: TOC ---
+
+FAHRSCHULE
+
+Fahrschule hilft beim Üben für die theoretische Führerscheinprüfung der
+Klasse B. Die Fragen sind eigene Übungsfragen, nicht der amtliche Katalog.
+
+Lernen: Kreuzen Sie alle richtigen Antworten an und wählen Sie "Prüfen".
+Grün ist richtig, rot haben Sie falsch angekreuzt. Darunter steht, warum.
+
+Fehler üben: zeigt nur Fragen, die zuletzt falsch waren.
+
+Quiz: 15 Fragen, je 45 Sekunden. Jede falsche Antwort kostet eine der drei
+grünen Lampen. Der Joker streicht eine falsche Antwort. Schnelle Antworten
+und Serien ab drei richtigen bringen mehr Punkte.
+
+Prüfung: 30 Fragen in 45 Minuten. "Merken" setzt eine gelbe Ecke an die
+Nummer. Bestanden ist sie mit höchstens 10 Fehlerpunkten, aber nicht mit zwei
+falschen 5-Punkte-Fragen. Danach zeigt ein Klick auf die Nummern die Lösung.
+
+Tasten: 1-4 ankreuzen, Enter prüfen und weiter, Pfeile blättern, M merken,
+J Joker.

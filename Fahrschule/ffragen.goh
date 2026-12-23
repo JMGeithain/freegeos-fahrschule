@@ -1,0 +1,1292 @@
+/* Erzeugt von tools/gen_fragen.py aus fragen/fragen.txt - nicht von Hand
+ * aendern. Jede Frage ist ein Chunk (im ResEdit uebersetzbar), Aufbau wie
+ * in der Textdatei: Zeilen mit "?", "+", "-", "!", getrennt durch \r. */
+
+/* ---------- Gefahren erkennen ---------- */
+@start Fragen0, data;
+
+@chunk char Q0_01[] =
+    "? 4 - Ein Ball rollt zwischen geparkten Autos auf die Stra\247e. Wie reagieren Sie?\r"
+    "+ Sofort bremsen und bremsbereit bleiben\r"
+    "+ Damit rechnen, dass ein Kind hinterherl\212uft\r"
+    "- Hupen und mit gleichem Tempo weiterfahren\r"
+    "! Wo ein Ball ist, ist oft auch ein Kind. Kinder achten beim Spielen nicht auf den Verkehr.";
+
+@chunk char Q0_02[] =
+    "? 4 - Eine \212ltere Frau steht unschl\237ssig am Stra\247enrand. Was ist klug?\r"
+    "+ Tempo verringern und sie im Auge behalten\r"
+    "- Kurz aufblenden, damit sie stehen bleibt\r"
+    "- Schnell vorbeifahren, bevor sie losgeht\r"
+    "! \200ltere Menschen sch\212tzen Tempo und Entfernung manchmal falsch ein. Geben Sie ihnen Zeit.";
+
+@chunk char Q0_03[] =
+    "? 4 - Sie fahren an einer langen Reihe parkender Autos vorbei. Welche Gefahren lauern hier?\r"
+    "+ Eine Autot\237r kann pl\232tzlich aufgehen\r"
+    "+ Jemand tritt zwischen den Autos hervor\r"
+    "+ Ein Auto kann ohne Blinken ausparken\r"
+    "- Keine, parkende Autos bewegen sich nicht\r"
+    "! Halten Sie genug Seitenabstand und achten Sie auf Personen in den Autos, R\212der und R\237cklichter.";
+
+@chunk char Q0_04[] =
+    "? 3 - Nach Tagen ohne Regen beginnt es leicht zu nieseln. Warum ist die Stra\247e jetzt besonders glatt?\r"
+    "+ Staub, \205l und Wasser bilden einen Schmierfilm\r"
+    "- Weil Regentropfen auf Asphalt gefrieren\r"
+    "- Weil Reifen bei N\212sse h\212rter werden\r"
+    "! Erst kr\212ftiger Regen w\212scht den Schmierfilm weg. Bis dahin hilft nur: runter vom Gas.";
+
+@chunk char Q0_05[] =
+    "? 4 - Woran k\232nnen Sie Aquaplaning erkennen?\r"
+    "+ Die Lenkung f\237hlt sich pl\232tzlich ganz leicht an\r"
+    "+ Die Motordrehzahl kann ohne Gasgeben ansteigen\r"
+    "- Das Auto zieht kr\212ftiger als sonst\r"
+    "! Die Reifen schwimmen auf dem Wasser auf und verlieren den Kontakt zur Stra\247e.";
+
+@chunk char Q0_06[] =
+    "? 5 - Ihr Auto schwimmt auf einer Wasserfl\212che auf. Was tun Sie?\r"
+    "+ Fu\247 vom Gas, auskuppeln und das Lenkrad gerade halten\r"
+    "- Kr\212ftig gegenlenken\r"
+    "- Gas geben, um schnell durchzukommen\r"
+    "! Warten Sie, bis die Reifen wieder greifen. Hektisches Lenken f\237hrt danach zum Schleudern.";
+
+@chunk char Q0_07[] =
+    "? 4 - An welchen Stellen bildet sich im Winter besonders fr\237h Gl\212tte?\r"
+    "+ Auf Br\237cken\r"
+    "+ In schattigen Waldst\237cken\r"
+    "- In Tunneln\r"
+    "- Vor Tankstellen\r"
+    "! Br\237cken k\237hlen von oben und unten aus. Im Wald h\212lt sich Feuchtigkeit, die Sonne fehlt.";
+
+@chunk char Q0_08[] =
+    "? 4 - Ein Reh springt kurz vor Ihnen \237ber die Landstra\247e. Was ist richtig?\r"
+    "+ Bremsen und mit weiteren Tieren rechnen\r"
+    "+ Das Fernlicht abblenden\r"
+    "- Mit Fernlicht das Tier von der Stra\247e treiben\r"
+    "- In den Gegenverkehr ausweichen\r"
+    "! Rehe sind selten allein. Grelles Licht l\212hmt die Tiere, und riskantes Ausweichen ist meist schlimmer.";
+
+@chunk char Q0_09[] =
+    "? 4 - Warum werden Motorr\212der von Autofahrern leicht \237bersehen?\r"
+    "+ Ihre schmale Silhouette verschwindet im toten Winkel\r"
+    "+ Dachpfosten im Auto k\232nnen sie verdecken\r"
+    "- Weil Motorr\212der tags\237ber ohne Licht fahren m\237ssen\r"
+    "! Schauen Sie vor dem Abbiegen und Spurwechsel zweimal hin. Motorr\212der sind oft schneller da als gedacht.";
+
+@chunk char Q0_10[] =
+    "? 4 - Sie wollen rechts abbiegen. Rechts neben Ihnen verl\212uft ein Radweg. Worauf kommt es an?\r"
+    "+ Mit Schulterblick auf Radfahrer achten\r"
+    "+ Geradeaus fahrende Radfahrer durchlassen\r"
+    "- Z\237gig abbiegen, Radfahrer m\237ssen warten\r"
+    "! Radfahrer im toten Winkel sieht man nur mit Schulterblick. Beim Abbiegen haben sie Vorrang.";
+
+@chunk char Q0_11[] =
+    "? 4 - Vor Ihnen f\212hrt ein Lkw, der rechts abbiegen will, zun\212chst nach links. Was bedeutet das?\r"
+    "+ Er holt aus, um die Kurve zu schaffen\r"
+    "- Er macht Ihnen rechts Platz zum Vorbeifahren\r"
+    "- Der Fahrer hat sich umentschieden\r"
+    "! Fahren Sie nie rechts neben einen abbiegenden Lkw. Dort sieht der Fahrer Sie nicht.";
+
+@chunk char Q0_12[] =
+    "? 3 - Sie fahren aus dem Wald auf eine Br\237cke mit starkem Seitenwind. Was hilft?\r"
+    "+ Tempo verringern\r"
+    "+ Das Lenkrad mit beiden H\212nden festhalten\r"
+    "- Beschleunigen, damit das Auto stabiler liegt\r"
+    "! Seitenwind trifft oft schlagartig: auf Br\237cken, an Waldschneisen und beim \206berholen von Lkw.";
+
+@chunk char Q0_13[] =
+    "? 4 - Sie werden nachts von einem entgegenkommenden Auto geblendet. Was tun Sie?\r"
+    "+ Langsamer fahren\r"
+    "+ Zum rechten Fahrbahnrand schauen\r"
+    "- Selbst das Fernlicht einschalten\r"
+    "- Kurz die Augen schlie\247en\r"
+    "! Nach dem Blenden braucht das Auge einige Sekunden. In dieser Zeit fahren Sie fast blind.";
+
+@chunk char Q0_14[] =
+    "? 3 - Warum sind Elektroautos f\237r Fu\247g\212nger eine besondere Gefahr?\r"
+    "+ Bei niedrigem Tempo sind sie kaum zu h\232ren\r"
+    "- Weil sie keine Bremslichter haben\r"
+    "- Weil sie \237berall Vorrang haben\r"
+    "! Rechnen Sie als Fahrer damit, dass man Sie nicht bemerkt - etwa auf Parkpl\212tzen.";
+
+@chunk char Q0_15[] =
+    "? 4 Z5 Dieses Zeichen steht am Stra\247enrand. Was sagt es Ihnen?\r"
+    "+ Hier ist eine Gefahrstelle\r"
+    "- Hier m\237ssen Sie anhalten\r"
+    "- Hier endet die Vorfahrtstra\247e\r"
+    "! Das Ausrufezeichen im roten Dreieck warnt allgemein. Oft nennt ein Zusatzschild den Grund.";
+
+@chunk char Q0_16[] =
+    "? 4 - Kinder stehen an einer Haltestelle, gegen\237ber naht ihr Bus. Was kann passieren?\r"
+    "+ Sie rennen ohne zu schauen \237ber die Stra\247e\r"
+    "- Nichts, der Bus wartet ja immer\r"
+    "- Sie bleiben sicher stehen, bis Sie vorbei sind\r"
+    "! Wer den Bus erreichen will, denkt nicht an Autos. Bremsbereit und langsam fahren!";
+
+@chunk char Q0_17[] =
+    "? 3 - Sie fahren im Herbst bei tief stehender Sonne. Welche Folgen hat das?\r"
+    "+ Sie k\232nnen geblendet werden\r"
+    "+ Ampelfarben sind schlechter zu erkennen\r"
+    "- Der Bremsweg verk\237rzt sich\r"
+    "! Sonnenblende, saubere Scheiben und mehr Abstand helfen. Auch andere k\232nnen geblendet sein.";
+
+@chunk char Q0_18[] =
+    "? 4 - Laub liegt auf nasser Stra\247e. Wie wirkt sich das aus?\r"
+    "+ Der Bremsweg wird l\212nger\r"
+    "+ In Kurven kann das Auto rutschen\r"
+    "- Laub verbessert den Halt der Reifen\r"
+    "! Nasses Laub ist fast so rutschig wie Schneematsch.";
+
+@end Fragen0;
+
+/* ---------- Tempo und Abstand ---------- */
+@start Fragen1, data;
+
+@chunk char Q1_01[] =
+    "? 4 - Wie schnell d\237rfen Sie mit dem Auto innerorts h\232chstens fahren, wenn kein Schild etwas anderes sagt?\r"
+    "+ 50 km/h\r"
+    "- 30 km/h\r"
+    "- 60 km/h\r"
+    "! Ab der gelben Ortstafel gelten 50 km/h - auch wenn noch keine H\212user zu sehen sind.";
+
+@chunk char Q1_02[] =
+    "? 3 - Welches H\232chsttempo gilt f\237r Pkw ohne Anh\212nger auf einer gew\232hnlichen Landstra\247e?\r"
+    "+ 100 km/h\r"
+    "- 80 km/h\r"
+    "- 120 km/h\r"
+    "! Das ist die Obergrenze bei besten Bedingungen, kein Tempo, das man fahren muss.";
+
+@chunk char Q1_03[] =
+    "? 3 - Welche Richtgeschwindigkeit wird auf Autobahnen empfohlen?\r"
+    "+ 130 km/h\r"
+    "- 120 km/h\r"
+    "- 150 km/h\r"
+    "! Wer schneller f\212hrt, kann bei einem Unfall mithaften, selbst wenn er ihn nicht verursacht hat.";
+
+@chunk char Q1_04[] =
+    "? 5 - Wie lang ist der Anhalteweg nach der Faustformel bei 50 km/h auf trockener Stra\247e?\r"
+    "+ 40 Meter\r"
+    "- 25 Meter\r"
+    "- 15 Meter\r"
+    "- 65 Meter\r"
+    "! Reaktionsweg 5 x 3 = 15 m, Bremsweg 5 x 5 = 25 m, zusammen 40 m.";
+
+@chunk char Q1_05[] =
+    "? 5 - Wie lang ist der Anhalteweg nach der Faustformel bei 100 km/h?\r"
+    "+ 130 Meter\r"
+    "- 100 Meter\r"
+    "- 80 Meter\r"
+    "- 60 Meter\r"
+    "! Reaktionsweg 10 x 3 = 30 m, Bremsweg 10 x 10 = 100 m, zusammen 130 m.";
+
+@chunk char Q1_06[] =
+    "? 4 - Wie lang ist der Reaktionsweg bei 80 km/h nach der Faustformel?\r"
+    "+ 24 Meter\r"
+    "- 64 Meter\r"
+    "- 8 Meter\r"
+    "! Tempo durch 10 mal 3: 8 x 3 = 24 m. So weit fahren Sie, bevor die Bremse \237berhaupt wirkt.";
+
+@chunk char Q1_07[] =
+    "? 4 - Sie verdoppeln Ihr Tempo. Was geschieht mit dem Bremsweg?\r"
+    "+ Er wird viermal so lang\r"
+    "- Er wird doppelt so lang\r"
+    "- Er bleibt gleich, nur der Reaktionsweg w\212chst\r"
+    "! Der Bremsweg w\212chst mit dem Quadrat des Tempos: 30 km/h = 9 m, 60 km/h = 36 m.";
+
+@chunk char Q1_08[] =
+    "? 4 - Welchen Abstand halten Sie au\247erorts nach der Faustregel \"halber Tacho\" bei 100 km/h?\r"
+    "+ Etwa 50 Meter\r"
+    "- Etwa 20 Meter\r"
+    "- Etwa 100 Meter\r"
+    "! 50 m ist der Abstand zwischen zwei Leitpfosten. Bei N\212sse und schlechter Sicht mehr!";
+
+@chunk char Q1_09[] =
+    "? 4 - Wie messen Sie unterwegs einen sicheren Abstand am einfachsten?\r"
+    "+ Zwei Sekunden z\212hlen, nachdem der Vordermann einen festen Punkt passiert hat\r"
+    "- Den Abstand mit der Lichthupe absch\212tzen\r"
+    "- So nah fahren, dass das Kennzeichen gerade lesbar ist\r"
+    "! \"Einundzwanzig, zweiundzwanzig\" - erst dann sollten Sie selbst am festen Punkt sein.";
+
+@chunk char Q1_10[] =
+    "? 5 - Dichter Nebel, Sie sehen weniger als 50 Meter weit. Wie schnell d\237rfen Sie h\232chstens fahren?\r"
+    "+ 50 km/h\r"
+    "- 80 km/h\r"
+    "- 100 km/h, wenn die Stra\247e gerade ist\r"
+    "! Bei Sichtweite unter 50 m gilt \237berall h\232chstens 50 km/h. Oft ist sogar das zu schnell.";
+
+@chunk char Q1_11[] =
+    "? 4 T70 Was gilt ab diesem Schild?\r"
+    "+ Sie d\237rfen h\232chstens 70 km/h fahren\r"
+    "- Sie m\237ssen mindestens 70 km/h fahren\r"
+    "- 70 km/h ist nur eine Empfehlung\r"
+    "! Roter Rand bedeutet Verbot: Schneller als 70 km/h ist hier nicht erlaubt.";
+
+@chunk char Q1_12[] =
+    "? 4 - Wovon h\212ngt es ab, welches Tempo richtig ist?\r"
+    "+ Von Stra\247e, Verkehr, Sicht und Wetter\r"
+    "+ Vom eigenen K\232nnen und Befinden\r"
+    "- Nur von den Schildern\r"
+    "! Die erlaubte H\232chstgeschwindigkeit ist eine Grenze. Das passende Tempo ist oft niedriger.";
+
+@chunk char Q1_13[] =
+    "? 5 - Wie schnell d\237rfen Sie auf einer un\237bersichtlichen, schmalen Stra\247e ohne Mittellinie fahren?\r"
+    "+ So, dass Sie auf der halben \237berschaubaren Strecke anhalten k\232nnen\r"
+    "- So, dass Sie gerade noch vor der Kurve bremsen k\232nnen\r"
+    "- Immer 100 km/h, wenn kein Schild steht\r"
+    "! Kommt Ihnen jemand entgegen, braucht auch er Platz zum Anhalten. Darum nur halbe Sicht.";
+
+@chunk char Q1_14[] =
+    "? 4 - Bei welchem Abstand zum Vordermann wird Ihr Risiko deutlich gr\232\247er?\r"
+    "+ Wenn Sie weniger als den halben Tachowert in Metern halten\r"
+    "- Wenn Sie mehr als drei Sekunden Abstand lassen\r"
+    "- Wenn Sie so viel Platz lassen, dass andere einscheren\r"
+    "! Zu dichtes Auffahren ist eine der h\212ufigsten Unfallursachen und kann als N\232tigung gelten.";
+
+@chunk char Q1_15[] =
+    "? 3 - Warum f\212hrt man nach langer Autobahnfahrt in der Stadt oft zu schnell?\r"
+    "+ Das Gef\237hl f\237r Tempo hat sich an die hohe Geschwindigkeit gew\232hnt\r"
+    "- Der Tacho zeigt nach der Autobahn weniger an\r"
+    "- Die Reifen sind noch warm\r"
+    "! Schauen Sie nach der Ausfahrt bewusst auf den Tacho.";
+
+@chunk char Q1_16[] =
+    "? 4 - Ein Auto hinter Ihnen f\212hrt sehr dicht auf. Was ist vern\237nftig?\r"
+    "+ Ruhig bleiben und Vorbeifahren erm\232glichen\r"
+    "+ Selbst mehr Abstand nach vorne halten\r"
+    "- Kurz stark bremsen, um ihn zu warnen\r"
+    "! Mehr Abstand nach vorn erlaubt Ihnen sanftes Bremsen. So bleibt auch dem Dr\212ngler Zeit.";
+
+@chunk char Q1_17[] =
+    "? 4 - Mit welchem Tempo f\212hrt ein Pkw mit Anh\212nger auf der Autobahn, wenn keine Sondererlaubnis (Tempo-100-Plakette) da ist?\r"
+    "+ H\232chstens 80 km/h\r"
+    "- H\232chstens 100 km/h\r"
+    "- H\232chstens 130 km/h\r"
+    "! 100 km/h gibt es nur mit Plakette und passender technischer Ausstattung.";
+
+@end Fragen1;
+
+/* ---------- Vorfahrt ---------- */
+@start Fragen2, data;
+
+@chunk char Q2_01[] =
+    "? 5 Kgg--0 Kein Schild, keine Ampel. Sie fahren im blauen Auto. Wer f\212hrt zuerst?\r"
+    "+ Das rote Auto, denn es kommt von rechts\r"
+    "- Ich, denn ich fahre geradeaus\r"
+    "- Wer schneller ist\r"
+    "! Ohne Zeichen gilt rechts vor links. Rot kommt von rechts und hat Vorfahrt.";
+
+@chunk char Q2_02[] =
+    "? 5 Kg--g0 Kein Schild, keine Ampel. Sie fahren im blauen Auto. Was ist richtig?\r"
+    "+ Ich darf vor dem gr\237nen Auto fahren\r"
+    "- Ich muss das gr\237ne Auto durchlassen\r"
+    "! Gr\237n kommt von links. Aus dessen Sicht sind Sie von rechts und haben Vorfahrt.";
+
+@chunk char Q2_03[] =
+    "? 5 Kl-g-0 Sie wollen mit dem blauen Auto links abbiegen. Was m\237ssen Sie tun?\r"
+    "+ Das gelbe Auto durchfahren lassen\r"
+    "- Vor dem gelben Auto abbiegen\r"
+    "- Hupen und fahren\r"
+    "! Wer links abbiegt, l\212sst den geradeaus fahrenden Gegenverkehr durch.";
+
+@chunk char Q2_04[] =
+    "? 5 Kgg-g1 Sie n\212hern sich im blauen Auto dieser Kreuzung. Was gilt?\r"
+    "+ Ich muss Rot und Gr\237n durchlassen\r"
+    "- Nur Rot hat Vorfahrt vor mir\r"
+    "- Nur Gr\237n hat Vorfahrt vor mir\r"
+    "! \"Vorfahrt gew\212hren\" gilt f\237r den Querverkehr von beiden Seiten.";
+
+@chunk char Q2_05[] =
+    "? 5 Kg--g2 Sie fahren im blauen Auto auf der Vorfahrtstra\247e. Was gilt?\r"
+    "+ Ich habe Vorfahrt und bleibe trotzdem aufmerksam\r"
+    "- Das gr\237ne Auto darf zuerst fahren\r"
+    "! Ihr Schild gibt Ihnen Vorfahrt. Erzwingen d\237rfen Sie sie nicht, falls Gr\237n nicht wartet.";
+
+@chunk char Q2_06[] =
+    "? 5 Kgg--3 Was m\237ssen Sie an dieser Kreuzung tun?\r"
+    "+ Immer an der Haltlinie oder Sichtlinie anhalten\r"
+    "+ Das rote Auto durchlassen\r"
+    "- Nur anhalten, wenn jemand kommt\r"
+    "! Beim Stoppschild m\237ssen die R\212der stillstehen, auch wenn die Stra\247e leer ist.";
+
+@chunk char Q2_07[] =
+    "? 5 Kgl--0 Kein Schild. Sie fahren im blauen Auto geradeaus, Rot will links abbiegen. Wer darf zuerst?\r"
+    "+ Das rote Auto\r"
+    "- Ich, denn Rot ist Linksabbieger\r"
+    "! Linksabbieger warten nur auf den Gegenverkehr. Rot kommt aber von rechts und hat Vorfahrt.";
+
+@chunk char Q2_08[] =
+    "? 5 Kg-l-0 Sie fahren geradeaus, Gelb will links abbiegen. Wer wartet?\r"
+    "+ Das gelbe Auto\r"
+    "- Ich\r"
+    "! Linksabbieger warten auf den Gegenverkehr.";
+
+@chunk char Q2_09[] =
+    "? 5 Klg-g2 Sie wollen auf der Vorfahrtstra\247e links abbiegen. Von rechts kommt Rot, von links Gr\237n. Wer darf zuerst?\r"
+    "+ Ich im blauen Auto\r"
+    "- Das rote Auto\r"
+    "- Das gr\237ne Auto\r"
+    "! Sie haben Vorfahrt vor dem Querverkehr. Nur Gegenverkehr m\237ssten Sie durchlassen.";
+
+@chunk char Q2_10[] =
+    "? 5 Kggg-0 Von rechts kommt Rot, Gelb kommt entgegen. Alle wollen geradeaus. Wer muss auf wen warten?\r"
+    "+ Ich warte auf Rot\r"
+    "+ Rot wartet auf Gelb\r"
+    "- Gelb wartet auf mich\r"
+    "! Jeder schaut nach rechts: Von mir aus kommt Rot von rechts, von Rot aus kommt Gelb von rechts.";
+
+@chunk char Q2_11[] =
+    "? 4 Z14 Sie fahren in einen Kreisverkehr mit diesem Schild ein, dar\237ber steht \"Vorfahrt gew\212hren\". Was ist richtig?\r"
+    "+ Fahrzeuge im Kreis haben Vorfahrt\r"
+    "+ Beim Einfahren wird nicht geblinkt\r"
+    "+ Beim Ausfahren wird rechts geblinkt\r"
+    "- Beim Einfahren muss links geblinkt werden\r"
+    "! Nicht blinken beim Einfahren, blinken beim Ausfahren - dann wissen Wartende Bescheid.";
+
+@chunk char Q2_12[] =
+    "? 5 Z1 Wo m\237ssen Sie bei diesem Schild anhalten, wenn es keine Haltlinie gibt?\r"
+    "+ Dort, wo Sie die andere Stra\247e \237berblicken k\232nnen\r"
+    "- Genau neben dem Schild, dann ohne Halt weiter\r"
+    "- Gar nicht, ohne Linie reicht langsames Rollen\r"
+    "! Ohne Haltlinie halten Sie an der Sichtlinie. Dort entscheiden Sie, ob frei ist.";
+
+@chunk char Q2_13[] =
+    "? 5 Z2 Was verlangt dieses Schild?\r"
+    "+ Den Querverkehr durchlassen\r"
+    "+ Rechtzeitig langsamer werden\r"
+    "- In jedem Fall anhalten\r"
+    "! Anhalten m\237ssen Sie nur, wenn es n\232tig ist. Zeigen Sie durch Ihr Tempo, dass Sie warten.";
+
+@chunk char Q2_14[] =
+    "? 4 Z3 Was bedeutet dieses Schild?\r"
+    "+ Sie sind auf einer Vorfahrtstra\247e\r"
+    "+ Au\247erorts ist Parken auf der Fahrbahn verboten\r"
+    "- Die Vorfahrt gilt nur an der n\212chsten Kreuzung\r"
+    "! Die Vorfahrt gilt, bis sie durch ein anderes Zeichen endet.";
+
+@chunk char Q2_15[] =
+    "? 4 Z4 Was sagt dieses Schild aus?\r"
+    "+ Sie haben Vorfahrt an der n\212chsten Kreuzung\r"
+    "- Sie haben Vorfahrt bis zum Ende der Stra\247e\r"
+    "- An der n\212chsten Kreuzung gilt rechts vor links\r"
+    "! Der dicke Pfeil mit Querbalken gilt nur f\237r die eine folgende Kreuzung.";
+
+@chunk char Q2_16[] =
+    "? 4 Z6 Wer hat an der n\212chsten Kreuzung Vorfahrt?\r"
+    "+ Wer von rechts kommt\r"
+    "- Wer auf der breiteren Stra\247e f\212hrt\r"
+    "- Wer geradeaus f\212hrt\r"
+    "! Das Kreuz im Dreieck k\237ndigt eine Kreuzung mit rechts vor links an.";
+
+@chunk char Q2_17[] =
+    "? 4 - Sie kommen aus einem Feldweg auf eine Landstra\247e. Schilder gibt es nicht. Was gilt?\r"
+    "+ Ich muss alle auf der Landstra\247e durchlassen\r"
+    "- Es gilt rechts vor links\r"
+    "! Wer aus einem Feld- oder Waldweg kommt, muss immer warten.";
+
+@chunk char Q2_18[] =
+    "? 4 - Sie fahren von einem Grundst\237ck \237ber einen abgesenkten Bordstein auf die Stra\247e. Wer hat Vorrang?\r"
+    "+ Alle anderen, auch Fu\247g\212nger auf dem Gehweg\r"
+    "- Ich, wenn ich von rechts komme\r"
+    "- Ich, wenn ich vorher hupe\r"
+    "! Beim Einfahren darf niemand gef\212hrdet werden. Lassen Sie sich notfalls einweisen.";
+
+@chunk char Q2_19[] =
+    "? 5 - Hinter Ihnen naht ein Einsatzwagen mit Blaulicht und Martinshorn. Was tun Sie?\r"
+    "+ Sofort freie Bahn schaffen\r"
+    "+ Notfalls vorsichtig an die Seite fahren und halten\r"
+    "- Beschleunigen und vorausfahren\r"
+    "! Blaulicht und Horn zusammen hei\247en: sofort Platz machen, ohne andere zu gef\212hrden.";
+
+@chunk char Q2_20[] =
+    "? 5 - Ein Polizist steht mitten auf der Kreuzung mit ausgebreiteten Armen und schaut Sie an. Die Ampel zeigt Gr\237n. Was gilt?\r"
+    "+ Ich muss anhalten\r"
+    "- Ich darf fahren, die Ampel geht vor\r"
+    "! Zeichen der Polizei gehen vor Ampeln, Schildern und Regeln. Brust oder R\237cken hei\247t: Halt.";
+
+@end Fragen2;
+
+/* ---------- Fahren, Abbiegen, Parken ---------- */
+@start Fragen3, data;
+
+@chunk char Q3_01[] =
+    "? 4 - Welche Reihenfolge ist vor dem Abbiegen richtig?\r"
+    "+ Spiegel, Blinker, Einordnen, Schulterblick, Abbiegen\r"
+    "- Abbiegen, Blinker, Spiegel\r"
+    "- Schulterblick erst nach dem Abbiegen\r"
+    "! Der zweite Schulterblick direkt vor dem Abbiegen kann Leben retten.";
+
+@chunk char Q3_02[] =
+    "? 5 - Sie biegen links ab. Fu\247g\212nger wollen die Stra\247e \237berqueren, in die Sie einbiegen. Was gilt?\r"
+    "+ Ich lasse sie durch und warte wenn n\232tig\r"
+    "- Sie m\237ssen warten, weil ich fahre\r"
+    "- Ich fahre zwischen ihnen hindurch\r"
+    "! Beim Abbiegen haben Fu\247g\212nger Vorrang, auch ohne Zebrastreifen und Ampel.";
+
+@chunk char Q3_03[] =
+    "? 5 - Wann ist \206berholen verboten?\r"
+    "+ Bei unklarer Verkehrslage\r"
+    "+ Wenn der Gegenverkehr behindert werden k\232nnte\r"
+    "+ Am Zebrastreifen\r"
+    "- Immer, wenn jemand langsamer f\212hrt als erlaubt\r"
+    "! \206berholen Sie nur, wenn Sie den ganzen Weg \237berblicken und sicher wieder einscheren k\232nnen.";
+
+@chunk char Q3_04[] =
+    "? 4 - Mit welchem Seitenabstand \237berholen Sie innerorts einen Radfahrer?\r"
+    "+ Mindestens 1,5 Meter\r"
+    "- Mindestens 50 Zentimeter\r"
+    "- 1 Meter gen\237gt immer\r"
+    "! Radfahrer k\232nnen schwanken oder Schlagl\232chern ausweichen. Reicht der Platz nicht: dahinter bleiben.";
+
+@chunk char Q3_05[] =
+    "? 4 - Welcher Mindestabstand gilt au\247erorts beim \206berholen von Radfahrern?\r"
+    "+ 2 Meter\r"
+    "- 1 Meter\r"
+    "- 1,5 Meter\r"
+    "! Au\247erorts ist das Tempo h\232her und der Luftsog st\212rker.";
+
+@chunk char Q3_06[] =
+    "? 4 - Sie werden gerade \237berholt. Was d\237rfen Sie auf keinen Fall?\r"
+    "+ Schneller fahren\r"
+    "+ Nach links lenken\r"
+    "- Etwas Gas wegnehmen\r"
+    "! Wer beschleunigt, verl\212ngert das \206berholen und bringt alle in Gefahr.";
+
+@chunk char Q3_07[] =
+    "? 5 - Ein Linienbus mit Warnblinker rollt auf eine Haltestelle zu. Was gilt f\237r Sie dahinter?\r"
+    "+ Ich darf ihn nicht \237berholen\r"
+    "- Ich darf ihn z\237gig \237berholen\r"
+    "- Ich darf nur mit Hupe \237berholen\r"
+    "! Solange der Bus mit Warnblinklicht heranf\212hrt, ist \206berholen verboten.";
+
+@chunk char Q3_08[] =
+    "? 5 - Ein Bus steht mit Warnblinker an der Haltestelle. Wie kommen Sie vorbei?\r"
+    "+ Mit Schrittgeschwindigkeit und genug Abstand\r"
+    "+ Auch der Gegenverkehr muss Schritt fahren\r"
+    "- Mit 30 km/h, wenn niemand aussteigt\r"
+    "! Fahrg\212ste d\237rfen nicht gef\212hrdet werden. Notfalls m\237ssen Sie warten.";
+
+@chunk char Q3_09[] =
+    "? 4 - Ab wann gilt Halten als Parken?\r"
+    "+ Wenn Sie das Auto verlassen\r"
+    "+ Wenn Sie l\212nger als drei Minuten halten\r"
+    "- Erst nach zehn Minuten\r"
+    "! Kurz: Wer aussteigt und weggeht oder l\212nger als drei Minuten steht, parkt.";
+
+@chunk char Q3_10[] =
+    "? 3 - Wie viel Platz muss vor einer Kreuzung ohne Radweg mindestens frei bleiben, wenn Sie parken?\r"
+    "+ 5 Meter\r"
+    "- 2 Meter\r"
+    "- 15 Meter\r"
+    "! So behalten andere freie Sicht. Verl\212uft rechts ein baulicher Radweg, sind es 8 Meter.";
+
+@chunk char Q3_11[] =
+    "? 3 - Wie weit vor und hinter einem Haltestellenschild ist Parken verboten?\r"
+    "+ Je 15 Meter\r"
+    "- Je 5 Meter\r"
+    "- Je 50 Meter\r"
+    "! Busse brauchen den Platz zum An- und Abfahren.";
+
+@chunk char Q3_12[] =
+    "? 4 Z12 Was ist hier verboten?\r"
+    "+ Halten auf der Fahrbahn\r"
+    "+ Parken auf der Fahrbahn\r"
+    "- Das Durchfahren der Stra\247e\r"
+    "! Das volle Kreuz steht f\237r absolutes Haltverbot. Auch kurzes Aussteigenlassen ist nicht erlaubt.";
+
+@chunk char Q3_13[] =
+    "? 3 Z13 Was ist bei diesem Schild erlaubt?\r"
+    "+ Bis zu drei Minuten halten\r"
+    "+ Ohne Verz\232gerung be- und entladen\r"
+    "- Eine Stunde parken mit Parkscheibe\r"
+    "! Ein Schr\212gstrich bedeutet eingeschr\212nktes Haltverbot.";
+
+@chunk char Q3_14[] =
+    "? 3 - Sie parken am Berg mit dem Heck nach unten, rechts ist ein Bordstein. Wie sichern Sie das Auto?\r"
+    "+ Feststellbremse anziehen\r"
+    "+ Gang einlegen oder W\212hlhebel auf P\r"
+    "+ Vorderr\212der so einschlagen, dass sie am Bordstein Halt finden\r"
+    "- Nur den Leerlauf einlegen\r"
+    "! Doppelt gesichert ist besser: L\232st sich die Bremse, h\212lt der Gang oder der Bordstein.";
+
+@chunk char Q3_15[] =
+    "? 4 - Ein Fahrstreifen endet, der Verkehr staut sich. Wie funktioniert das Rei\247verschlussverfahren?\r"
+    "+ Bis zur Engstelle vorfahren und dort abwechselnd einf\212deln\r"
+    "- So fr\237h wie m\232glich die Spur wechseln\r"
+    "- Wer auf der freien Spur ist, muss niemanden hereinlassen\r"
+    "! Wird der Platz bis zum Ende genutzt, bleibt der Stau k\237rzer.";
+
+@chunk char Q3_16[] =
+    "? 4 - Sie wollen r\237ckw\212rts aus einer Parkl\237cke fahren. Was geh\232rt dazu?\r"
+    "+ Nach allen Seiten schauen, nicht nur in die Kamera\r"
+    "+ Sich einweisen lassen, wenn die Sicht fehlt\r"
+    "- Sich auf den Warnton verlassen\r"
+    "! Kleine Kinder sind f\237r Kamera und Sensoren manchmal unsichtbar.";
+
+@chunk char Q3_17[] =
+    "? 3 - In welcher Stra\247e d\237rfen Sie auch am linken Rand parken?\r"
+    "+ In einer Einbahnstra\247e\r"
+    "- In jeder Stra\247e innerorts\r"
+    "- Auf einer Vorfahrtstra\247e\r"
+    "! Sonst wird rechts geparkt, in Fahrtrichtung.";
+
+@chunk char Q3_18[] =
+    "? 4 - Wann d\237rfen Sie innerorts hupen?\r"
+    "+ Wenn Sie sich oder andere gef\212hrdet sehen\r"
+    "- Wenn der Vordermann bei Gr\237n tr\212umt\r"
+    "- Um jemanden abzuholen\r"
+    "! Au\247erorts d\237rfen Sie auch hupen, um ein \206berholen anzuk\237ndigen.";
+
+@chunk char Q3_19[] =
+    "? 5 Z16 Sie n\212hern sich einem Zebrastreifen. Eine Person will erkennbar hin\237ber. Was gilt?\r"
+    "+ Langsam heranfahren und anhalten\r"
+    "+ Hier darf nicht \237berholt werden\r"
+    "- Weiterfahren, solange sie noch auf dem Gehweg steht\r"
+    "! Fu\247g\212nger und Rollstuhlfahrer haben am Zebrastreifen Vorrang.";
+
+@chunk char Q3_20[] =
+    "? 4 - Der Verkehr stockt. Direkt vor Ihnen liegt ein Zebrastreifen. Was tun Sie?\r"
+    "+ Davor warten, bis dahinter Platz ist\r"
+    "- Auf dem Streifen halten, das geht schnell vorbei\r"
+    "! Wer darauf steht, zwingt Fu\247g\212nger zu gef\212hrlichen Umwegen.";
+
+@end Fragen3;
+
+/* ---------- Verkehrszeichen und Ampeln ---------- */
+@start Fragen4, data;
+
+@chunk char Q4_01[] =
+    "? 4 Z7 Was bedeutet dieses Schild?\r"
+    "+ Hier d\237rfen Sie nicht hineinfahren\r"
+    "- Hier d\237rfen Sie nicht parken\r"
+    "- Hier beginnt eine Sackgasse\r"
+    "! Es steht meist am Ende einer Einbahnstra\247e. Dahinter kommt Ihnen Verkehr entgegen!";
+
+@chunk char Q4_02[] =
+    "? 4 Z8 F\237r wen ist diese Stra\247e gesperrt?\r"
+    "+ F\237r Fahrzeuge aller Art\r"
+    "- Nur f\237r Lkw\r"
+    "- Nur f\237r Motorr\212der\r"
+    "! Der leere rote Ring sperrt f\237r alle Fahrzeuge. Ein Rad schieben darf man.";
+
+@chunk char Q4_03[] =
+    "? 4 Z11 Was ist ab hier verboten?\r"
+    "+ Mehrspurige Kraftfahrzeuge zu \237berholen\r"
+    "+ Motorr\212der mit Beiwagen zu \237berholen\r"
+    "- Fahrr\212der zu \237berholen\r"
+    "! Das Verbot sch\237tzt vor allem dort, wo die Sicht nicht reicht.";
+
+@chunk char Q4_04[] =
+    "? 3 Z10 Was endet an dieser Stelle?\r"
+    "+ Alle Streckenverbote wie Tempolimit und \206berholverbot\r"
+    "- Die Vorfahrtstra\247e\r"
+    "- Die Autobahn\r"
+    "! Danach gelten wieder die allgemeinen Regeln, etwa 100 km/h auf der Landstra\247e.";
+
+@chunk char Q4_05[] =
+    "? 3 Z17 Was gilt in der Stra\247e hinter diesem Schild?\r"
+    "+ Sie d\237rfen nur in Pfeilrichtung fahren\r"
+    "+ Mit Zusatzschild k\232nnen Radfahrer entgegenkommen\r"
+    "- Hier gilt immer Vorfahrt\r"
+    "! In vielen Einbahnstra\247en ist der Radverkehr in Gegenrichtung freigegeben.";
+
+@chunk char Q4_06[] =
+    "? 5 Z18 Was m\237ssen Sie an diesem Kreuz beachten?\r"
+    "+ Schienenfahrzeuge haben Vorrang\r"
+    "+ Mit m\212\247igem Tempo heranfahren\r"
+    "- Es gilt rechts vor links\r"
+    "! Das Andreaskreuz steht vor Bahn\237berg\212ngen. Ein Zug kann weder ausweichen noch schnell halten.";
+
+@chunk char Q4_07[] =
+    "? 5 - Am Bahn\237bergang blinkt oder leuchtet das rote Licht, die Schranke ist noch offen. Was tun Sie?\r"
+    "+ Vor dem Andreaskreuz warten\r"
+    "- Schnell noch hin\237berfahren\r"
+    "- Auf den Schienen halten und schauen\r"
+    "! Bei Rot ist das \206berqueren verboten - auch mit offener Schranke.";
+
+@chunk char Q4_08[] =
+    "? 3 Z19 Was k\237ndigt dieses Schild an?\r"
+    "+ Die Stra\247e hat am Ende keine Durchfahrt\r"
+    "- Eine Kreuzung mit Vorfahrt nach links\r"
+    "- Einen Parkplatz\r"
+    "! Manchmal zeigt das Schild, dass Fu\247g\212nger und Radfahrer trotzdem durchkommen.";
+
+@chunk char Q4_09[] =
+    "? 5 A1 Die Ampel zeigt dieses Licht. Was tun Sie?\r"
+    "+ Vor der Kreuzung anhalten\r"
+    "- Rechts abbiegen, wenn frei ist\r"
+    "! Rot hei\247t Halt. Rechts abbiegen geht nur mit dem Gr\237npfeil-Schild - und erst nach dem Anhalten.";
+
+@chunk char Q4_10[] =
+    "? 4 A2 Was bedeutet Rot und Gelb zusammen?\r"
+    "+ Gleich wird es Gr\237n, noch nicht losfahren\r"
+    "- Sie d\237rfen schon fahren\r"
+    "- Die Ampel ist gest\232rt\r"
+    "! Nutzen Sie die Zeit: Gang einlegen und schauen, ob die Kreuzung wirklich frei ist.";
+
+@chunk char Q4_11[] =
+    "? 4 A3 Die Ampel wechselt von Gr\237n auf dieses Licht. Was ist richtig?\r"
+    "+ Anhalten, wenn das gefahrlos m\232glich ist\r"
+    "- Gas geben, um noch durchzukommen\r"
+    "- Ohne R\237cksicht voll bremsen\r"
+    "! Gelb hei\247t: vor der Kreuzung auf das n\212chste Zeichen warten. Den Hintermann im Blick behalten!";
+
+@chunk char Q4_12[] =
+    "? 4 A4 Die Ampel zeigt Gr\237n, aber hinter der Kreuzung staut es sich. Was tun Sie?\r"
+    "+ Vor der Kreuzung warten\r"
+    "- In die Kreuzung einfahren und dort warten\r"
+    "! Wer in der Kreuzung steht, blockiert den Querverkehr, sobald dieser Gr\237n bekommt.";
+
+@chunk char Q4_13[] =
+    "? 5 Z21 Die Ampel ist rot, daneben h\212ngt dieses Schild. Was gilt?\r"
+    "+ Zuerst an der Haltlinie anhalten\r"
+    "+ Dann vorsichtig rechts abbiegen, wenn niemand behindert wird\r"
+    "- Ohne Halt rechts abbiegen\r"
+    "! Der Gr\237npfeil wirkt wie ein Stoppschild. Fu\247g\212nger und Querverkehr haben Vorrang.";
+
+@chunk char Q4_14[] =
+    "? 3 Z22 Worauf weist dieses Schild hin?\r"
+    "+ Auf eine starke Gef\212llstrecke\r"
+    "- Auf eine Steigung\r"
+    "- Auf Gl\212tte\r"
+    "! Vor dem Gef\212lle zur\237ckschalten: Der Motor bremst mit, die Bremsen bleiben k\237hl.";
+
+@chunk char Q4_15[] =
+    "? 4 Z23 Wie verhalten Sie sich bei diesem Schild?\r"
+    "+ Vor der Kurve bremsen, nicht erst darin\r"
+    "+ Rechts bleiben und die Kurve nicht schneiden\r"
+    "- In der Kurve \237berholen\r"
+    "! In der Kurve brauchen die Reifen ihren Halt zum Lenken, nicht zum Bremsen.";
+
+@chunk char Q4_16[] =
+    "? 3 Z24 Womit rechnen Sie nach diesem Schild?\r"
+    "+ Die Fahrbahn wird schmaler\r"
+    "+ Gegenverkehr kann mehr Platz brauchen\r"
+    "- Die Stra\247e bekommt eine zweite Spur\r"
+    "! Tempo verringern und notfalls vor der engen Stelle warten.";
+
+@chunk char Q4_17[] =
+    "? 4 Z31 Wer darf an der Engstelle zuerst fahren?\r"
+    "+ Der Gegenverkehr\r"
+    "- Ich\r"
+    "! Der rote Pfeil steht f\237r Sie: Wer Rot hat, wartet.";
+
+@chunk char Q4_18[] =
+    "? 4 Z30 Wer hat an dieser Engstelle Vorrang?\r"
+    "+ Ich\r"
+    "- Der Gegenverkehr\r"
+    "! Ihr Pfeil ist der gro\247e wei\247e. Fahren Sie trotzdem nur, wenn der andere wirklich wartet.";
+
+@chunk char Q4_19[] =
+    "? 4 Z27 Was gilt in diesem Bereich?\r"
+    "+ H\232chstens 30 km/h, bis die Zone endet\r"
+    "+ An Kreuzungen gilt meist rechts vor links\r"
+    "- 30 km/h gilt nur bis zur n\212chsten Kreuzung\r"
+    "! Ein Zonenschild wirkt im ganzen Gebiet, auch nach dem Abbiegen.";
+
+@chunk char Q4_20[] =
+    "? 3 Z29 Was bedeutet dieses blaue Schild?\r"
+    "+ Fahrzeuge, die nicht mindestens so schnell fahren k\232nnen, d\237rfen hier nicht fahren\r"
+    "- Hier darf man h\232chstens so schnell fahren\r"
+    "! Blau hei\247t Gebot. Bei Gl\212tte, Stau oder schlechter Sicht d\237rfen Sie langsamer sein.";
+
+@chunk char Q4_21[] =
+    "? 3 Z28 Was beginnt an diesem gelben Schild?\r"
+    "+ Das Tempolimit von 50 km/h\r"
+    "+ Die geschlossene Ortschaft\r"
+    "- Eine Tempo-30-Zone\r"
+    "! Schon ab dem Schild gilt 50. Also vorher Gas wegnehmen, nicht erst dahinter.";
+
+@end Fragen4;
+
+/* ---------- Autobahn und Landstra?e ---------- */
+@start Fragen5, data;
+
+@chunk char Q5_01[] =
+    "? 4 Z15 Was gilt auf einer Stra\247e mit diesem Schild?\r"
+    "+ Wenden und R\237ckw\212rtsfahren sind verboten\r"
+    "+ Halten ist auch auf dem Seitenstreifen verboten\r"
+    "- Radfahrer d\237rfen am Rand fahren\r"
+    "! Nur Fahrzeuge, die bauartbedingt schneller als 60 km/h fahren, d\237rfen auf die Autobahn.";
+
+@chunk char Q5_02[] =
+    "? 5 - Wo wird bei Stau auf einer dreispurigen Autobahn die Rettungsgasse gebildet?\r"
+    "+ Zwischen dem linken und dem mittleren Fahrstreifen\r"
+    "- Zwischen dem mittleren und dem rechten Fahrstreifen\r"
+    "- Auf dem Seitenstreifen\r"
+    "! Merkhilfe rechte Hand: Der Daumen ist die linke Spur, daneben ist die Gasse.";
+
+@chunk char Q5_03[] =
+    "? 5 - Wann m\237ssen Sie die Rettungsgasse bilden?\r"
+    "+ Sobald der Verkehr nur noch mit Schrittgeschwindigkeit rollt oder steht\r"
+    "- Erst, wenn das Blaulicht zu sehen ist\r"
+    "- Nur, wenn ein Schild es verlangt\r"
+    "! Stehen die Autos erst dicht an dicht, ist es zu sp\212t zum Rangieren.";
+
+@chunk char Q5_04[] =
+    "? 4 - Wie fahren Sie richtig auf die Autobahn auf?\r"
+    "+ Auf dem Beschleunigungsstreifen z\237gig Tempo aufnehmen\r"
+    "+ Den Verkehr auf der Autobahn durchlassen\r"
+    "- Am Anfang des Streifens anhalten und warten\r"
+    "! Nutzen Sie den ganzen Streifen. Spiegel, Blinker und Schulterblick geh\232ren dazu.";
+
+@chunk char Q5_05[] =
+    "? 5 - Ein Falschfahrer wird im Radio f\237r Ihre Strecke gemeldet. Was tun Sie?\r"
+    "+ Rechts fahren und nicht \237berholen\r"
+    "+ Tempo verringern und Abstand halten\r"
+    "- Auf der linken Spur bleiben, um besser zu sehen\r"
+    "! Falschfahrer glauben oft, rechts zu fahren - das ist Ihre linke Spur.";
+
+@chunk char Q5_06[] =
+    "? 5 - Sie haben Ihre Ausfahrt verpasst. Was ist erlaubt?\r"
+    "+ Bis zur n\212chsten Ausfahrt weiterfahren\r"
+    "- Auf dem Seitenstreifen zur\237cksetzen\r"
+    "- An der Mittelleitplanke wenden\r"
+    "! Ein kleiner Umweg kostet Minuten, R\237ckw\212rtsfahren vielleicht Leben.";
+
+@chunk char Q5_07[] =
+    "? 4 - Wie sichern Sie auf der Autobahn ein liegen gebliebenes Auto?\r"
+    "+ Warnblinklicht einschalten\r"
+    "+ Warnweste anziehen und Warndreieck weit genug aufstellen\r"
+    "+ Hinter die Leitplanke gehen\r"
+    "- Im Auto sitzen bleiben und warten\r"
+    "! Das Dreieck geh\232rt auf Autobahnen mindestens 150 m vor die Pannenstelle.";
+
+@chunk char Q5_08[] =
+    "? 4 - Auf der Autobahn ist rechts frei. Wo fahren Sie?\r"
+    "+ Rechts\r"
+    "- In der Mitte, da st\232rt man niemanden\r"
+    "- Links, wenn man mindestens 130 f\212hrt\r"
+    "! Es gilt das Rechtsfahrgebot. Die mittlere Spur ist erlaubt, wenn rechts ab und zu jemand f\212hrt.";
+
+@chunk char Q5_09[] =
+    "? 4 - Darf man auf der Autobahn rechts \237berholen?\r"
+    "+ Nur ausnahmsweise bei Kolonnen mit geringem Tempo und kleinem Unterschied\r"
+    "- Ja, wenn der Vordermann links tr\232delt\r"
+    "- Ja, immer mit Lichthupe\r"
+    "! Steht links die Schlange oder f\212hrt h\232chstens 60 km/h, darf rechts bis 20 km/h schneller gefahren werden.";
+
+@chunk char Q5_10[] =
+    "? 4 - Sie \237berholen auf der Landstra\247e ein Auto, das 80 f\212hrt, mit 100 km/h. Wie lang ist der Weg daf\237r etwa?\r"
+    "+ Mehrere Hundert Meter\r"
+    "- Rund 50 Meter\r"
+    "- Rund 100 Meter\r"
+    "! Sie sind nur 20 km/h schneller. Der Gegenverkehr kommt in derselben Zeit genauso weit.";
+
+@chunk char Q5_11[] =
+    "? 5 - Sie kommen mit den rechten R\212dern auf das weiche Bankett. Was tun Sie?\r"
+    "+ Gas wegnehmen und behutsam zur\237cklenken\r"
+    "- Das Lenkrad sofort kr\212ftig nach links rei\247en\r"
+    "- Voll beschleunigen\r"
+    "! Ruckartiges Lenken schleudert das Auto oft in den Gegenverkehr.";
+
+@chunk char Q5_12[] =
+    "? 3 - Wie weit stehen die Leitpfosten auf gerader Strecke normalerweise auseinander?\r"
+    "+ 50 Meter\r"
+    "- 25 Meter\r"
+    "- 100 Meter\r"
+    "! Praktisch zum Sch\212tzen: Sehen Sie nur einen Pfosten weit, gelten h\232chstens 50 km/h.";
+
+@chunk char Q5_13[] =
+    "? 3 - Warum steigen auf Landstra\247en die Unfallfolgen so stark an?\r"
+    "+ Es gibt Gegenverkehr, B\212ume und un\237bersichtliche Kurven\r"
+    "- Weil dort keine Verkehrsregeln gelten\r"
+    "- Weil Landstra\247en immer nass sind\r"
+    "! Die meisten t\232dlichen Unf\212lle passieren auf Landstra\247en, nicht auf Autobahnen.";
+
+@chunk char Q5_14[] =
+    "? 4 - Vor einem Tunnel: Was geh\232rt zum richtigen Verhalten?\r"
+    "+ Abblendlicht einschalten\r"
+    "+ Sonnenbrille abnehmen\r"
+    "- Fernlicht einschalten\r"
+    "- Im Tunnel wenden, wenn es sich staut\r"
+    "! Mehr Abstand halten und sich die Notausg\212nge merken.";
+
+@chunk char Q5_15[] =
+    "? 5 - Ihr Auto brennt im Tunnel und f\212hrt nicht mehr. Was ist wichtig?\r"
+    "+ Notruf absetzen, m\232glichst \237ber die Notrufstation\r"
+    "+ Den Tunnel \237ber den Notausgang verlassen\r"
+    "- Im Auto auf die Feuerwehr warten\r"
+    "! Rauch ist die gr\232\247te Gefahr. Autoschl\237ssel stecken lassen und zu Fu\247 raus.";
+
+@chunk char Q5_16[] =
+    "? 3 - Sie fahren mit Fernlicht, ein Auto kommt entgegen. Was tun Sie?\r"
+    "+ Rechtzeitig abblenden\r"
+    "- Erst abblenden, wenn der andere blinkt\r"
+    "- Fernlicht anlassen und rechts schauen\r"
+    "! Abblenden m\237ssen Sie auch, wenn Sie dicht hinter jemandem fahren.";
+
+@end Fragen5;
+
+/* ---------- Alkohol, Handy, F?hrerschein ---------- */
+@start Fragen6, data;
+
+@chunk char Q6_01[] =
+    "? 5 - Sie sind in der Probezeit. Wie viel Alkohol d\237rfen Sie vor dem Fahren trinken?\r"
+    "+ Gar keinen\r"
+    "- Ein Glas Bier\r"
+    "- So viel, dass Sie unter 0,5 Promille bleiben\r"
+    "! In der Probezeit und vor dem 21. Geburtstag gilt am Steuer ein Alkoholverbot.";
+
+@chunk char Q6_02[] =
+    "? 4 - Ab welchem Wert ist Fahren auch ohne Auff\212lligkeit eine Ordnungswidrigkeit, wenn man \237ber 21 und nicht in der Probezeit ist?\r"
+    "+ Ab 0,5 Promille\r"
+    "- Ab 0,8 Promille\r"
+    "- Ab 1,1 Promille\r"
+    "! Schon ab 0,3 Promille kann es bei Fahrfehlern oder einem Unfall strafbar sein.";
+
+@chunk char Q6_03[] =
+    "? 5 - Was bewirkt schon wenig Alkohol?\r"
+    "+ Man reagiert langsamer\r"
+    "+ Man \237bersch\212tzt sich\r"
+    "- Man sieht nachts besser\r"
+    "! Gef\212hrlich ist, dass man die eigene Schw\212che selbst kaum bemerkt.";
+
+@chunk char Q6_04[] =
+    "? 4 - Wie wird man nach dem Trinken schneller wieder n\237chtern?\r"
+    "+ Gar nicht, nur die Zeit hilft\r"
+    "- Mit starkem Kaffee\r"
+    "- Mit einer kalten Dusche\r"
+    "! Der K\232rper baut nur etwa 0,1 bis 0,15 Promille pro Stunde ab. Restalkohol am Morgen beachten!";
+
+@chunk char Q6_05[] =
+    "? 5 - Was gilt f\237r Cannabis und Autofahren in der Probezeit?\r"
+    "+ Es ist verboten, unter Cannabis-Einfluss zu fahren\r"
+    "- Bis zu einem Joint ist erlaubt\r"
+    "- Erlaubt, wenn man es \212rztlich nicht braucht\r"
+    "! F\237r Fahranf\212nger und unter 21 gilt ein Verbot, f\237r andere ein Grenzwert von 3,5 ng THC je ml Blutserum.";
+
+@chunk char Q6_06[] =
+    "? 5 - Darf man w\212hrend der Fahrt das Handy in die Hand nehmen?\r"
+    "+ Nein, auch nicht kurz an der roten Ampel\r"
+    "- Ja, wenn man nur liest\r"
+    "- Ja, wenn der Verkehr steht\r"
+    "! Erlaubt ist es nur, wenn das Auto steht und der Motor ganz aus ist. Start-Stopp z\212hlt nicht.";
+
+@chunk char Q6_07[] =
+    "? 4 - Sie schauen bei 50 km/h zwei Sekunden auf das Handy. Wie weit fahren Sie blind?\r"
+    "+ Etwa 28 Meter\r"
+    "- Etwa 5 Meter\r"
+    "- Etwa 10 Meter\r"
+    "! Bei 50 km/h legt man rund 14 Meter in jeder Sekunde zur\237ck.";
+
+@chunk char Q6_08[] =
+    "? 4 - Welche Zeichen verraten, dass Sie am Steuer zu m\237de werden?\r"
+    "+ Brennende Augen und h\212ufiges G\212hnen\r"
+    "+ Sie wissen nicht mehr, was Sie zuletzt gesehen haben\r"
+    "- Sie achten auf jedes Schild\r"
+    "! L\237ften und laute Musik t\212uschen nur. Anhalten und 15 bis 20 Minuten schlafen hilft.";
+
+@chunk char Q6_09[] =
+    "? 3 - Wie lange dauert die Probezeit nach dem ersten F\237hrerschein normalerweise?\r"
+    "+ Zwei Jahre\r"
+    "- Ein Jahr\r"
+    "- Drei Jahre\r"
+    "! Bei schweren Verst\232\247en kommen ein Aufbauseminar und zwei weitere Jahre dazu.";
+
+@chunk char Q6_10[] =
+    "? 4 - Ein Medikament macht laut Beipackzettel schl\212frig. Was hei\247t das f\237r Sie?\r"
+    "+ Vor dem Fahren Arzt oder Apotheke fragen\r"
+    "+ Im Zweifel nicht fahren\r"
+    "- Fahren ist erlaubt, denn es ist ja verschrieben\r"
+    "! Auch frei verk\212ufliche Mittel gegen Erk\212ltung oder Allergie k\232nnen m\237de machen.";
+
+@chunk char Q6_11[] =
+    "? 3 - Welche Papiere m\237ssen Sie beim Autofahren dabeihaben?\r"
+    "+ F\237hrerschein\r"
+    "+ Fahrzeugschein (Zulassungsbescheinigung Teil I)\r"
+    "- Fahrzeugbrief (Zulassungsbescheinigung Teil II)\r"
+    "! Teil II geh\232rt nach Hause. Er wird beim Verkauf des Autos gebraucht.";
+
+@chunk char Q6_12[] =
+    "? 4 - Wie m\237ssen Kinder unter 12 Jahren, die kleiner als 1,50 m sind, im Auto sitzen?\r"
+    "+ In einem geeigneten Kindersitz\r"
+    "- Auf dem Scho\247 eines Erwachsenen\r"
+    "- Einfach mit dem normalen Gurt\r"
+    "! Der Sitz muss zu Gr\232\247e und Gewicht passen und richtig befestigt sein.";
+
+@chunk char Q6_13[] =
+    "? 4 - Sie wollen eine Babyschale entgegen der Fahrtrichtung vorne einbauen. Was ist n\232tig?\r"
+    "+ Der Beifahrer-Airbag muss abgeschaltet sein\r"
+    "- Der Airbag muss eingeschaltet sein\r"
+    "- Das Fenster muss offen bleiben\r"
+    "! Ein ausl\232sender Airbag trifft die Schale mit enormer Wucht.";
+
+@chunk char Q6_14[] =
+    "? 4 - Wer ist daf\237r verantwortlich, dass Kinder im Auto gesichert sind?\r"
+    "+ Der Fahrer\r"
+    "- Nur die Eltern\r"
+    "- Die Kinder selbst ab 6 Jahren\r"
+    "! Pr\237fen Sie vor der Abfahrt, ob alle richtig angeschnallt sind.";
+
+@chunk char Q6_15[] =
+    "? 4 - Sie haben sich gerade heftig gestritten und sind w\237tend. Was ist vern\237nftig?\r"
+    "+ Erst abk\237hlen, dann fahren\r"
+    "- Sich beim schnellen Fahren abreagieren\r"
+    "! Wut lenkt ab und macht riskant. Ein paar Schritte zu Fu\247 wirken Wunder.";
+
+@chunk char Q6_16[] =
+    "? 5 - Freunde wollen mit einem betrunkenen Fahrer mitfahren. Was tun Sie?\r"
+    "+ Vom Fahren abhalten und Taxi oder Nachtbus vorschlagen\r"
+    "+ Selbst nicht einsteigen\r"
+    "- Mitfahren und gut aufpassen\r"
+    "! Wer mitf\212hrt, riskiert sein Leben und kann bei einem Unfall weniger Schadensersatz bekommen.";
+
+@end Fragen6;
+
+/* ---------- Technik und Ladung ---------- */
+@start Fragen7, data;
+
+@chunk char Q7_01[] =
+    "? 4 - Wie tief muss das Reifenprofil gesetzlich mindestens sein?\r"
+    "+ 1,6 Millimeter\r"
+    "- 1,0 Millimeter\r"
+    "- 3,0 Millimeter\r"
+    "! Empfohlen werden 3 mm bei Sommer- und 4 mm bei Winterreifen, denn bei N\212sse z\212hlt jeder Millimeter.";
+
+@chunk char Q7_02[] =
+    "? 4 W1 W\212hrend der Fahrt leuchtet diese rote Lampe. Was tun Sie?\r"
+    "+ Sofort sicher anhalten und den Motor abstellen\r"
+    "- Bis zur n\212chsten Inspektion weiterfahren\r"
+    "- Den Motor hochdrehen\r"
+    "! Fehlt der \205ldruck, geht der Motor in kurzer Zeit kaputt.";
+
+@chunk char Q7_03[] =
+    "? 3 W2 Diese Lampe leuchtet beim Fahren. Was stimmt nicht?\r"
+    "+ Die Batterie wird nicht geladen\r"
+    "- Der Tank ist leer\r"
+    "- Das Fernlicht ist an\r"
+    "! Lichtmaschine oder Keilriemen k\232nnen defekt sein. Bald f\212llt der Strom aus.";
+
+@chunk char Q7_04[] =
+    "? 5 W3 Diese rote Lampe geht nach dem L\232sen der Feststellbremse nicht aus. Was tun Sie?\r"
+    "+ Nicht weiterfahren und die Bremse pr\237fen lassen\r"
+    "- Nur langsam fahren, dann geht es\r"
+    "! Die Bremsfl\237ssigkeit kann fehlen. Ohne sichere Bremse darf das Auto nicht fahren.";
+
+@chunk char Q7_05[] =
+    "? 4 - Was sp\237ren Sie, wenn beim Vollbremsen das ABS arbeitet?\r"
+    "+ Das Bremspedal pulsiert\r"
+    "+ Das Auto bleibt lenkbar\r"
+    "- Die R\212der blockieren\r"
+    "! Pedal fest treten und nicht loslassen. Ausweichen ist dabei m\232glich.";
+
+@chunk char Q7_06[] =
+    "? 4 - Welche Folgen hat zu niedriger Reifendruck?\r"
+    "+ Das Auto liegt schlechter auf der Stra\247e\r"
+    "+ Der Reifen kann hei\247 werden und platzen\r"
+    "- Der Verbrauch sinkt\r"
+    "! Pr\237fen Sie den Druck bei kalten Reifen, am besten alle zwei Wochen und vor langen Fahrten.";
+
+@chunk char Q7_07[] =
+    "? 4 - Wann brauchen Sie in Deutschland Winterreifen?\r"
+    "+ Bei Glatteis, Schnee, Schneematsch, Eis- oder Reifgl\212tte\r"
+    "- Immer vom 1. Dezember bis 1. M\212rz\r"
+    "- Nur in den Bergen\r"
+    "! Die Pflicht h\212ngt vom Wetter ab. Die Reifen brauchen das Alpine-Symbol (Berg mit Schneeflocke).";
+
+@chunk char Q7_08[] =
+    "? 4 - Wie laden Sie schwere Gep\212ckst\237cke in den Kofferraum?\r"
+    "+ M\232glichst tief und nah an die R\237cksitzlehne\r"
+    "+ Mit Gurten oder Netz gegen Verrutschen gesichert\r"
+    "- Oben auf die leichten Sachen\r"
+    "! Bei einer Vollbremsung wird ein loser Koffer zum Geschoss.";
+
+@chunk char Q7_09[] =
+    "? 3 - Ihre Ladung ragt mehr als einen Meter \237ber die R\237ckstrahler hinaus. Was ist n\232tig?\r"
+    "+ Sie muss gekennzeichnet werden, zum Beispiel mit einer hellroten Fahne\r"
+    "- Es gen\237gt, langsam zu fahren\r"
+    "- Der Warnblinker muss dauernd an sein\r"
+    "! Bei Dunkelheit braucht es eine rote Leuchte und einen roten R\237ckstrahler.";
+
+@chunk char Q7_10[] =
+    "? 3 - Wie ver\212ndert schwere Dachladung das Fahren?\r"
+    "+ Das Auto neigt sich in Kurven st\212rker\r"
+    "+ Seitenwind wirkt kr\212ftiger\r"
+    "- Der Bremsweg wird k\237rzer\r"
+    "! Dachlast laut Betriebsanleitung beachten und langsamer fahren.";
+
+@chunk char Q7_11[] =
+    "? 3 - Was m\237ssen Sie im Auto dabeihaben?\r"
+    "+ Warndreieck\r"
+    "+ Warnweste\r"
+    "+ Verbandkasten\r"
+    "- Ersatzkanister\r"
+    "! Legen Sie die Weste griffbereit in den Innenraum, nicht unter das Gep\212ck.";
+
+@chunk char Q7_12[] =
+    "? 4 - Bis zu welcher zul\212ssigen Gesamtmasse d\237rfen Sie mit Klasse B ein Auto fahren?\r"
+    "+ 3.500 kg\r"
+    "- 2.500 kg\r"
+    "- 7.500 kg\r"
+    "! Ein Anh\212nger bis 750 kg geht immer. Ein schwererer nur, wenn beide zusammen h\232chstens 3.500 kg haben.";
+
+@chunk char Q7_13[] =
+    "? 3 - Ein neuer Pkw wird zugelassen. Wann muss er zum ersten Mal zur Hauptuntersuchung?\r"
+    "+ Nach drei Jahren\r"
+    "- Nach einem Jahr\r"
+    "- Nach f\237nf Jahren\r"
+    "! Danach alle zwei Jahre. Die runde Plakette am hinteren Kennzeichen zeigt den Termin.";
+
+@chunk char Q7_14[] =
+    "? 3 - Wann d\237rfen Sie die Nebelschlussleuchte einschalten?\r"
+    "+ Wenn Sie durch Nebel weniger als 50 Meter weit sehen\r"
+    "- Bei jedem Regen\r"
+    "- Immer nachts auf der Autobahn\r"
+    "! Bei besserer Sicht blendet sie den Hintermann und ist verboten.";
+
+@chunk char Q7_15[] =
+    "? 4 - Ihr Anh\212nger beginnt zu schlingern. Was ist richtig?\r"
+    "+ Sofort abbremsen und das Lenkrad festhalten\r"
+    "- Gas geben, um ihn zu strecken\r"
+    "- Schnell hin und her lenken\r"
+    "! Ursache ist oft zu hohes Tempo oder falsch verteilte Ladung.";
+
+@chunk char Q7_16[] =
+    "? 3 - Wie sollte die Kopfst\237tze eingestellt sein?\r"
+    "+ Oberkante etwa auf H\232he des Scheitels, nah am Kopf\r"
+    "- In Nackenh\232he\r"
+    "- So weit hinten wie m\232glich\r"
+    "! Richtig eingestellt sch\237tzt sie beim Auffahrunfall vor einer Halsverletzung.";
+
+@end Fragen7;
+
+/* ---------- Umwelt und Sparen ---------- */
+@start Fragen8, data;
+
+@chunk char Q8_01[] =
+    "? 3 - Wie fahren Sie sparsam?\r"
+    "+ Fr\237h hochschalten\r"
+    "+ Vorausschauend rollen lassen\r"
+    "- Jeden Gang voll ausdrehen\r"
+    "! Gleichm\212\247iges Fahren spart Kraftstoff und schont Bremsen und Nerven.";
+
+@chunk char Q8_02[] =
+    "? 3 - Im Winter: Darf der Motor vor der Abfahrt im Stand warmlaufen?\r"
+    "+ Nein, das ist unn\232tiger L\212rm und Abgas\r"
+    "- Ja, zehn Minuten sind empfohlen\r"
+    "! Kratzen Sie zuerst alle Scheiben frei und starten Sie erst dann.";
+
+@chunk char Q8_03[] =
+    "? 3 - Sie stehen l\212nger an einer geschlossenen Schranke. Was ist sinnvoll?\r"
+    "+ Den Motor ausschalten\r"
+    "- Den Motor ab und zu hochdrehen\r"
+    "! Schon ab rund 20 Sekunden Wartezeit lohnt sich das Abschalten.";
+
+@chunk char Q8_04[] =
+    "? 3 - Was erh\232ht den Verbrauch unn\232tig?\r"
+    "+ Ein leerer Dachgep\212cktr\212ger\r"
+    "+ Zu wenig Luft in den Reifen\r"
+    "- Rollen mit eingelegtem Gang\r"
+    "! Auch Ballast im Kofferraum und Kurzstrecken kosten viel Kraftstoff.";
+
+@chunk char Q8_05[] =
+    "? 3 - Wohin geh\232rt altes Motor\232l?\r"
+    "+ Zu einer Annahmestelle oder zur\237ck zum H\212ndler\r"
+    "- In den Hausm\237ll\r"
+    "- In den Gully\r"
+    "! Schon ein Liter \205l kann sehr viel Trinkwasser verderben.";
+
+@chunk char Q8_06[] =
+    "? 2 - Ihr Auto verliert \205l auf dem Parkplatz. Warum m\237ssen Sie handeln?\r"
+    "+ \205l verschmutzt Boden und Grundwasser\r"
+    "+ Zweiradfahrer k\232nnen auf der Spur st\237rzen\r"
+    "- Nur, weil es Flecken macht\r"
+    "! Gr\232\247ere \205lspuren meldet man der Polizei oder Feuerwehr.";
+
+@chunk char Q8_07[] =
+    "? 2 - Wie l\212sst sich unn\232tiger L\212rm vermeiden?\r"
+    "+ T\237ren leise schlie\247en\r"
+    "+ Nicht mit hoher Drehzahl anfahren\r"
+    "- Den Motor im Leerlauf laufen lassen\r"
+    "! Besonders nachts und in Wohngebieten freuen sich die Nachbarn.";
+
+@chunk char Q8_08[] =
+    "? 3 - Welche Fahrten belasten die Umwelt pro Kilometer besonders stark?\r"
+    "+ Viele kurze Fahrten mit kaltem Motor\r"
+    "- Gleichm\212\247ige Fahrten \237ber Land\r"
+    "! Der kalte Motor verbraucht mehr, und der Katalysator wirkt noch nicht richtig.";
+
+@chunk char Q8_09[] =
+    "? 3 - Welches Tempo spart auf der Autobahn am meisten Kraftstoff oder Strom?\r"
+    "+ Gleichm\212\247ige 100 bis 110 km/h\r"
+    "- Gleichm\212\247ige 160 km/h\r"
+    "- St\212ndiger Wechsel zwischen 90 und 150 km/h\r"
+    "! Der Luftwiderstand steigt mit dem Quadrat des Tempos.";
+
+@chunk char Q8_10[] =
+    "? 2 - Wo darf ein Auto nicht mit Shampoo gewaschen werden?\r"
+    "+ Auf unbefestigtem Boden, etwa auf einer Wiese\r"
+    "+ Am Bach oder See\r"
+    "- In der Waschanlage\r"
+    "! Waschanlagen fangen \205l und Schmutz auf. Viele Gemeinden verbieten das Waschen auf der Stra\247e.";
+
+@chunk char Q8_11[] =
+    "? 3 - Was bringt es, mit anderen zusammen im Auto zu fahren?\r"
+    "+ Weniger Verkehr und weniger Abgase\r"
+    "+ Geteilte Kosten\r"
+    "- Eine h\232here H\232chstgeschwindigkeit\r"
+    "! F\237r kurze Wege sind Rad, Bus oder die eigenen F\237\247e oft sogar schneller.";
+
+@chunk char Q8_12[] =
+    "? 3 - Wie bremst man ein Elektroauto oder Hybridauto sparsam ab?\r"
+    "+ Fr\237h vom Gas gehen und die Energier\237ckgewinnung nutzen\r"
+    "- Sp\212t und kr\212ftig bremsen\r"
+    "! Beim Rollen l\212dt der Motor als Generator die Batterie.";
+
+@end Fragen8;
+
+/* ---------- Unfall und Erste Hilfe ---------- */
+@start Fragen9, data;
+
+@chunk char Q9_01[] =
+    "? 5 - Sie kommen als Erster zu einem Unfall. Was tun Sie zuerst?\r"
+    "+ Anhalten und die Unfallstelle absichern\r"
+    "+ Dann den Notruf w\212hlen und Erste Hilfe leisten\r"
+    "- Fotos machen und weiterfahren\r"
+    "! Erst sichern, dann rufen, dann helfen. Wer nicht hilft, macht sich strafbar.";
+
+@chunk char Q9_02[] =
+    "? 5 - Welche Nummer w\212hlen Sie bei einem Notfall in ganz Europa?\r"
+    "+ 112\r"
+    "- 911\r"
+    "- 116 117\r"
+    "! Die 112 funktioniert kostenlos in jedem Handynetz.";
+
+@chunk char Q9_03[] =
+    "? 4 - Was geh\232rt in den Notruf?\r"
+    "+ Wo es passiert ist\r"
+    "+ Was passiert ist und wie viele Verletzte es gibt\r"
+    "- Wer Schuld hat\r"
+    "! Nicht auflegen, sondern auf R\237ckfragen der Leitstelle warten.";
+
+@chunk char Q9_04[] =
+    "? 5 - Eine Person ist bewusstlos, atmet aber normal. Was tun Sie?\r"
+    "+ In die stabile Seitenlage bringen\r"
+    "+ Die Atmung immer wieder pr\237fen\r"
+    "- Etwas zu trinken geben\r"
+    "! In Seitenlage bleiben die Atemwege frei. Niemals Bewusstlosen etwas einfl\232\247en.";
+
+@chunk char Q9_05[] =
+    "? 5 - Eine Person reagiert nicht und atmet nicht normal. Was tun Sie?\r"
+    "+ Notruf und sofort mit der Herzdruckmassage beginnen\r"
+    "- In die Seitenlage bringen und warten\r"
+    "- Die Beine massieren\r"
+    "! Etwa 100 bis 120 Mal pro Minute, 5 bis 6 cm tief, bis der Rettungsdienst \237bernimmt.";
+
+@chunk char Q9_06[] =
+    "? 5 - Welcher Rhythmus gilt bei der Wiederbelebung Erwachsener?\r"
+    "+ 30 Mal dr\237cken, 2 Mal beatmen\r"
+    "- 5 Mal dr\237cken, 5 Mal beatmen\r"
+    "- 10 Mal dr\237cken, 1 Mal beatmen\r"
+    "! Wer nicht beatmen kann oder will, dr\237ckt ohne Pause weiter. Das hilft auch.";
+
+@chunk char Q9_07[] =
+    "? 4 - Eine Wunde am Arm blutet stark. Wie helfen Sie?\r"
+    "+ Auf die Wunde dr\237cken\r"
+    "+ Einen Druckverband anlegen\r"
+    "- Die Wunde mit Wasser aussp\237len\r"
+    "! Einmalhandschuhe aus dem Verbandkasten sch\237tzen Sie und den Verletzten.";
+
+@chunk char Q9_08[] =
+    "? 4 - Ein verungl\237ckter Motorradfahrer ist bewusstlos. Darf man den Helm abnehmen?\r"
+    "+ Ja, vorsichtig und m\232glichst zu zweit\r"
+    "- Nein, auf keinen Fall\r"
+    "! Mit Helm l\212sst sich die Atmung nicht pr\237fen und freihalten. Kopf und Hals dabei st\237tzen.";
+
+@chunk char Q9_09[] =
+    "? 4 - Woran erkennen Sie einen Schock?\r"
+    "+ Blasse, kalte und feuchte Haut\r"
+    "+ Zittern und Unruhe\r"
+    "- Rote, warme Haut und gute Laune\r"
+    "! Hinlegen, zudecken, beruhigen und nicht allein lassen.";
+
+@chunk char Q9_10[] =
+    "? 4 - Sie haben beim Ausparken ein Auto besch\212digt, der Besitzer ist nicht da. Was ist richtig?\r"
+    "+ Angemessene Zeit warten, dann die Polizei verst\212ndigen\r"
+    "- Einen Zettel hinterlassen und wegfahren gen\237gt\r"
+    "- Wegfahren, wenn der Schaden klein ist\r"
+    "! Ein Zettel allein gen\237gt nicht. Sonst ist es Unfallflucht, und das ist eine Straftat.";
+
+@chunk char Q9_11[] =
+    "? 4 - Bei welchem Unfall sollten Sie die Polizei rufen?\r"
+    "+ Wenn jemand verletzt ist\r"
+    "+ Wenn Alkohol oder Drogen im Spiel sind\r"
+    "- Nur, wenn beide Autos nicht mehr fahren\r"
+    "! Auch bei Streit, hohem Schaden oder einem Unfall mit Wild ist die Polizei richtig.";
+
+@chunk char Q9_12[] =
+    "? 3 - Zwei Autos haben sich leicht ber\237hrt, niemand ist verletzt. Was tun die Beteiligten?\r"
+    "+ Schnell zur Seite fahren, damit der Verkehr l\212uft\r"
+    "+ Namen, Anschrift und Versicherung austauschen\r"
+    "- Mitten auf der Kreuzung stehen bleiben\r"
+    "! Vorher Fotos von der Lage der Autos machen.";
+
+@chunk char Q9_13[] =
+    "? 4 - Wie weit entfernt stellen Sie auf der Landstra\247e das Warndreieck auf?\r"
+    "+ Etwa 100 Meter\r"
+    "- Etwa 10 Meter\r"
+    "- Etwa 25 Meter\r"
+    "! Vor Kurven und Kuppen geh\232rt es davor, damit andere rechtzeitig bremsen k\232nnen.";
+
+@chunk char Q9_14[] =
+    "? 4 - Sie fahren an einer Unfallstelle vorbei, Helfer sind schon da. Was ist richtig?\r"
+    "+ Z\237gig und vorsichtig vorbeifahren\r"
+    "- Langsam fahren und filmen\r"
+    "- Anhalten und zuschauen\r"
+    "! Gaffen behindert die Rettung. Fotos von Verletzten oder Toten sind strafbar.";
+
+@chunk char Q9_15[] =
+    "? 4 - Warum soll ein Verletzter schnell aus dem Auto geholt werden, wenn es brennt?\r"
+    "+ Weil Feuer und Rauch lebensgef\212hrlich sind\r"
+    "- Weil der Motor sonst kaputtgeht\r"
+    "! Mit dem Rettungsgriff unter den Achseln ziehen. Eigene Sicherheit beachten!";
+
+@end Fragen9;
+
+/* Namen der Themen, getrennt durch "|" */
+@start StringsUI, data;
+@chunk char StrThemen[] =
+    "Gefahren erkennen|"
+    "Tempo und Abstand|"
+    "Vorfahrt|"
+    "Fahren, Abbiegen, Parken|"
+    "Verkehrszeichen und Ampeln|"
+    "Autobahn und Landstra\247e|"
+    "Alkohol, Handy, F\237hrerschein|"
+    "Technik und Ladung|"
+    "Umwelt und Sparen|"
+    "Unfall und Erste Hilfe|"
+    "Eigene Fragen|";
+@end StringsUI;
+
+#define NUM_THEMES  10      /* eingebaute Themen */
+#define NUM_BUILTIN 171     /* eingebaute Fragen */
+
+/* themeFirst[t] = erste Frage von Thema t, der letzte Wert = Anzahl */
+static const word themeFirst[NUM_THEMES + 1] = {
+    0, 18, 35, 55, 75, 96, 112, 128, 144, 156, 171
+};
+
+/* Verweise auf alle Fragen-Chunks */
+static const optr questTab[NUM_BUILTIN] = {
+    @Q0_01, @Q0_02, @Q0_03, @Q0_04, @Q0_05, @Q0_06, @Q0_07, @Q0_08,
+    @Q0_09, @Q0_10, @Q0_11, @Q0_12, @Q0_13, @Q0_14, @Q0_15, @Q0_16,
+    @Q0_17, @Q0_18, @Q1_01, @Q1_02, @Q1_03, @Q1_04, @Q1_05, @Q1_06,
+    @Q1_07, @Q1_08, @Q1_09, @Q1_10, @Q1_11, @Q1_12, @Q1_13, @Q1_14,
+    @Q1_15, @Q1_16, @Q1_17, @Q2_01, @Q2_02, @Q2_03, @Q2_04, @Q2_05,
+    @Q2_06, @Q2_07, @Q2_08, @Q2_09, @Q2_10, @Q2_11, @Q2_12, @Q2_13,
+    @Q2_14, @Q2_15, @Q2_16, @Q2_17, @Q2_18, @Q2_19, @Q2_20, @Q3_01,
+    @Q3_02, @Q3_03, @Q3_04, @Q3_05, @Q3_06, @Q3_07, @Q3_08, @Q3_09,
+    @Q3_10, @Q3_11, @Q3_12, @Q3_13, @Q3_14, @Q3_15, @Q3_16, @Q3_17,
+    @Q3_18, @Q3_19, @Q3_20, @Q4_01, @Q4_02, @Q4_03, @Q4_04, @Q4_05,
+    @Q4_06, @Q4_07, @Q4_08, @Q4_09, @Q4_10, @Q4_11, @Q4_12, @Q4_13,
+    @Q4_14, @Q4_15, @Q4_16, @Q4_17, @Q4_18, @Q4_19, @Q4_20, @Q4_21,
+    @Q5_01, @Q5_02, @Q5_03, @Q5_04, @Q5_05, @Q5_06, @Q5_07, @Q5_08,
+    @Q5_09, @Q5_10, @Q5_11, @Q5_12, @Q5_13, @Q5_14, @Q5_15, @Q5_16,
+    @Q6_01, @Q6_02, @Q6_03, @Q6_04, @Q6_05, @Q6_06, @Q6_07, @Q6_08,
+    @Q6_09, @Q6_10, @Q6_11, @Q6_12, @Q6_13, @Q6_14, @Q6_15, @Q6_16,
+    @Q7_01, @Q7_02, @Q7_03, @Q7_04, @Q7_05, @Q7_06, @Q7_07, @Q7_08,
+    @Q7_09, @Q7_10, @Q7_11, @Q7_12, @Q7_13, @Q7_14, @Q7_15, @Q7_16,
+    @Q8_01, @Q8_02, @Q8_03, @Q8_04, @Q8_05, @Q8_06, @Q8_07, @Q8_08,
+    @Q8_09, @Q8_10, @Q8_11, @Q8_12, @Q9_01, @Q9_02, @Q9_03, @Q9_04,
+    @Q9_05, @Q9_06, @Q9_07, @Q9_08, @Q9_09, @Q9_10, @Q9_11, @Q9_12,
+    @Q9_13, @Q9_14, @Q9_15
+};

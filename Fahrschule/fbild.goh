@@ -1,0 +1,598 @@
+/***********************************************************************
+ *
+ *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  DATEI:     fbild.goh  -  Bilder zu den Fragen, mit GEOS-Grafik gemalt
+ *
+ *  Alle Bilder sind in einem Feld von -100 bis +100 (x nach rechts, y
+ *  nach unten) entworfen. picX/picY ist die Mitte, picR der halbe
+ *  Durchmesser in Bildpunkten; PX und PY rechnen um. So passt jedes Bild
+ *  in jede Groesse, vom Kaertchen der Uebersicht bis zum grossen Fenster.
+ *
+ ***********************************************************************/
+
+/* Farbe: Index fuer 16 Farben, dazu der genaue Farbton */
+typedef struct {
+    byte idx, r, g, b;
+} FColor;
+
+static const FColor cWhite  = { C_WHITE,       255, 255, 255 };
+static const FColor cBlack  = { C_BLACK,         0,   0,   0 };
+static const FColor cRed    = { C_RED,         196,   0,  20 };
+static const FColor cBlue   = { C_BLUE,          0,  72, 160 };
+static const FColor cYellow = { C_YELLOW,      255, 208,   0 };
+static const FColor cGreen  = { C_GREEN,         0, 144,  56 };
+static const FColor cGray   = { C_DARK_GRAY,    96,  96, 100 };
+static const FColor cLight  = { C_LIGHT_GRAY, 214, 218, 224 };
+static const FColor cGrass  = { C_LIGHT_GREEN, 160, 208, 128 };
+static const FColor cPaleBlue  = { C_WHITE,       214, 230, 250 };
+static const FColor cPaleGreen = { C_WHITE,       216, 242, 216 };
+static const FColor cPaleRed   = { C_WHITE,       252, 220, 216 };
+static const FColor cPaleYell  = { C_WHITE,       255, 248, 214 };
+
+static sword picX, picY, picR;
+
+#pragma code_seg("SignCode")
+
+/* Flaechen-, Linien- und Textfarbe setzen */
+static void
+GArea(const FColor *c)
+{
+    if (sRgb) GrSetAreaColor(curGs, CF_RGB, c->r, c->g, c->b);
+    else GrSetAreaColor(curGs, CF_INDEX, c->idx, 0, 0);
+}
+static void
+GLine(const FColor *c)
+{
+    if (sRgb) GrSetLineColor(curGs, CF_RGB, c->r, c->g, c->b);
+    else GrSetLineColor(curGs, CF_INDEX, c->idx, 0, 0);
+}
+static void
+GText(const FColor *c)
+{
+    if (sRgb) GrSetTextColor(curGs, CF_RGB, c->r, c->g, c->b);
+    else GrSetTextColor(curGs, CF_INDEX, c->idx, 0, 0);
+}
+
+/* Entwurfsmass (-100..100) in Bildpunkte */
+static sword
+PS(sword v)
+{
+    return PCT(picR, v);
+}
+#define PX(v)   (picX + PS(v))
+#define PY(v)   (picY + PS(v))
+
+/* ---------- Grundformen im Entwurfsmass ---------- */
+
+static void
+Rect(sword l, sword t, sword r, sword b, const FColor *c)
+{
+    GArea(c);
+    GrFillRect(curGs, PX(l), PY(t), PX(r), PY(b));
+}
+
+static void
+Disc(sword x, sword y, sword rad, const FColor *c)
+{
+    GArea(c);
+    GrFillEllipse(curGs, PX(x) - PS(rad), PY(y) - PS(rad),
+                  PX(x) + PS(rad), PY(y) + PS(rad));
+}
+
+/***********************************************************************
+ *              Poly
+ ***********************************************************************
+ * ZWECK:       Gefuelltes Vieleck.
+ * PARAMETER:   t    Tabelle x, y, x, y, ... im Entwurfsmass
+ *              n    Zahl der Ecken (hoechstens 16)
+ *              pct  Vergroesserung in Prozent (100 = wie entworfen)
+ *              dy   Verschiebung nach unten
+ *              c    Farbe
+ ***********************************************************************/
+static void
+Poly(const sbyte *t, word n, word pct, sword dy, const FColor *c)
+{
+    static Point pt[16];
+    word i;
+
+    for (i = 0; i < n; i++) {
+        pt[i].P_x = PX((sword) t[2 * i] * (sword) pct / 100);
+        pt[i].P_y = PY((sword) t[2 * i + 1] * (sword) pct / 100 + dy);
+    }
+    GArea(c);
+    GrFillPolygon(curGs, ODD_EVEN, pt, n);
+}
+
+/* dicke Linie im Entwurfsmass; w = Dicke */
+static void
+Bar(sword x1, sword y1, sword x2, sword y2, sword w, const FColor *c)
+{
+    GLine(c);
+    GrSetLineWidth(curGs, MakeWWFixed(PS(w) > 0 ? PS(w) : 1));
+    GrDrawLine(curGs, PX(x1), PY(y1), PX(x2), PY(y2));
+    GrSetLineWidth(curGs, MakeWWFixed(1));
+}
+
+/* Text mittig um x/y; size = Schrifthoehe im Entwurfsmass */
+static void
+Label(const char *s, sword x, sword y, sword size, const FColor *c)
+{
+    sword h = PS(size);
+
+    if (h < 5) return;                      /* waere unleserlich */
+    GText(c);
+    GrSetTextStyle(curGs, TS_BOLD, 0);
+    GrSetFont(curGs, FID_DTC_URW_SANS, MakeWWFixed(h));
+    GrDrawText(curGs, PX(x) - (sword) GrTextWidth(curGs, s, 0) / 2,
+               PY(y) - PCT(h, 58), s, 0);
+    GrSetTextStyle(curGs, 0, TS_BOLD);
+}
+
+/* ---------- Umrisse der Schilder ---------- */
+
+static const sbyte tabUp[]   = { 0, -86, 98, 84, -98, 84 };
+static const sbyte tabDown[] = { 0, 86, 98, -84, -98, -84 };
+static const sbyte tabDia[]  = { 0, -98, 98, 0, 0, 98, -98, 0 };
+static const sbyte tabOct[]  = { -40, -96, 40, -96, 96, -40, 96, 40,
+                                 40, 96, -40, 96, -96, 40, -96, -40 };
+static const sbyte tabArrow[] = { 0, -56, 28, -18, 11, -18, 11, 60,
+                                  -11, 60, -11, -18, -28, -18 };
+
+/* Warnschild: rotes Dreieck, weisse Flaeche */
+static void
+Warn(void)
+{
+    Poly(tabUp, 3, 100, 0, &cRed);
+    Poly(tabUp, 3, 66, 9, &cWhite);
+}
+/* Verbotsschild: roter Ring */
+static void
+Ring(void)
+{
+    Disc(0, 0, 98, &cRed);
+    Disc(0, 0, 74, &cWhite);
+}
+/* blaues rundes Gebotsschild */
+static void
+Blue(void)
+{
+    Disc(0, 0, 98, &cWhite);
+    Disc(0, 0, 94, &cBlue);
+}
+/* blaues quadratisches Hinweisschild */
+static void
+BlueBox(void)
+{
+    Rect(-94, -94, 94, 94, &cBlue);
+}
+
+/* Auto von hinten: Dach und Aufbau, Mitte x/y */
+static void
+CarBack(sword x, sword y, const FColor *c)
+{
+    Rect(x - 17, y - 25, x + 17, y - 4, c);
+    Rect(x - 25, y - 4, x + 25, y + 18, c);
+    Rect(x - 22, y + 18, x - 11, y + 28, c);
+    Rect(x + 11, y + 18, x + 22, y + 28, c);
+    Rect(x - 12, y - 20, x + 12, y - 6, &cWhite);
+}
+
+/* Kreisverkehr: drei Bogen gegen den Uhrzeigersinn mit Spitzen */
+static void
+Roundabout(void)
+{
+    static const word  from[3] = { 95, 215, 335 };
+    static const word  to[3]   = { 200, 320, 440 };
+    static const sbyte head[3][6] = {
+        { -76, 27, -20, 7, -28, 48 },
+        {  61, 51, 16, 13, 56, 0 },
+        {  14, -79, 4, -22, -28, -48 }
+    };
+    word i;
+
+    GLine(&cWhite);
+    GrSetLineWidth(curGs, MakeWWFixed(PS(17) > 0 ? PS(17) : 1));
+    for (i = 0; i < 3; i++) {
+        GrDrawArc(curGs, PX(-48), PY(-48), PX(48), PY(48), from[i],
+                  to[i], ACT_OPEN);
+    }
+    GrSetLineWidth(curGs, MakeWWFixed(1));
+    for (i = 0; i < 3; i++) Poly(head[i], 3, 100, 0, &cWhite);
+}
+
+/***********************************************************************
+ *              DrawSign
+ ***********************************************************************
+ * ZWECK:       Verkehrszeichen malen (vereinfacht nach StVO).
+ * AUFGERUFEN:  DrawPicture, Crossing, PaintStart
+ * PARAMETER:   nr       Nummer aus dem Kuerzel "Z.." in fragen.txt
+ *              x, y, r  Mitte und halbe Groesse in Bildpunkten
+ ***********************************************************************/
+static void
+DrawSign(word nr, sword x, sword y, sword r)
+{
+    static const sbyte slope[] = { -32, 16, 40, 50, -32, 50 };
+    static const sbyte curve[] = { 23, -1, -2, 5, 17, 24 };
+    static const sbyte side[]  = { 52, 0, 8, -34, 8, -12, -50, -12,
+                                   -50, 12, 8, 12, 8, 34 };
+    static const sbyte way[]   = { 88, 0, 56, -34, 56, -17, -86, -17,
+                                   -86, 17, 56, 17, 56, 34 };
+    static const sbyte lane[]  = { -14, -62, 14, -62, 52, 70, -52, 70 };
+    static const sbyte walk[]  = { 0, -66, 74, 62, -74, 62 };
+
+    picX = x;
+    picY = y;
+    picR = r;
+    switch (nr) {
+    case 1:                                     /* Halt! Vorfahrt gewaehren */
+        Poly(tabOct, 8, 102, 0, &cBlack);
+        Poly(tabOct, 8, 100, 0, &cWhite);
+        Poly(tabOct, 8, 92, 0, &cRed);
+        Label(STR(@StrStop), 0, 0, 66, &cWhite);
+        break;
+    case 2:                                     /* Vorfahrt gewaehren */
+        Poly(tabDown, 3, 100, 0, &cRed);
+        Poly(tabDown, 3, 64, -9, &cWhite);
+        break;
+    case 3:                                     /* Vorfahrtstrasse */
+        Poly(tabDia, 4, 102, 0, &cBlack);
+        Poly(tabDia, 4, 97, 0, &cWhite);
+        Poly(tabDia, 4, 68, 0, &cYellow);
+        break;
+    case 4:                                     /* Vorfahrt, naechste Kreuzung */
+        Warn();
+        Poly(tabArrow, 7, 74, 22, &cBlack);
+        Bar(-34, 34, 34, 34, 9, &cBlack);
+        break;
+    case 5:                                     /* Gefahrstelle */
+        Warn();
+        Rect(-8, -26, 8, 30, &cBlack);
+        Disc(0, 46, 9, &cBlack);
+        break;
+    case 6:                                     /* rechts vor links */
+        Warn();
+        Bar(-28, -6, 28, 54, 15, &cBlack);
+        Bar(28, -6, -28, 54, 15, &cBlack);
+        break;
+    case 7:                                     /* Einfahrt verboten */
+        Disc(0, 0, 98, &cRed);
+        Rect(-72, -18, 72, 18, &cWhite);
+        break;
+    case 8:                                     /* Fahrzeuge aller Art verboten */
+        Ring();
+        break;
+    case 10:                                    /* Ende aller Streckenverbote */
+        Disc(0, 0, 98, &cGray);
+        Disc(0, 0, 92, &cWhite);
+        Bar(-62, 44, 44, -62, 6, &cGray);
+        Bar(-54, 54, 54, -54, 6, &cGray);
+        Bar(-44, 62, 62, -44, 6, &cGray);
+        break;
+    case 11:                                    /* Ueberholverbot */
+        Ring();
+        CarBack(-30, 0, &cRed);
+        CarBack(30, 0, &cBlack);
+        break;
+    case 12:                                    /* absolutes Haltverbot */
+    case 13:                                    /* eingeschraenktes Haltverbot */
+        Disc(0, 0, 98, &cRed);
+        Disc(0, 0, 76, &cBlue);
+        Bar(-54, -54, 54, 54, 20, &cRed);
+        if (nr == 12) Bar(54, -54, -54, 54, 20, &cRed);
+        break;
+    case 14:                                    /* Kreisverkehr */
+        Blue();
+        Roundabout();
+        break;
+    case 15:                                    /* Autobahn */
+        BlueBox();
+        Poly(lane, 4, 100, 0, &cWhite);
+        Bar(0, -62, 0, 70, 7, &cBlue);
+        Rect(-74, -34, 74, -18, &cBlue);
+        Rect(-74, -32, 74, -20, &cWhite);
+        break;
+    case 16:                                    /* Fussgaengerueberweg */
+        BlueBox();
+        Poly(walk, 3, 100, 0, &cWhite);
+        Disc(3, -28, 9, &cBlack);
+        Bar(2, -18, 0, 14, 13, &cBlack);        /* Rumpf */
+        Bar(0, 12, 18, 44, 8, &cBlack);         /* Beine */
+        Bar(0, 12, -18, 44, 8, &cBlack);
+        Bar(2, -12, 20, 6, 6, &cBlack);         /* Arme */
+        Bar(2, -12, -16, 6, 6, &cBlack);
+        Rect(-58, 48, -34, 56, &cBlack);        /* Streifen */
+        Rect(-12, 48, 12, 56, &cBlack);
+        Rect(34, 48, 58, 56, &cBlack);
+        break;
+    case 17:                                    /* Einbahnstrasse */
+        Rect(-100, -42, 100, 42, &cBlue);
+        Poly(way, 7, 100, 0, &cWhite);
+        Label(STR(@StrEinbahn), -10, 0, 21, &cBlack);
+        break;
+    case 18:                                    /* Andreaskreuz */
+        Bar(-66, -84, 66, 84, 28, &cRed);
+        Bar(66, -84, -66, 84, 28, &cRed);
+        Bar(-44, -56, 44, 56, 28, &cWhite);
+        Bar(44, -56, -44, 56, 28, &cWhite);
+        Bar(-53, -46, 34, 65, 2, &cBlack);      /* Rand der weissen Balken */
+        Bar(53, -46, -34, 65, 2, &cBlack);
+        Bar(-34, -65, 53, 46, 2, &cBlack);
+        Bar(34, -65, -53, 46, 2, &cBlack);
+        Bar(-42, -53, 42, 53, 24, &cWhite);
+        Bar(42, -53, -42, 53, 24, &cWhite);
+        break;
+    case 19:                                    /* Sackgasse */
+        BlueBox();
+        Rect(-13, -30, 13, 94, &cWhite);
+        Rect(-52, -56, 52, -28, &cWhite);
+        Rect(-48, -52, 48, -32, &cRed);
+        break;
+    case 21:                                    /* Gruenpfeil neben roter Ampel */
+        Rect(-84, -84, 84, 84, &cBlack);
+        Poly(side, 7, 125, 0, &cGreen);
+        break;
+    case 22:                                    /* Gefaelle */
+        Warn();
+        Poly(slope, 3, 100, 0, &cBlack);
+        Label(STR(@StrProzent), 3, 4, 25, &cBlack);
+        break;
+    case 23:                                    /* Rechtskurve */
+        Warn();
+        Bar(-14, 54, -14, 32, 13, &cBlack);
+        Bar(-14, 35, 9, 13, 13, &cBlack);
+        Poly(curve, 3, 100, 0, &cBlack);
+        break;
+    case 24:                                    /* verengte Fahrbahn */
+        Warn();
+        Bar(-34, 54, -34, 34, 8, &cBlack);
+        Bar(-34, 34, -13, 12, 8, &cBlack);
+        Bar(-13, 12, -13, -14, 8, &cBlack);
+        Bar(34, 54, 34, 34, 8, &cBlack);
+        Bar(34, 34, 13, 12, 8, &cBlack);
+        Bar(13, 12, 13, -14, 8, &cBlack);
+        break;
+    case 27:                                    /* Tempo-30-Zone */
+        Rect(-76, -98, 76, 98, &cBlack);
+        Rect(-73, -95, 73, 95, &cWhite);
+        Label(STR(@StrZone), 0, 74, 44, &cBlack);
+        picY = PY(-20);
+        picR = PCT(picR, 66);
+        Ring();
+        Label("30", 0, 0, 90, &cBlack);
+        break;
+    case 28:                                    /* Ortstafel */
+        Rect(-100, -62, 100, 62, &cBlack);
+        Rect(-97, -59, 97, 59, &cYellow);
+        Label(STR(@StrOrt), 0, -14, 34, &cBlack);
+        Label(STR(@StrKreis), 0, 30, 20, &cBlack);
+        break;
+    case 29:                                    /* Mindestgeschwindigkeit */
+        Blue();
+        Label("30", 0, 0, 100, &cWhite);
+        break;
+    case 30:                                    /* Vorrang vor dem Gegenverkehr */
+        BlueBox();
+        Rect(16, -30, 40, 72, &cWhite);
+        Bar(28, -72, 58, -28, 4, &cWhite);
+        {
+            static const sbyte up[]  = { 28, -78, 62, -28, -6, -28 };
+            static const sbyte dn[]  = { -42, 60, -64, 26, -20, 26 };
+            Poly(up, 3, 100, 0, &cWhite);
+            Rect(-49, -40, -35, 28, &cRed);
+            Poly(dn, 3, 100, 0, &cRed);
+        }
+        break;
+    case 31:                                    /* Gegenverkehr hat Vorrang */
+        Ring();
+        {
+            static const sbyte up[]  = { 27, -44, 46, -10, 8, -10 };
+            static const sbyte dn[]  = { -25, 52, -52, 10, 2, 10 };
+            Poly(up, 3, 100, 0, &cRed);
+            Rect(21, -12, 33, 40, &cRed);
+            Rect(-34, -50, -16, 12, &cBlack);
+            Poly(dn, 3, 100, 0, &cBlack);
+        }
+        break;
+    }
+}
+
+/***********************************************************************
+ *              DrawLimit
+ ***********************************************************************
+ * ZWECK:       Zulaessige Hoechstgeschwindigkeit, Kuerzel "T50".
+ * PARAMETER:   num      Zahl als Text
+ *              x, y, r  Mitte und halbe Groesse
+ ***********************************************************************/
+static void
+DrawLimit(const char *num, sword x, sword y, sword r)
+{
+    picX = x;
+    picY = y;
+    picR = r;
+    Ring();
+    Label(num, 0, 0, strlen(num) > 2 ? 72 : 96, &cBlack);
+}
+
+/***********************************************************************
+ *              DrawLight
+ ***********************************************************************
+ * ZWECK:       Ampel. Kuerzel "A1" bis "A4".
+ * PARAMETER:   phase    1 rot, 2 rot-gelb, 3 gelb, 4 gruen
+ *              x, y, r  Mitte und halbe Groesse
+ ***********************************************************************/
+static void
+DrawLight(word phase, sword x, sword y, sword r)
+{
+    picX = x;
+    picY = y;
+    picR = r;
+    Rect(-44, -100, 44, 100, &cBlack);
+    Disc(0, -63, 27, (phase == 1 || phase == 2) ? &cRed : &cGray);
+    Disc(0, 0, 27, (phase == 2 || phase == 3) ? &cYellow : &cGray);
+    Disc(0, 63, 27, (phase == 4) ? &cGreen : &cGray);
+}
+
+/***********************************************************************
+ *              DrawLamp
+ ***********************************************************************
+ * ZWECK:       Kontrolllampe im Armaturenbrett. Kuerzel "W1" bis "W3".
+ * PARAMETER:   nr       1 Oeldruck, 2 Batterie, 3 Bremse
+ *              x, y, r  Mitte und halbe Groesse
+ ***********************************************************************/
+static void
+DrawLamp(word nr, sword x, sword y, sword r)
+{
+    static const sbyte can[]   = { -50, -14, 22, -14, 72, -38, 76, -30,
+                                   26, 30, -50, 30 };
+    static const FColor glow = { C_LIGHT_RED, 255, 48, 40 };
+
+    picX = x;
+    picY = y;
+    picR = r;
+    Rect(-96, -96, 96, 96, &cBlack);
+    switch (nr) {
+    case 1:                                     /* Oelkanne mit Tropfen */
+        Poly(can, 6, 100, 0, &glow);
+        Rect(-20, -30, -8, -14, &glow);
+        Rect(-32, -38, 4, -29, &glow);
+        Bar(-50, -8, -74, -20, 7, &glow);
+        Disc(80, 4, 7, &glow);
+        break;
+    case 2:                                     /* Batterie mit + und - */
+        Rect(-62, -34, 62, 44, &glow);
+        Rect(-46, -48, -22, -34, &glow);
+        Rect(22, -48, 46, -34, &glow);
+        Rect(-54, -26, 54, 36, &cBlack);
+        Rect(-42, 1, -18, 9, &glow);
+        Rect(18, 1, 42, 9, &glow);
+        Rect(26, -7, 34, 17, &glow);
+        break;
+    case 3:                                     /* Ausrufezeichen im Kreis */
+        Disc(0, 0, 52, &glow);
+        Disc(0, 0, 43, &cBlack);
+        Rect(-6, -28, 6, 10, &glow);
+        Disc(0, 23, 7, &glow);
+        GLine(&glow);
+        GrSetLineWidth(curGs, MakeWWFixed(PS(9) > 0 ? PS(9) : 1));
+        GrDrawArc(curGs, PX(-70), PY(-70), PX(70), PY(70), 135, 225, ACT_OPEN);
+        GrDrawArc(curGs, PX(-70), PY(-70), PX(70), PY(70), 315, 405, ACT_OPEN);
+        GrSetLineWidth(curGs, MakeWWFixed(1));
+        break;
+    }
+}
+
+/***********************************************************************
+ *              TurnPoly
+ ***********************************************************************
+ * ZWECK:       Vieleck um Viertelkreise drehen und fuellen. Alle Autos
+ *              sind so entworfen, als kaemen sie von unten.
+ * AUFGERUFEN:  Crossing
+ * PARAMETER:   t, n  Tabelle und Eckenzahl (hoechstens 16)
+ *              from  0 von unten, 1 von rechts, 2 von oben, 3 von links
+ *              c     Farbe
+ ***********************************************************************/
+static void
+TurnPoly(const sbyte *t, word n, word from, const FColor *c)
+{
+    static sbyte r[32];
+    word  i;
+    sbyte x, y;
+
+    for (i = 0; i < n; i++) {
+        x = t[2 * i];
+        y = t[2 * i + 1];
+        switch (from) {
+        case 0: r[2 * i] = x;  r[2 * i + 1] = y;  break;
+        case 1: r[2 * i] = y;  r[2 * i + 1] = -x; break;
+        case 2: r[2 * i] = -x; r[2 * i + 1] = -y; break;
+        case 3: r[2 * i] = -y; r[2 * i + 1] = x;  break;
+        }
+    }
+    Poly(r, n, 100, 0, c);
+}
+
+/***********************************************************************
+ *              Crossing
+ ***********************************************************************
+ * ZWECK:       Kreuzung von oben. Kuerzel "Kabcdn": a = eigenes Auto
+ *              (blau, von unten), b = von rechts (rot), c = entgegen
+ *              (gelb), d = von links (gruen); Buchstabe = Fahrtrichtung
+ *              g geradeaus, l links, r rechts, - kein Auto.
+ *              n = 0 kein Schild, 1 ich gewaehre Vorfahrt,
+ *              2 ich habe Vorfahrt, 3 ich habe ein Stoppschild.
+ * PARAMETER:   s        Kuerzel ohne das K
+ *              x, y, r  Mitte und halbe Groesse
+ ***********************************************************************/
+static void
+Crossing(const char *s, sword x, sword y, sword r)
+{
+    /* Auto, Scheibe und Fahrweg; rechte Spur, Fahrt nach oben */
+    static const sbyte car[]   = { 6, 50, 9, 46, 21, 46, 24, 50, 24, 88, 6, 88 };
+    static const sbyte pane[]  = { 9, 56, 21, 56, 19, 64, 11, 64 };
+    static const sbyte ahead[] = { 15, -30, 25, -14, 18, -14, 18, 42,
+                                   12, 42, 12, -14, 5, -14 };
+    static const sbyte right[] = { 50, 15, 34, 25, 34, 18, 18, 18, 18, 42,
+                                   12, 42, 12, 12, 34, 12, 34, 5 };
+    static const sbyte left[]  = { -46, -15, -30, -25, -30, -18, 18, -18,
+                                   18, 42, 12, 42, 12, -12, -30, -12, -30, -5 };
+    static const FColor road = { C_DARK_GRAY, 112, 112, 118 };
+    static const FColor * const col[4] = { &cBlue, &cRed, &cYellow, &cGreen };
+    word  i;
+    sword m;
+
+    picX = x;
+    picY = y;
+    picR = r;
+    Rect(-100, -100, 100, 100, &cGrass);
+    Rect(-30, -100, 30, 100, &road);
+    Rect(-100, -30, 100, 30, &road);
+    for (m = 36; m < 96; m += 22) {             /* Mittellinien */
+        Rect(-1, m, 2, m + 12, &cWhite);
+        Rect(-1, -m - 12, 2, -m, &cWhite);
+        Rect(m, -1, m + 12, 2, &cWhite);
+        Rect(-m - 12, -1, -m, 2, &cWhite);
+    }
+    for (i = 0; i < 4 && s[i]; i++) {
+        if (s[i] == '-') continue;
+        if (s[i] == 'l') TurnPoly(left, 9, i, &cWhite);
+        else if (s[i] == 'r') TurnPoly(right, 9, i, &cWhite);
+        else TurnPoly(ahead, 7, i, &cWhite);
+        TurnPoly(car, 6, i, col[i]);
+        TurnPoly(pane, 4, i, &cPaleBlue);
+    }
+    if (strlen(s) < 5 || s[4] == '0') return;
+    /* Schilder rechts neben der Fahrbahn: meines unten rechts, die der
+     * Querstrasse oben rechts und unten links. DrawSign aendert picX/Y/R,
+     * darum die Lage aus x, y, r rechnen. */
+    m = PCT(r, 17);
+    DrawSign(s[4] == '1' ? 2 : s[4] == '2' ? 3 : 1,
+             x + PCT(r, 50), y + PCT(r, 52), m);
+    DrawSign(s[4] == '2' ? 2 : 3, x + PCT(r, 50), y - PCT(r, 50), m);
+    DrawSign(s[4] == '2' ? 2 : 3, x - PCT(r, 50), y + PCT(r, 50), m);
+}
+
+/***********************************************************************
+ *              DrawPicture
+ ***********************************************************************
+ * ZWECK:       Bild zur Frage malen.
+ * AUFGERUFEN:  PaintQuestion
+ * PARAMETER:   code     Kuerzel aus der Frage (qPic)
+ *              x, y, r  Mitte und halbe Groesse in Bildpunkten
+ ***********************************************************************/
+static void
+DrawPicture(const char *code, sword x, sword y, sword r)
+{
+    const char *p = code + 1;
+    word        n = 0;
+
+    while (*p >= '0' && *p <= '9') n = n * 10 + (*p++ - '0');
+    switch (*code) {
+    case 'Z': DrawSign(n, x, y, r);          break;
+    case 'T': DrawLimit(code + 1, x, y, r);  break;
+    case 'A': DrawLight(n, x, y, r);         break;
+    case 'W': DrawLamp(n, x, y, r);          break;
+    case 'K': Crossing(code + 1, x, y, r);   break;
+    }
+}
+
+#pragma code_seg()

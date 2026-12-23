@@ -1,0 +1,23 @@
+; Eigene Fragen fr das Programm "Fahrschule"
+; Diese Datei als FRAGEN.TXT in den Ordner DOCUMENT kopieren und im Men
+; Datei "Eigene Fragen neu einlesen" w„hlen. DOS-Text (Codeseite 850/437).
+;
+;   ? Punkte Bild Frage       Punkte 2 bis 5, Bild "-" = ohne Bild
+;   + richtige Antwort        2 bis 4 Antworten, mindestens eine richtig
+;   - falsche Antwort
+;   ! Erkl„rung
+;
+; Bilder: Z1 Stopp, Z2 Vorfahrt gew„hren, Z3 Vorfahrtstraáe, Z5 Gefahr,
+;         Z7 Einfahrt verboten, Z11 šberholverbot, Z12 Haltverbot ...
+;         T70 Tempolimit, A1 bis A4 Ampel, W1 bis W3 Kontrolllampen
+;         Kgg--0 Kreuzung (siehe LIESMICH.TXT)
+
+? 3 T80 Dieses Schild steht auf der Landstraáe. Wie schnell drfen Sie h”chstens fahren?
++ 80 km/h
+- 100 km/h
+! Das Schild gilt, bis es aufgehoben wird.
+
+? 5 Kg-l-0 Beispiel mit Kreuzung: Gelb will links abbiegen, Sie fahren geradeaus. Wer f„hrt zuerst?
++ Ich im blauen Auto
+- Das gelbe Auto
+! Linksabbieger warten auf den Gegenverkehr.

@@ -1,0 +1,800 @@
+/***********************************************************************
+ *
+ *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  DATEI:     fanzeig.goh  -  Bildschirmseiten zeichnen
+ *
+ *  PaintAll zeichnet je nach sMode eine ganze Seite. Fuer kleine
+ *  Aenderungen (ein Kreuz, die Uhr) gibt es RedrawAnswer und
+ *  RedrawClock, damit nichts flackert.
+ *
+ ***********************************************************************/
+
+#pragma code_seg("DrawCode")
+
+/* ---------- Text ---------- */
+
+static void
+Font(word size)
+{
+    GrSetFont(curGs, FID_DTC_URW_SANS, MakeWWFixed(size));
+}
+static void
+Bold(Boolean on)
+{
+    if (on) GrSetTextStyle(curGs, TS_BOLD, 0);
+    else GrSetTextStyle(curGs, 0, TS_BOLD);
+}
+/* Text rechtsbuendig an x */
+static void
+TextRight(const char *s, sword x, sword y)
+{
+    GrDrawText(curGs, x - (sword) GrTextWidth(curGs, s, 0), y, s, 0);
+}
+static void
+TextCenter(const char *s, sword x, sword y)
+{
+    GrDrawText(curGs, x - (sword) GrTextWidth(curGs, s, 0) / 2, y, s, 0);
+}
+
+/* Zahl an einen Text anhaengen */
+static void
+AddNum(char *d, word n)
+{
+    UtilHex32ToAscii(d + strlen(d), n, UHTAF_NULL_TERMINATE);
+}
+
+/***********************************************************************
+ *              AddField
+ ***********************************************************************
+ * ZWECK:       Das n-te Feld einer Liste "a|b|c" an einen Text haengen.
+ * PARAMETER:   d  Ziel
+ *              s  Liste
+ *              n  Feldnummer ab 0
+ ***********************************************************************/
+static void
+AddField(char *d, const char *s, word n)
+{
+    while (n && *s) {
+        if (*s++ == '|') n--;
+    }
+    d += strlen(d);
+    while (*s && *s != '|') *d++ = *s++;
+    *d = 0;
+}
+
+/* Zeilenhoehe zur Schriftgroesse */
+static sword
+LineH(word size)
+{
+    return (sword) (size + size / 4 + 1);
+}
+
+/***********************************************************************
+ *              Wrap
+ ***********************************************************************
+ * ZWECK:       Text mit Zeilenumbruch an Wortgrenzen zeichnen oder nur
+ *              messen. Schrift muss schon eingestellt sein.
+ * AUFGERUFEN:  FitQuestion (messen), PaintQuestion, PaintAnswer
+ * PARAMETER:   s     Text
+ *              x, y  linke obere Ecke
+ *              w     Breite
+ *              lh    Zeilenhoehe
+ *              draw  FALSE: nur messen
+ * RUECKGABE:   Hoehe aller Zeilen
+ ***********************************************************************/
+static sword
+Wrap(const char *s, sword x, sword y, sword w, sword lh, Boolean draw)
+{
+    word  start = 0, end = 0, i = 0;    /* Zeile = s[start..end) */
+    sword lines = 1;
+
+    for (;;) {
+        while (s[i] == ' ') i++;
+        while (s[i] && s[i] != ' ') i++;        /* i hinter dem naechsten Wort */
+        if (end > start && (sword) GrTextWidth(curGs, s + start, i - start) > w) {
+            if (draw) GrDrawText(curGs, x, y, s + start, end - start);
+            y += lh;
+            lines++;
+            start = end;
+            while (s[start] == ' ') start++;
+        }
+        end = i;
+        if (!s[i]) break;
+    }
+    if (draw && end > start) GrDrawText(curGs, x, y, s + start, end - start);
+    return lines * lh;
+}
+
+/* ---------- Aufteilung der Frageseite ---------- */
+
+/* halbe Bildgroesse; 0 = Frage ohne Bild */
+static sword
+PicRadius(void)
+{
+    sword r;
+
+    if (*qPic == '-') return 0;
+    r = PCT(sH, 20);
+    if (r < 56) r = 56;
+    if (r > 120) r = 120;
+    return r;
+}
+
+/***********************************************************************
+ *              FitQuestion
+ ***********************************************************************
+ * ZWECK:       Groesste Schrift suchen, bei der Frage, Bild, Antworten
+ *              und Erklaerung ins Fenster passen, und die Lage aller
+ *              Teile merken (sFont, sColW, sAnsY, sAnsH, sExplY).
+ * AUFGERUFEN:  PaintQuestion, wenn sFitted FALSE ist
+ * VORGEHEN:    Mit Bild stehen Frage und Antworten links in einer
+ *              Spalte (Breite sColW), das Bild rechts daneben und die
+ *              Erklaerung unter beiden ueber die ganze Breite.
+ *              Platz fuer die Erklaerung wird schon vor dem Pruefen
+ *              freigehalten, damit danach nichts springt. In der
+ *              laufenden Pruefung gibt es keine Erklaerung.
+ ***********************************************************************/
+static void
+FitQuestion(void)
+{
+    static const byte sizes[] = { 20, 17, 14, 12, 10, 9 };
+    sword w = sW - 2 * MARGIN, r = PicRadius();
+    sword lh, y, h, bottom = sH - FTR_H - 4;
+    word  i, k, a;
+
+    sColW = r ? w - 2 * r - 14 : w;
+    for (k = 0; k < sizeof(sizes); k++) {
+        sFont = sizes[k];
+        lh = LineH(sFont);
+        Font(sFont);
+        Bold(TRUE);
+        h = Wrap(qText, 0, 0, sColW, lh, FALSE);
+        Bold(FALSE);
+        y = HDR_H + 10 + h + 8;
+        for (i = 0; i < qNum; i++) {
+            a = (sPerm[sPos] >> (2 * i)) & 3;
+            sAnsY[i] = y;
+            sAnsH[i] = Wrap(qAns[a], 0, 0, sColW - ANS_TEXT - ANS_TICK, lh, FALSE) + 7;
+            y += sAnsH[i] + 4;
+        }
+        if (y < HDR_H + 10 + 2 * r + 4) y = HDR_H + 10 + 2 * r + 4;
+        sExplY = y + 2;
+        if (sMode != M_EXAM) {
+            y += LineH(sFont) + 10 + Wrap(qExpl, 0, 0, w - 16, lh, FALSE);
+        }
+        if (y <= bottom) break;
+    }
+    sFitted = TRUE;
+}
+
+/* ---------- Kopf- und Fussleiste ---------- */
+
+/* Restzeit in Sekunden (Quiz und Pruefung) */
+static word
+SecLeft(void)
+{
+    sdword d = (sdword) (sEnd - TimerGetCount());
+    return (d <= 0) ? 0 : (word) ((d + TPS - 1) / TPS);
+}
+
+/* Uhr ganz rechts in der Kopfleiste; rot, wenn es knapp wird */
+static void
+PaintClock(void)
+{
+    static char t[12];
+    word s;
+
+    if (sMode != M_QUIZ && sMode != M_EXAM) return;
+    s = SecLeft();
+    if (sMode == M_QUIZ && sDone[sPos] != D_OPEN) return;
+    t[0] = 0;
+    AddNum(t, s / 60);
+    strcat(t, ":");
+    if (s % 60 < 10) strcat(t, "0");
+    AddNum(t, s % 60);
+    GArea((sMode == M_QUIZ ? s <= 10 : s <= 300) ? &cRed : &cBlue);
+    GrFillRect(curGs, sW - 62, 0, sW, HDR_H);
+    GText(&cWhite);
+    Font(14);
+    Bold(TRUE);
+    TextRight(t, sW - MARGIN, 5);
+    Bold(FALSE);
+}
+
+/***********************************************************************
+ *              PaintHeader
+ ***********************************************************************
+ * ZWECK:       Kopfleiste: links Betriebsart und Thema, rechts Nummer
+ *              und Wert der Frage, in Quiz und Pruefung die Uhr.
+ ***********************************************************************/
+static void
+PaintHeader(void)
+{
+    static char t[100];
+
+    GArea(&cBlue);
+    GrFillRect(curGs, 0, 0, sW, HDR_H);
+    GText(&cWhite);
+    Font(14);
+    Bold(TRUE);
+    t[0] = 0;
+    AddField(t, STR(@StrModi), sMode);
+    GrDrawText(curGs, MARGIN, 5, t, 0);
+    if (sMode == M_START || sMode == M_RESULT) {
+        Bold(FALSE);
+        return;
+    }
+    {
+        sword x = MARGIN + (sword) GrTextWidth(curGs, t, 0) + 14;
+        Bold(FALSE);
+        Font(12);
+        t[0] = 0;
+        AddField(t, STR(@StrThemen), ThemeOf(sList[sPos]));
+        GrDrawText(curGs, x, 7, t, 0);
+    }
+    t[0] = 0;
+    strcat(t, STR(@StrFrage));
+    AddNum(t, sPos + 1);
+    strcat(t, STR(@StrVon));
+    AddNum(t, sCount);
+    strcat(t, "   ");
+    AddNum(t, qPoints);
+    strcat(t, STR(@StrPunkte));
+    TextRight(t, (sMode == M_QUIZ || sMode == M_EXAM) ? sW - 70 : sW - MARGIN, 7);
+    PaintClock();
+}
+
+/* Fussleiste loeschen; davon abhaengig zeichnet die Betriebsart weiter */
+static void
+ClearFooter(void)
+{
+    GArea(&cLight);
+    GrFillRect(curGs, 0, sH - FTR_H, sW, sH);
+}
+
+/***********************************************************************
+ *              PaintBoxes
+ ***********************************************************************
+ * ZWECK:       Pruefung: Reihe mit den Nummern aller Fragen, zugleich
+ *              zum Anklicken (siehe BoxAt).
+ * VORGEHEN:    weiss = offen, blau = beantwortet, gelbe Ecke = gemerkt;
+ *              nach der Abgabe gruen/rot. Schwarzer Rand = aktuelle.
+ * PARAMETER:   y  Oberkante der Reihe
+ ***********************************************************************/
+static void
+PaintBoxes(sword y)
+{
+    static char t[6];
+    word  i;
+    sword x, bw = (sW - 2 * MARGIN) / EXAM_NUM;
+
+    Font(10);
+    for (i = 0; i < sCount; i++) {
+        x = MARGIN + (sword) i * bw;
+        if (sMode == M_EXAM) GArea(sGiven[i] ? &cBlue : &cWhite);
+        else GArea(sDone[i] == D_RIGHT ? &cGreen : &cRed);
+        GrFillRect(curGs, x, y, x + bw - 2, y + 20);
+        if (sMark[i]) {
+            GArea(&cYellow);
+            GrFillRect(curGs, x + bw - 8, y, x + bw - 2, y + 6);
+        }
+        GLine((i == sPos && sMode != M_RESULT) ? &cBlack : &cGray);
+        GrDrawRect(curGs, x, y, x + bw - 2, y + 20);
+        if (i == sPos && sMode != M_RESULT) {
+            GrDrawRect(curGs, x + 1, y + 1, x + bw - 3, y + 19);
+        }
+        GText((sMode == M_EXAM && !sGiven[i]) ? &cBlack : &cWhite);
+        t[0] = 0;
+        AddNum(t, i + 1);
+        TextCenter(t, x + bw / 2 - 1, y + 4);
+    }
+}
+
+/***********************************************************************
+ *              PaintRoad
+ ***********************************************************************
+ * ZWECK:       Quiz: Leben, Punkte, Serie und eine Strasse, auf der
+ *              das rote Auto mit jeder richtigen Antwort weiterfaehrt.
+ ***********************************************************************/
+static void
+PaintRoad(void)
+{
+    static char t[60];
+    sword y = sH - FTR_H, x, l = 290, r = sW - MARGIN;
+    word  i, ok = 0;
+
+    ClearFooter();
+    for (i = 0; i < QUIZ_LIVES; i++) {          /* Leben als gruene Lampen */
+        GArea(&cBlack);
+        x = MARGIN + (sword) i * 20;
+        GrFillRect(curGs, x, y + 6, x + 19, y + 26);
+        GArea(i < sLives ? &cGreen : &cGray);
+        GrFillEllipse(curGs, x + 3, y + 9, x + 16, y + 22);
+    }
+    GText(&cBlack);
+    Font(12);
+    t[0] = 0;
+    AddNum(t, sScore);
+    strcat(t, STR(@StrPunkte));
+    GrDrawText(curGs, 82, y + 1, t, 0);
+    t[0] = 0;
+    strcat(t, STR(@StrSerie));
+    AddNum(t, sStreak);
+    strcat(t, "   ");
+    strcat(t, STR(@StrJoker));
+    AddNum(t, sJoker);
+    GrDrawText(curGs, 82, y + 16, t, 0);
+
+    for (i = 0; i < sCount; i++) if (sDone[i] == D_RIGHT) ok++;
+    GArea(&cGray);
+    GrFillRect(curGs, l, y + 6, r, y + 27);
+    GArea(&cWhite);
+    for (x = l + 6; x < r - 24; x += 20) GrFillRect(curGs, x, y + 16, x + 10, y + 18);
+    for (i = 0; i < 8; i++) {                   /* Zielflagge */
+        GArea((i & 1) ^ (i >> 2) ? &cWhite : &cBlack);
+        GrFillRect(curGs, r - 10 + (i >> 2) * 5, y + 6 + (i & 3) * 5,
+                   r - 5 + (i >> 2) * 5, y + 11 + (i & 3) * 5);
+    }
+    x = l + 2 + (sword) ((sdword) (r - l - 46) * ok / QUIZ_NUM);
+    GArea(&cRed);                               /* Auto von der Seite */
+    GrFillRect(curGs, x, y + 13, x + 30, y + 20);
+    GrFillRect(curGs, x + 7, y + 8, x + 22, y + 13);
+    GArea(&cPaleBlue);
+    GrFillRect(curGs, x + 9, y + 9, x + 14, y + 13);
+    GrFillRect(curGs, x + 16, y + 9, x + 20, y + 13);
+    GArea(&cBlack);
+    GrFillEllipse(curGs, x + 4, y + 17, x + 11, y + 24);
+    GrFillEllipse(curGs, x + 20, y + 17, x + 27, y + 24);
+}
+
+/* Lernen: Fortschritt als Balken aus kleinen Feldern, gruen/rot/weiss */
+static void
+PaintProgress(void)
+{
+    word  i;
+    sword x0 = MARGIN, w = sW - 2 * MARGIN, y = sH - FTR_H, a, b;
+
+    ClearFooter();
+    for (i = 0; i < sCount; i++) {
+        a = x0 + (sword) ((sdword) w * i / sCount);
+        b = x0 + (sword) ((sdword) w * (i + 1) / sCount);
+        GArea(sDone[i] == D_RIGHT ? &cGreen : sDone[i] == D_WRONG ? &cRed : &cWhite);
+        GrFillRect(curGs, a, y + 18, b - (b - a > 3 ? 1 : 0), y + 26);
+        if (i == sPos) {
+            GArea(&cBlack);
+            GrFillRect(curGs, a, y + 27, b, y + 30);
+        }
+    }
+    /* darueber ein Hinweis, solange die Frage noch offen ist */
+    GText(&cBlack);
+    Font(12);
+    if (sDone[sPos] == D_OPEN) {
+        GrDrawText(curGs, MARGIN, y + 1,
+                   sHint ? STR(sHint) : STR(@StrMehrere), 0);
+    }
+}
+
+static void
+PaintFooter(void)
+{
+    switch (sMode) {
+    case M_QUIZ:
+        PaintRoad();
+        break;
+    case M_EXAM:
+    case M_REVIEW:
+        ClearFooter();
+        PaintBoxes(sH - FTR_H + 6);
+        break;
+    default:
+        PaintProgress();
+        break;
+    }
+}
+
+/* ---------- Frageseite ---------- */
+
+/***********************************************************************
+ *              PaintAnswer
+ ***********************************************************************
+ * ZWECK:       Eine Antwortzeile: Feld, Kaestchen, Text.
+ * AUFGERUFEN:  PaintQuestion, RedrawAnswer
+ * PARAMETER:   i  Zeile auf dem Bildschirm (0 bis qNum - 1)
+ * VORGEHEN:    Vor dem Pruefen ist eine gewaehlte Antwort blau. Danach
+ *              sind richtige Antworten gruen mit Haken, falsch
+ *              angekreuzte rot. Kreuze zeigen immer die eigene Wahl.
+ ***********************************************************************/
+static void
+PaintAnswer(word i)
+{
+    static char t[4];
+    word    a = (sPerm[sPos] >> (2 * i)) & 3;
+    byte    bit = (byte) (1 << a);
+    Boolean on = (sGiven[sPos] & bit) != 0, right = (qRight & bit) != 0;
+    Boolean show = sDone[sPos] != D_OPEN;
+    const FColor *back = &cWhite, *edge = &cGray;
+    sword   y = sAnsY[i], b = y + sAnsH[i], r = MARGIN + sColW;
+    sword   bx = MARGIN + 22, by = y + (sAnsH[i] - 14) / 2;
+
+    if (show && right) {
+        back = &cPaleGreen;
+        edge = &cGreen;
+    } else if (show && on) {
+        back = &cPaleRed;
+        edge = &cRed;
+    } else if (on) {
+        back = &cPaleBlue;
+        edge = &cBlue;
+    }
+    GArea(back);
+    GrFillRect(curGs, MARGIN, y, r, b);
+    GLine(edge);
+    GrDrawRect(curGs, MARGIN, y, r - 1, b - 1);
+
+    GText(&cGray);                              /* Nummer = Taste */
+    Font(12);
+    t[0] = 0;
+    AddNum(t, i + 1);
+    GrDrawText(curGs, MARGIN + 7, by, t, 0);
+
+    GArea(&cWhite);                             /* Kaestchen */
+    GrFillRect(curGs, bx, by, bx + 14, by + 14);
+    GLine(&cBlack);
+    GrDrawRect(curGs, bx, by, bx + 13, by + 13);
+    if (on) {
+        GrSetLineWidth(curGs, MakeWWFixed(2));
+        GrDrawLine(curGs, bx + 3, by + 3, bx + 10, by + 10);
+        GrDrawLine(curGs, bx + 10, by + 3, bx + 3, by + 10);
+        GrSetLineWidth(curGs, MakeWWFixed(1));
+    }
+    if (show && right) {                        /* Haken am rechten Rand */
+        GLine(&cGreen);
+        GrSetLineWidth(curGs, MakeWWFixed(3));
+        GrDrawLine(curGs, r - 18, by + 7, r - 14, by + 11);
+        GrDrawLine(curGs, r - 14, by + 11, r - 6, by + 2);
+        GrSetLineWidth(curGs, MakeWWFixed(1));
+    }
+
+    Font(sFont);
+    GText((sStruck & bit) ? &cGray : &cBlack);
+    Wrap(qAns[a], MARGIN + ANS_TEXT, y + 3, sColW - ANS_TEXT - ANS_TICK, LineH(sFont), TRUE);
+    if (sStruck & bit) {                        /* vom Joker gestrichen */
+        GLine(&cRed);
+        for (y += 3 + LineH(sFont) / 2; y < b; y += LineH(sFont)) {
+            GrDrawLine(curGs, MARGIN + ANS_TEXT - 4, y, r - ANS_TICK, y);
+        }
+    }
+}
+
+/***********************************************************************
+ *              PaintQuestion
+ ***********************************************************************
+ * ZWECK:       Ganze Frageseite (Lernen, Fehler, Quiz, Pruefung und
+ *              Pruefungsbogen).
+ ***********************************************************************/
+static void
+PaintQuestion(void)
+{
+    sword r = PicRadius(), w = sW - 2 * MARGIN, lh;
+    word  i;
+
+    if (!sFitted) FitQuestion();
+    lh = LineH(sFont);
+    PaintHeader();
+    GText(&cBlack);
+    Font(sFont);
+    Bold(TRUE);
+    Wrap(qText, MARGIN, HDR_H + 10, sColW, lh, TRUE);
+    Bold(FALSE);
+    if (r) DrawPicture(qPic, sW - MARGIN - r, HDR_H + 10 + r, r);
+    for (i = 0; i < qNum; i++) PaintAnswer(i);
+
+    if (sDone[sPos] != D_OPEN && sMode != M_EXAM) {
+        Boolean ok = sDone[sPos] == D_RIGHT;
+        Font(sFont);
+        GArea(&cPaleYell);
+        GrFillRect(curGs, MARGIN, sExplY, sW - MARGIN,
+                   sExplY + lh + 6 + Wrap(qExpl, 0, 0, w - 16, lh, FALSE));
+        GArea(ok ? &cGreen : &cRed);
+        GrFillRect(curGs, MARGIN, sExplY, MARGIN + 4,
+                   sExplY + lh + 6 + Wrap(qExpl, 0, 0, w - 16, lh, FALSE));
+        GText(ok ? &cGreen : &cRed);
+        Bold(TRUE);
+        GrDrawText(curGs, MARGIN + 10, sExplY + 2,
+                   ok ? STR(@StrRichtig) : sTimeUp ? STR(@StrZeitUm) : STR(@StrFalsch), 0);
+        Bold(FALSE);
+        GText(&cBlack);
+        Wrap(qExpl, MARGIN + 10, sExplY + 2 + lh, w - 16, lh, TRUE);
+    }
+    PaintFooter();
+}
+
+/* Uebersicht und Ergebnis in einem eigenen Block, damit keiner zu gross
+ * wird */
+#pragma code_seg("PageCode")
+
+/* ---------- Uebersicht ---------- */
+
+/* Fragen eines Themas mit mindestens dem Lernstand st zaehlen;
+ * exact: genau st */
+static word
+CountState(word theme, byte st, Boolean exact)
+{
+    word q, n = 0;
+
+    for (q = 0; q < NUM_ALL; q++) {
+        if (theme != THEME_ALL && ThemeOf(q) != theme) continue;
+        if (exact ? qState[q] == st : qState[q] >= st) n++;
+    }
+    return n;
+}
+static word
+ThemeSize(word theme)
+{
+    return (theme == NUM_THEMES) ? ownNum : themeFirst[theme + 1] - themeFirst[theme];
+}
+
+/***********************************************************************
+ *              PaintStart
+ ***********************************************************************
+ * ZWECK:       Uebersicht: vier Felder fuer die Betriebsarten, darunter
+ *              die Themen mit Lernstand-Balken (gruen = sicher, hellgruen
+ *              = einmal richtig, rot = falsch, weiss = neu).
+ * VORGEHEN:    Merkt sich die Rechtecke in sCard und sRow fuer
+ *              HandleClick.
+ ***********************************************************************/
+static void
+PaintStart(void)
+{
+    static char t[120];
+    static const FColor cOnce = { C_LIGHT_GREEN, 150, 214, 140 };
+    word  i, n, k;
+    sword x, y, w, h, bw;
+    Box  *b;
+
+    PaintHeader();
+    GText(&cWhite);
+    Font(12);
+    t[0] = 0;
+    AddNum(t, CountState(THEME_ALL, ST_SAFE, FALSE));
+    strcat(t, STR(@StrVon));
+    AddNum(t, NUM_ALL);
+    strcat(t, STR(@StrSicher));
+    TextRight(t, sW - MARGIN, 7);
+
+    /* vier Felder, zwei mal zwei */
+    w = (sW - 3 * MARGIN) / 2;
+    h = PCT(sH, 17);
+    if (h < 50) h = 50;
+    if (h > 84) h = 84;
+    for (i = 0; i < 4; i++) {
+        b = &sCard[i];
+        b->l = MARGIN + (sword) (i & 1) * (w + MARGIN);
+        b->t = HDR_H + 10 + (sword) (i >> 1) * (h + 8);
+        b->r = b->l + w;
+        b->b = b->t + h;
+        GArea(&cPaleBlue);
+        GrFillRect(curGs, b->l, b->t, b->r, b->b);
+        GLine(&cBlue);
+        GrDrawRect(curGs, b->l, b->t, b->r - 1, b->b - 1);
+        x = b->l + 8 + (h - 14) / 2;
+        y = b->t + h / 2;
+        switch (i) {
+        case 0: DrawSign(3, x, y, (h - 14) / 2);  break;
+        case 1: DrawSign(5, x, y, (h - 14) / 2);  break;
+        case 2: DrawLight(4, x, y, (h - 14) / 2); break;
+        case 3: DrawSign(1, x, y, (h - 14) / 2);  break;
+        }
+        x = b->l + h + 6;
+        GText(&cBlack);
+        Font(17);
+        Bold(TRUE);
+        t[0] = 0;
+        AddField(t, STR(@StrKarten), i);
+        GrDrawText(curGs, x, y - 20, t, 0);
+        Bold(FALSE);
+        Font(12);
+        t[0] = 0;
+        if (i == 1) AddNum(t, CountState(THEME_ALL, ST_WRONG, TRUE));
+        AddField(t, STR(@StrKartenInfo), i);
+        if (i == 2) AddNum(t, sBest[0]);
+        GrDrawText(curGs, x, y + 3, t, 0);
+    }
+
+    /* Themen in zwei Spalten */
+    y = sCard[3].b + 8;
+    GText(&cBlack);
+    Font(12);
+    Bold(TRUE);
+    GrDrawText(curGs, MARGIN, y, STR(@StrThemenTitel), 0);
+    Bold(FALSE);
+    y += 18;
+    h = (sH - FTR_H - 4 - y) / 6;               /* 11 Themen in 6 Zeilen */
+    if (h > 30) h = 30;
+    for (i = 0; i <= NUM_THEMES; i++) {
+        b = &sRow[i];
+        b->l = MARGIN + (sword) (i / 6) * (w + MARGIN);
+        b->t = y + (sword) (i % 6) * h;
+        b->r = b->l + w;
+        b->b = b->t + h;
+        t[0] = 0;
+        AddField(t, STR(@StrThemen), i);
+        n = ThemeSize(i);
+        GText(n ? &cBlack : &cGray);
+        GrDrawText(curGs, b->l, b->t + (h - 15) / 2, t, 0);
+        x = b->r - 84;
+        GArea(&cWhite);
+        GrFillRect(curGs, x, b->t + h / 2 - 5, b->r, b->t + h / 2 + 5);
+        if (n) {                                /* Balken aus drei Teilen */
+            for (k = ST_SAFE; k >= ST_WRONG; k--) {
+                bw = (sword) (84L * CountState(i, (byte) k, TRUE) / n);
+                GArea(k == ST_SAFE ? &cGreen : k == ST_ONCE ? &cOnce : &cRed);
+                GrFillRect(curGs, x, b->t + h / 2 - 5, x + bw, b->t + h / 2 + 5);
+                x += bw;
+            }
+        }
+        GLine(&cGray);
+        GrDrawRect(curGs, b->r - 84, b->t + h / 2 - 5, b->r - 1, b->t + h / 2 + 4);
+    }
+
+    /* Fussleiste: Hinweis oder Herkunft der Fragen */
+    ClearFooter();
+    GText(&cBlack);
+    Font(12);
+    t[0] = 0;
+    if (sHint && sHintNum != 0xffff) AddNum(t, sHintNum);
+    strcat(t, sHint ? STR(sHint) : STR(@StrEigen));
+    GrDrawText(curGs, MARGIN, sH - FTR_H + 8, t, 0);
+}
+
+/* ---------- Ergebnis ---------- */
+
+/* grosse Zeile mittig, liefert die naechste Zeile */
+static sword
+BigLine(const char *s, sword y, word size, const FColor *c, Boolean bold)
+{
+    GText(c);
+    Font(size);
+    Bold(bold);
+    TextCenter(s, sW / 2, y);
+    Bold(FALSE);
+    return y + LineH(size) + 4;
+}
+
+/***********************************************************************
+ *              PaintResult
+ ***********************************************************************
+ * ZWECK:       Ergebnis der letzten Runde (sLast): Pruefung mit
+ *              Fehlerpunkten und Nummernreihe, Quiz mit Rang und
+ *              Bestenliste, Lernen mit Zahl der richtigen Antworten.
+ ***********************************************************************/
+static void
+PaintResult(void)
+{
+    static char t[100];
+    static const word limit[5] = { 300, 800, 1400, 2000, 2600 };
+    word    i;
+    sword   y = HDR_H + 18;
+    Boolean ok;
+
+    PaintHeader();
+    ClearFooter();
+    GText(&cBlack);
+    Font(12);
+    GrDrawText(curGs, MARGIN, sH - FTR_H + 8, STR(@StrNochmal), 0);
+
+    if (sLast == M_EXAM) {
+        ok = ExamPassed();
+        y = BigLine(ok ? STR(@StrBestanden) : STR(@StrNicht), y, 30,
+                    ok ? &cGreen : &cRed, TRUE);
+        t[0] = 0;
+        AddNum(t, sErrPoints);
+        strcat(t, STR(@StrFehlerP));
+        y = BigLine(t, y, 17, &cBlack, FALSE);
+        if (sFives >= 2) y = BigLine(STR(@StrZweiF), y, 14, &cRed, FALSE);
+    } else if (sLast == M_QUIZ) {
+        t[0] = 0;
+        AddNum(t, sScore);
+        strcat(t, STR(@StrQuizP));
+        y = BigLine(t, y, 30, &cBlue, TRUE);
+        for (i = 0; i < 5 && sScore >= limit[i]; i++) ;
+        t[0] = 0;
+        strcat(t, STR(@StrRang));
+        AddField(t, STR(@StrRaenge), i);
+        y = BigLine(t, y, 20, &cBlack, TRUE);
+    } else {
+        y = BigLine(STR(@StrFertig), y, 26, &cBlue, TRUE);
+    }
+
+    t[0] = 0;
+    AddNum(t, sNumRight);
+    strcat(t, STR(@StrVon));
+    AddNum(t, sCount);
+    strcat(t, STR(@StrZahlR));
+    y = BigLine(t, y, 17, &cBlack, FALSE) + 8;
+
+    if (sLast == M_EXAM) {
+        y = BigLine(STR(@StrBogen), y, 12, &cBlack, FALSE);
+        PaintBoxes(ResultBoxY());
+    } else if (sLast == M_QUIZ) {
+        y = BigLine(STR(@StrBeste), y, 14, &cBlack, TRUE);
+        for (i = 0; i < QUIZ_BEST && sBest[i]; i++) {
+            t[0] = 0;
+            AddNum(t, i + 1);
+            strcat(t, ".   ");
+            AddNum(t, sBest[i]);
+            if (i == sRank) strcat(t, STR(@StrNeu));
+            y = BigLine(t, y, 14, i == sRank ? &cGreen : &cBlack, i == sRank) - 3;
+        }
+    }
+}
+
+/* ---------- Einstieg ---------- */
+
+/***********************************************************************
+ *              PaintAll
+ ***********************************************************************
+ * ZWECK:       Ganze Seite zeichnen. curGs ist gesetzt und verschoben.
+ * AUFGERUFEN:  MSG_VIS_DRAW
+ ***********************************************************************/
+static void
+PaintAll(void)
+{
+    GArea(&cWhite);
+    GrFillRect(curGs, 0, 0, sW, sH);
+    if (sMode == M_START) PaintStart();
+    else if (sMode == M_RESULT) PaintResult();
+    else PaintQuestion();
+}
+
+/***********************************************************************
+ *              BeginDirect / EndDirect
+ ***********************************************************************
+ * ZWECK:       Ausserhalb von MSG_VIS_DRAW zeichnen: GState holen, auf
+ *              den Nullpunkt der Flaeche schieben; danach freigeben.
+ * RUECKGABE:   FALSE, wenn das Fenster nicht zu sehen ist
+ ***********************************************************************/
+static Boolean
+BeginDirect(void)
+{
+    if (!sOpen) return FALSE;
+    curGs = @call FPanel::MSG_VIS_VUP_CREATE_GSTATE();
+    if (!curGs) return FALSE;
+    GrApplyTranslation(curGs, MakeWWFixed(sOrgX), MakeWWFixed(sOrgY));
+    return TRUE;
+}
+static void
+EndDirect(void)
+{
+    GrDestroyState(curGs);
+    curGs = NullHandle;
+}
+
+/* ganze Seite, eine Antwortzeile samt Fuss, nur die Uhr */
+static void
+Redraw(void)
+{
+    if (BeginDirect()) {
+        PaintAll();
+        EndDirect();
+    }
+}
+static void
+RedrawAnswer(word i)
+{
+    if (BeginDirect()) {
+        PaintAnswer(i);
+        PaintFooter();
+        EndDirect();
+    }
+}
+static void
+RedrawClock(void)
+{
+    if (BeginDirect()) {
+        PaintClock();
+        EndDirect();
+    }
+}
+
+#pragma code_seg()

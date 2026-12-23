@@ -1,0 +1,152 @@
+/***********************************************************************
+ *
+ *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  DATEI:     ffrage.goh  -  Fragen holen, zerlegen, eigene Fragen lesen
+ *
+ *  Eingebaute und eigene Fragen haben denselben Aufbau:
+ *      ? Punkte Bild Frage
+ *      + richtige Antwort      (1 bis 3)
+ *      - falsche Antwort       (0 bis 3, zusammen 2 bis 4 Antworten)
+ *      ! Erklaerung
+ *
+ ***********************************************************************/
+
+#pragma code_seg("QuestCode")
+
+/***********************************************************************
+ *              ThemeOf
+ ***********************************************************************
+ * ZWECK:       Zu welchem Thema gehoert eine Frage?
+ * PARAMETER:   q  Fragennummer
+ * RUECKGABE:   Thema; NUM_THEMES = eigene Fragen
+ ***********************************************************************/
+static word
+ThemeOf(word q)
+{
+    word t = 0;
+
+    while (t < NUM_THEMES && q >= themeFirst[t + 1]) t++;
+    return t;
+}
+
+/***********************************************************************
+ *              LoadQuestion
+ ***********************************************************************
+ * ZWECK:       Eine Frage nach qBuf kopieren und in ihre Teile zerlegen
+ *              (qText, qAns, qExpl, qPic, qNum, qRight, qPoints).
+ * AUFGERUFEN:  LoadPos, PickExam
+ * PARAMETER:   q  Fragennummer
+ * RUECKGABE:   FALSE, wenn die Frage unvollstaendig ist
+ * VORGEHEN:    Die Quelle wird nur zum Kopieren gesperrt. Danach wird
+ *              jedes Zeilenende in qBuf durch 0 ersetzt; die Zeiger
+ *              zeigen hinter das Kennzeichen am Zeilenanfang.
+ ***********************************************************************/
+static Boolean
+LoadQuestion(word q)
+{
+    MemHandle   mh;
+    const char *src;
+    char       *p, *line;
+    word        i;
+    char        c;
+
+    if (q < NUM_BUILTIN) {
+        mh = OptrToHandle(questTab[q]);
+        MemLock(mh);
+        src = (const char *) LMemDeref(questTab[q]);
+    } else {
+        mh = ownBlk;
+        src = (const char *) MemLock(mh) + ownOfs[q - NUM_BUILTIN];
+    }
+    /* bis zum Ende oder bis zur naechsten Frage/Ueberschrift kopieren */
+    for (i = 0; i < QBUF_MAX - 1 && src[i]; i++) {
+        if (i && (src[i - 1] == '\r' || src[i - 1] == '\n') &&
+            (src[i] == '?' || src[i] == '#' || src[i] == ';')) break;
+        qBuf[i] = src[i];
+    }
+    qBuf[i] = 0;
+    MemUnlock(mh);
+
+    qText = qExpl = "";
+    qNum = qRight = 0;
+    qPoints = 3;
+    strcpy(qPic, "-");
+    for (p = qBuf; *p; ) {
+        line = p;
+        while (*p && *p != '\r' && *p != '\n') p++;
+        if (*p) *p++ = 0;
+        c = *line;
+        if (!c) continue;                       /* leere Zeile (CR LF) */
+        line++;
+        while (*line == ' ') line++;
+        if (c == '?') {
+            if (*line >= '2' && *line <= '5') qPoints = (byte) (*line++ - '0');
+            while (*line == ' ') line++;
+            for (i = 0; *line && *line != ' '; line++) {
+                if (i < sizeof(qPic) - 1) qPic[i++] = *line;
+            }
+            qPic[i] = 0;
+            while (*line == ' ') line++;
+            qText = line;
+        } else if ((c == '+' || c == '-') && qNum < MAX_ANS) {
+            if (c == '+') qRight |= (byte) (1 << qNum);
+            qAns[qNum++] = line;
+        } else if (c == '!') {
+            qExpl = line;
+        }
+    }
+    return *qText && qNum >= 2 && qRight;
+}
+
+/***********************************************************************
+ *              ReadOwnFile
+ ***********************************************************************
+ * ZWECK:       DOCUMENT\FRAGEN.TXT lesen und jede brauchbare Frage in
+ *              ownOfs eintragen. Fehlt die Datei, ist ownNum = 0.
+ * AUFGERUFEN:  Programmstart, MSG_FP_READ_OWN
+ * VORGEHEN:    Die Datei ist ein DOS-Text (Codeseite des Systems, hoechstens
+ *              60000 Bytes). Er bleibt in einem verschiebbaren Block, damit
+ *              er den knappen festen Speicher nicht belegt.
+ ***********************************************************************/
+static void
+ReadOwnFile(void)
+{
+    FileHandle fh;
+    dword      size;
+    word       len, i;
+    char      *p;
+
+    if (ownBlk) {
+        MemFree(ownBlk);
+        ownBlk = NullHandle;
+    }
+    ownNum = 0;
+
+    FilePushDir();
+    FileSetStandardPath(SP_DOCUMENT);
+    fh = FileOpen(OWN_FILE, FILE_ACCESS_R | FILE_DENY_W);
+    FilePopDir();
+    if (!fh) return;
+
+    size = FileSize(fh);
+    len = (size > 60000UL) ? 60000 : (word) size;
+    if (len) ownBlk = MemAlloc(len + 1, HF_SWAPABLE | HF_SHARABLE, HAF_ZERO_INIT);
+    if (ownBlk) {
+        p = (char *) MemLock(ownBlk);
+        len = FileRead(fh, p, len, FALSE);
+        if (len == 0xffff) len = 0;             /* Lesefehler */
+        p[len] = 0;
+        if (len) LocalDosToGeos(p, len, '?');
+        for (i = 0; i < len && ownNum < MAX_OWN; i++) {
+            if (p[i] == '?' && (!i || p[i - 1] == '\n' || p[i - 1] == '\r')) {
+                ownOfs[ownNum++] = i;
+                /* Probe: unvollstaendige Fragen gleich wieder streichen */
+                if (!LoadQuestion(NUM_BUILTIN + ownNum - 1)) ownNum--;
+            }
+        }
+        MemUnlock(ownBlk);
+    }
+    FileClose(fh, FALSE);
+}
+
+#pragma code_seg()

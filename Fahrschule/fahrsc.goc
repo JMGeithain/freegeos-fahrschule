@@ -1,0 +1,864 @@
+/***********************************************************************
+ *
+ *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  DATEI:     fahrsc.goc  -  Hauptdatei: Klassen, Oberflaeche, Nachrichten
+ *
+ *  Uebungsprogramm fuer die theoretische Fuehrerscheinpruefung
+ *  (Klasse B) mit vier Betriebsarten:
+ *    Lernen   - ein Thema oder alle, sofort mit Erklaerung
+ *    Fehler   - nur Fragen, die zuletzt falsch waren
+ *    Quiz     - 15 Fragen gegen die Uhr, drei Leben, Joker, Bestenliste
+ *    Pruefung - 30 Fragen in 45 Minuten, bewertet nach Fehlerpunkten
+ *
+ *  Die Fragen sind eigene Uebungsfragen, NICHT der amtliche Katalog.
+ *  Weitere Fragen liest das Programm aus FRAGEN.TXT im Ordner DOCUMENT.
+ *
+ *  SPDX-License-Identifier: Apache-2.0
+ *  2026 (c) Johannes Moeller, Syhra
+ *
+ ***********************************************************************/
+
+/* So liest sich das Programm:
+ *   fahrsc.goc    diese Datei: Klassen, Menues, Dialoge, globaler Zustand,
+ *                 ganz unten die Nachrichten (@method)
+ *   ffragen.goh   alle Fragen als Texte (erzeugt aus fragen/fragen.txt)
+ *   ffrage.goh    eine Frage holen und zerlegen, eigene Fragen einlesen
+ *   fbild.goh     Verkehrszeichen, Ampel, Kontrolllampen, Kreuzungen malen
+ *   fanzeig.goh   die Bildschirmseiten zeichnen (Uebersicht, Frage, Ergebnis)
+ *   flogik.goh    Ablauf: Runde starten, pruefen, weiter, auswerten, sichern
+ *   ficon.goh, flogo.goh   Programmsymbol und Logo
+ *
+ * Ablauf: MSG_GEN_PROCESS_OPEN_APPLICATION liest Einstellungen und eigene
+ * Fragen. Danach geht alles ueber das Objekt FPanel: Menues und Knoepfe
+ * schicken ihm Nachrichten, Maus und Tastatur kommen ueber FContent. FPanel
+ * aendert den Zustand (flogik.goh) und laesst neu zeichnen (fanzeig.goh).
+ */
+
+@include <stdapp.goh>
+@include <Objects/helpCC.goh>
+#include <timer.h>
+#include <string.h>
+#include <input.h>
+#include <initfile.h>
+#include <file.h>
+#include <localize.h>
+#include <system.h>
+
+/***********************************************************************
+ *              Konstanten
+ ***********************************************************************/
+
+#define HELP_FILE    "Fahrschule Hilfe"     /* USERDATA\HELP */
+#define INI_CAT      "Fahrschule"           /* Abschnitt in GEOS.INI */
+#define OWN_FILE     "FRAGEN.TXT"           /* eigene Fragen in DOCUMENT */
+
+/* Betriebsarten; dient auch als Index in StrModi */
+#define M_START      0          /* Uebersicht */
+#define M_LEARN      1          /* Lernen */
+#define M_ERROR      2          /* Fehler ueben */
+#define M_QUIZ       3          /* Quiz */
+#define M_EXAM       4          /* Pruefung laeuft */
+#define M_RESULT     5          /* Ergebnis einer Runde (sLast = welche) */
+#define M_REVIEW     6          /* Pruefungsbogen nachtraeglich ansehen */
+
+/* Lernstand einer Frage (qState) */
+#define ST_NEW       0          /* noch nie beantwortet */
+#define ST_WRONG     1          /* zuletzt falsch */
+#define ST_ONCE      2          /* einmal richtig */
+#define ST_SAFE      3          /* mindestens zweimal nacheinander richtig */
+
+/* Zustand einer Frage innerhalb der laufenden Runde (sDone) */
+#define D_OPEN       0          /* noch nicht geprueft */
+#define D_RIGHT      1
+#define D_WRONG      2
+
+/* Mengen */
+#define MAX_OWN      200        /* hoechstens so viele eigene Fragen */
+#define MAX_Q        400        /* eingebaute + eigene Fragen */
+#define MAX_ANS      4          /* Antworten je Frage */
+#define QBUF_MAX     1000       /* laengste Frage mit allen Zeilen */
+#define THEME_ALL    0xffff     /* Lernen: alle Themen gemischt */
+
+/* Pruefung wie bei Klasse B (Ersterwerb): 30 Fragen, 110 Punkte, bis zu
+ * 10 Fehlerpunkte, aber nicht zwei falsche 5-Punkte-Fragen */
+#define EXAM_NUM     30
+#define EXAM_POINTS  110
+#define EXAM_MAXERR  10
+#define EXAM_SEC     (45 * 60)
+
+/* Quiz */
+#define QUIZ_NUM     15         /* Fragen */
+#define QUIZ_SEC     45         /* Sekunden je Frage */
+#define QUIZ_LIVES   3
+#define QUIZ_JOKER   3
+#define QUIZ_BEST    5          /* Plaetze in der Bestenliste */
+
+/* Optionen (Bitmaske, Menue Optionen) */
+#define OPT_SOUND    1          /* Toene bei richtig/falsch */
+#define OPT_MIX      2          /* Antworten mischen */
+
+#define TPS          60         /* TimerGetCount zaehlt 60 je Sekunde */
+
+/* Aufteilung der Anzeige in Bildpunkten */
+#define HDR_H        26         /* Kopfleiste */
+#define FTR_H        32         /* Fussleiste */
+#define MARGIN       12
+#define ANS_TEXT     44         /* Antwortzeile: Text ab hier (nach Kaestchen) */
+#define ANS_TICK     26         /* ... und rechts frei fuer den Haken */
+#define VIEW_W       612        /* Startgroesse, passt auf VGA 640x480 */
+#define VIEW_H       350
+#define MIN_VIEW_W   560
+#define MIN_VIEW_H   320
+
+/***********************************************************************
+ *              Klassen
+ ***********************************************************************/
+
+@class FProcessClass, GenProcessClass;
+@endc;
+
+/* Inhalt der Ansicht: meldet Groessenaenderungen, faengt Tasten ab */
+@class FContentClass, VisContentClass;
+@endc;
+
+/* Die Zeichenflaeche und zugleich die Steuerzentrale: Alle Menuepunkte
+ * und Knoepfe schicken ihre Nachricht hierher. */
+@class FPanelClass, VisClass;
+    @message void MSG_FP_HOME();            /* zur Uebersicht */
+    @message void MSG_FP_HOME_NOW();        /* ... ohne Rueckfrage */
+    @message void MSG_FP_LEARN(word theme = cx);
+    @message void MSG_FP_ERRORS();
+    @message void MSG_FP_QUIZ();
+    @message void MSG_FP_EXAM();
+    @message void MSG_FP_CHECK();           /* Antwort pruefen */
+    @message void MSG_FP_NEXT();
+    @message void MSG_FP_PREV();
+    @message void MSG_FP_MARK();            /* Frage merken (Pruefung) */
+    @message void MSG_FP_JOKER();
+    @message void MSG_FP_SUBMIT();          /* Pruefung abgeben */
+    @message (GEN_BOOLEAN_GROUP_APPLY_MSG) MSG_FP_SET_OPTIONS;
+    @message void MSG_FP_RESET();           /* Lernstand loeschen */
+    @message void MSG_FP_READ_OWN();        /* FRAGEN.TXT neu lesen */
+    @message void MSG_FP_TICK();            /* Zeitgeber, einmal je Sekunde */
+@endc;
+
+/* neverSaved: Der Prozess-Zustand wird nicht in eine Datei gesichert */
+@classdecl FProcessClass, neverSaved;
+@classdecl FContentClass;
+@classdecl FPanelClass;
+
+/***********************************************************************
+ *              Programm, Symbol, Texte
+ ***********************************************************************/
+
+@start AppResource;
+
+@object GenApplicationClass FApp = {
+    GI_visMoniker = list { @FTextMoniker, @FLargeIconMoniker,
+                           @FSmallIconMoniker, @FTinyIconMoniker,
+                           @FMiniIconMoniker };
+    GI_comp = @FPrimary;
+    gcnList(MANUFACTURER_ID_GEOWORKS, GAGCNLT_WINDOWS) = @FPrimary;
+    ATTR_GEN_HELP_FILE = HELP_FILE;
+}
+
+@visMoniker FTextMoniker = "Fahrschule";
+
+@end AppResource;
+
+@start ICONRESOURCE, data;
+@include "ficon.goh"
+@include "flogo.goh"
+@end ICONRESOURCE;
+
+/* Alle Texte der Anzeige - im ResEdit uebersetzbar. Listen sind mit "|"
+ * getrennt (siehe AddField). Umlaute im GEOS-Zeichensatz als Oktalzahl:
+ * \212 = ae, \232 = oe, \237 = ue, \200 \205 \206 = Ae Oe Ue, \247 = ss. */
+@start StringsUI, data;
+
+@chunk char StrModi[]     = "Fahrschule|Lernen|Fehler \237ben|Quiz|Pr\237fung|"
+                            "Ergebnis|Pr\237fungsbogen";
+@chunk char StrAlle[]     = "Alle Themen gemischt";
+@chunk char StrFrage[]    = "Frage ";
+@chunk char StrVon[]      = " von ";
+@chunk char StrPunkte[]   = " Punkte";
+@chunk char StrSicher[]   = " Fragen sicher";
+/* Uebersicht: vier Felder, Titel und Zeile darunter */
+@chunk char StrKarten[]   = "Lernen|Fehler \237ben|Quiz|Pr\237fung";
+@chunk char StrKartenInfo[] = "Alle Themen, mit Erkl\212rung|"
+                            " offene Fehler|"
+                            "15 Fragen, 3 Leben, Rekord |"
+                            "30 Fragen in 45 Minuten";
+@chunk char StrThemenTitel[] = "Einzelnes Thema lernen:";
+/* Rueckmeldung nach dem Pruefen */
+@chunk char StrRichtig[]  = "Richtig!";
+@chunk char StrFalsch[]   = "Leider falsch.";
+@chunk char StrZeitUm[]   = "Die Zeit ist um!";
+@chunk char StrWaehlen[]  = "Bitte erst eine Antwort ankreuzen.";
+@chunk char StrMehrere[]  = "Mehrere Antworten k\232nnen richtig sein.";
+@chunk char StrGemerkt[]  = "gemerkt";
+@chunk char StrJoker[]    = "Joker: ";
+@chunk char StrSerie[]    = "Serie: ";
+/* Ergebnis */
+@chunk char StrBestanden[] = "Bestanden!";
+@chunk char StrNicht[]    = "Nicht bestanden";
+@chunk char StrFehlerP[]  = " Fehlerpunkte (erlaubt sind 10)";
+@chunk char StrZweiF[]    = "Mindestens zwei Fragen mit 5 Punkten waren falsch.";
+@chunk char StrZahlR[]    = " Fragen richtig";
+@chunk char StrBogen[]    = "Klicken Sie auf eine Nummer, um die Frage anzusehen.";
+@chunk char StrFertig[]   = "Runde beendet";
+@chunk char StrQuizP[]    = " Punkte im Quiz";
+@chunk char StrRang[]     = "Ihr Rang: ";
+@chunk char StrRaenge[]   = "Fu\247g\212nger|Rollerfahrer|Radfahrer|Mofafahrer|"
+                            "Autofahrer|Fahrlehrer";
+@chunk char StrBeste[]    = "Bestenliste";
+@chunk char StrNeu[]      = "  neu!";
+@chunk char StrNochmal[]  = "Mit \343Weiter\322 geht es zur\237ck zur \206bersicht.";
+/* Hinweise auf der Uebersicht */
+@chunk char StrKeineFehler[] = "Zurzeit sind keine Fehler offen. Gut gemacht!";
+@chunk char StrLeer[]     = "In diesem Thema gibt es noch keine Fragen (Datei FRAGEN.TXT).";
+@chunk char StrGelesen[]  = " eigene Fragen aus FRAGEN.TXT gelesen.";
+@chunk char StrEigen[]    = "Eigene \206bungsfragen - kein amtlicher Fragenkatalog.";
+/* Beschriftungen in Verkehrszeichen */
+@chunk char StrStop[]     = "STOP";
+@chunk char StrZone[]     = "ZONE";
+@chunk char StrProzent[]  = "10%";
+@chunk char StrEinbahn[]  = "Einbahnstra\247e";
+@chunk char StrOrt[]      = "Musterdorf";
+@chunk char StrKreis[]    = "Kreis Beispiel";
+@chunk char StrRuf[]      = "!";
+
+@end StringsUI;
+
+/* Fragen, Themennamen und die Tabellen questTab/themeFirst */
+@include "ffragen.goh"
+
+/***********************************************************************
+ *              Hauptfenster
+ ***********************************************************************/
+
+@start Interface;
+
+@object GenPrimaryClass FPrimary = {
+    GI_comp = @FFileMenu, @FPracticeMenu, @FOptMenu, @FView, @FToolbar,
+              @FAboutDialog, @FSubmitDialog, @FAbortDialog, @FResetDialog;
+    HINT_SIZE_WINDOW_AS_DESIRED;
+    HINT_CENTER_WINDOW;
+    ATTR_GEN_HELP_CONTEXT = "TOC";
+}
+
+/* ---------- Datei (Beenden fuegt die UI selbst an) ---------- */
+
+@object GenInteractionClass FFileMenu = {
+    GI_comp = @FReadOwnTrigger, @FInfoTrigger;
+    GII_visibility = GIV_POPUP;
+    ATTR_GEN_INTERACTION_GROUP_TYPE = (GIGT_FILE_MENU);
+}
+@object GenTriggerClass FReadOwnTrigger = {
+    GI_visMoniker = 'E', "Eigene Fragen neu einlesen";
+    GTI_destination = @FPanel;
+    GTI_actionMsg = MSG_FP_READ_OWN;
+}
+@object GenTriggerClass FInfoTrigger = {
+    GI_visMoniker = 'I', "Info \237ber Fahrschule";
+    GTI_destination = @FAboutDialog;
+    GTI_actionMsg = MSG_GEN_INTERACTION_INITIATE;
+    HINT_TRIGGER_BRINGS_UP_WINDOW;
+}
+
+/* Info-Fenster wie bei Rechner, Metronom und GeoWecker */
+@object GenInteractionClass FAboutDialog = {
+    GI_visMoniker = "Info \237ber Fahrschule";
+    GI_comp = @FAboutLine1, @FAboutLine2, @FAboutLogoGlyph,
+              @FAboutLine4, @FAboutLine5, @FAboutOK;
+    GII_visibility = GIV_DIALOG;
+    GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
+    HINT_CENTER_CHILDREN_HORIZONTALLY;
+}
+@object GenGlyphClass FAboutLine1 = { GI_visMoniker = "Fahrschule"; }
+@object GenGlyphClass FAboutLine2 = { GI_visMoniker = "Version 1.0"; }
+@object GenGlyphClass FAboutLogoGlyph = { GI_visMoniker = list { @FAboutLogo }; }
+@object GenGlyphClass FAboutLine4 = { GI_visMoniker = "2026 \251 by M\232llerjaner"; }
+@object GenGlyphClass FAboutLine5 = { GI_visMoniker = "Johannes M\232ller, Syhra"; }
+/* VMO_CANCEL: auch Esc schliesst das Fenster */
+@object GenTriggerClass FAboutOK = {
+    GI_visMoniker = @VMO_CANCEL, "OK";
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE;
+    HINT_SEEK_REPLY_BAR;
+    HINT_DEFAULT_DEFAULT_ACTION;
+}
+
+/* ---------- Modus ---------- */
+
+@object GenInteractionClass FPracticeMenu = {
+    GI_visMoniker = 'M', "Modus";
+    GI_comp = @FHomeTrigger, @FThemeMenu, @FErrTrigger, @FQuizTrigger,
+              @FExamTrigger;
+    GII_visibility = GIV_POPUP;
+}
+@object GenTriggerClass FHomeTrigger = {
+    /* ohne Kuerzel: goc zaehlt den Oktalcode als vier Zeichen und wuerde
+     * dahinter den falschen Buchstaben unterstreichen */
+    GI_visMoniker = "\206bersicht";
+    GTI_destination = @FPanel;
+    GTI_actionMsg = MSG_FP_HOME;
+}
+@object GenTriggerClass FErrTrigger = {
+    GI_visMoniker = 'F', "Fehler \237ben";
+    GI_kbdAccelerator = control 'f';
+    GTI_destination = @FPanel;
+    GTI_actionMsg = MSG_FP_ERRORS;
+}
+@object GenTriggerClass FQuizTrigger = {
+    GI_visMoniker = 'Q', "Quiz";
+    GI_kbdAccelerator = control 'q';
+    GTI_destination = @FPanel;
+    GTI_actionMsg = MSG_FP_QUIZ;
+}
+@object GenTriggerClass FExamTrigger = {
+    GI_visMoniker = 'P', "Pr\237fung";
+    GI_kbdAccelerator = control 'p';
+    GTI_destination = @FPanel;
+    GTI_actionMsg = MSG_FP_EXAM;
+}
+
+/* Untermenue der Themen. ATTR_GEN_TRIGGER_ACTION_DATA geht als Parameter
+ * theme mit MSG_FP_LEARN mit; Reihenfolge wie in fragen/fragen.txt. */
+@object GenInteractionClass FThemeMenu = {
+    GI_visMoniker = 'L', "Lernen";
+    GI_comp = @FTAll, @FT0, @FT1, @FT2, @FT3, @FT4, @FT5, @FT6, @FT7, @FT8,
+              @FT9, @FT10;
+    GII_visibility = GIV_POPUP;
+}
+@object GenTriggerClass FTAll = {
+    GI_visMoniker = 'A', "Alle Themen gemischt";
+    GI_kbdAccelerator = control 'l';
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (THEME_ALL);
+}
+@object GenTriggerClass FT0 = {
+    GI_visMoniker = 'G', "Gefahren erkennen";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (0);
+}
+@object GenTriggerClass FT1 = {
+    GI_visMoniker = 'T', "Tempo und Abstand";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (1);
+}
+@object GenTriggerClass FT2 = {
+    GI_visMoniker = 'V', "Vorfahrt";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (2);
+}
+@object GenTriggerClass FT3 = {
+    GI_visMoniker = 'F', "Fahren, Abbiegen, Parken";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (3);
+}
+@object GenTriggerClass FT4 = {
+    GI_visMoniker = 'z', "Verkehrszeichen und Ampeln";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (4);
+}
+@object GenTriggerClass FT5 = {
+    GI_visMoniker = 'b', "Autobahn und Landstra\247e";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (5);
+}
+@object GenTriggerClass FT6 = {
+    GI_visMoniker = 'H', "Alkohol, Handy, F\237hrerschein";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (6);
+}
+@object GenTriggerClass FT7 = {
+    GI_visMoniker = 'L', "Technik und Ladung";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (7);
+}
+@object GenTriggerClass FT8 = {
+    GI_visMoniker = 'U', "Umwelt und Sparen";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (8);
+}
+@object GenTriggerClass FT9 = {
+    GI_visMoniker = 'n', "Unfall und Erste Hilfe";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (9);
+}
+@object GenTriggerClass FT10 = {
+    GI_visMoniker = 'E', "Eigene Fragen";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
+    ATTR_GEN_TRIGGER_ACTION_DATA = (10);
+}
+
+/* ---------- Optionen ---------- */
+
+@object GenInteractionClass FOptMenu = {
+    GI_visMoniker = 'O', "Optionen";
+    GI_comp = @FOptList, @FResetTrigger;
+    GII_visibility = GIV_POPUP;
+}
+@object GenBooleanGroupClass FOptList = {
+    GI_comp = @FOptSound, @FOptMix;
+    GBGI_selectedBooleans = OPT_SOUND | OPT_MIX;
+    GBGI_destination = @FPanel;
+    GBGI_applyMsg = MSG_FP_SET_OPTIONS;
+}
+@object GenBooleanClass FOptSound = {
+    GI_visMoniker = 'T', "T\232ne";
+    GBI_identifier = OPT_SOUND;
+}
+@object GenBooleanClass FOptMix = {
+    GI_visMoniker = 'A', "Antworten mischen";
+    GBI_identifier = OPT_MIX;
+}
+@object GenTriggerClass FResetTrigger = {
+    GI_visMoniker = 'L', "Lernstand l\232schen";    /* "..." haengt GEOS an */
+    GTI_destination = @FResetDialog;
+    GTI_actionMsg = MSG_GEN_INTERACTION_INITIATE;
+    HINT_TRIGGER_BRINGS_UP_WINDOW;
+}
+
+/* ---------- Anzeige und Knopfleiste ---------- */
+
+/* Die Ansicht waechst mit dem Fenster und reicht alle Tasten an FContent
+ * weiter (GVA_SEND_ALL_KBD_CHARS). */
+@object GenViewClass FView = {
+    GVI_content = @FContent;
+    GVI_attrs = @default | GVA_FOCUSABLE | GVA_SEND_ALL_KBD_CHARS;
+    GVI_color = { C_WHITE, 0, 0, 0 };
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+    HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
+    HINT_INITIAL_SIZE = { SST_PIXELS | VIEW_W, SST_PIXELS | VIEW_H, 0 };
+    HINT_MINIMUM_SIZE = { SST_PIXELS | MIN_VIEW_W, SST_PIXELS | MIN_VIEW_H, 0 };
+    HINT_DEFAULT_FOCUS;
+    HINT_DEFAULT_TARGET;
+}
+
+/* Knoepfe, die gerade nichts bewirken, graut UpdateButtons aus. */
+@object GenInteractionClass FToolbar = {
+    GI_comp = @FBHome, @FBPrev, @FBCheck, @FBNext, @FBMark, @FBJoker, @FBSubmit;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+    HINT_FULL_JUSTIFY_CHILDREN_HORIZONTALLY;
+}
+@object GenTriggerClass FBHome = {
+    GI_visMoniker = "\206bersicht";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_HOME;
+}
+@object GenTriggerClass FBPrev = {
+    GI_visMoniker = "Zur\237ck";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_PREV;
+}
+@object GenTriggerClass FBCheck = {
+    GI_visMoniker = "Pr\237fen";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_CHECK;
+}
+@object GenTriggerClass FBNext = {
+    GI_visMoniker = "Weiter";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_NEXT;
+}
+@object GenTriggerClass FBMark = {
+    GI_visMoniker = "Merken";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_MARK;
+}
+@object GenTriggerClass FBJoker = {
+    GI_visMoniker = "Joker";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_JOKER;
+}
+@object GenTriggerClass FBSubmit = {
+    GI_visMoniker = "Abgeben ...";
+    GTI_destination = @FSubmitDialog;
+    GTI_actionMsg = MSG_GEN_INTERACTION_INITIATE;
+}
+
+/* ---------- Rueckfragen ---------- */
+
+/* Drei gleich gebaute Dialoge: Ein Satz und ein Knopf, der die Nachricht
+ * schickt. "Abbrechen" fuegt GEOS bei GIT_COMMAND selbst an. */
+@object GenInteractionClass FSubmitDialog = {
+    GI_visMoniker = "Pr\237fung abgeben";
+    GI_comp = @FSubmitText, @FSubmitYes;
+    GII_type = GIT_COMMAND;
+    GII_visibility = GIV_DIALOG;
+    GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
+}
+@object GenGlyphClass FSubmitText = {
+    GI_visMoniker = "M\232chten Sie die Pr\237fung jetzt abgeben? Offene Fragen z\212hlen als falsch.";
+}
+@object GenTriggerClass FSubmitYes = {
+    GI_visMoniker = "Abgeben";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_SUBMIT;
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE;
+    HINT_SEEK_REPLY_BAR;
+}
+
+@object GenInteractionClass FAbortDialog = {
+    GI_visMoniker = "Runde verlassen";
+    GI_comp = @FAbortText, @FAbortYes;
+    GII_type = GIT_COMMAND;
+    GII_visibility = GIV_DIALOG;
+    GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
+}
+@object GenGlyphClass FAbortText = {
+    GI_visMoniker = "Die laufende Runde wird nicht gewertet. Trotzdem verlassen?";
+}
+@object GenTriggerClass FAbortYes = {
+    GI_visMoniker = "Verlassen";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_HOME_NOW;
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE;
+    HINT_SEEK_REPLY_BAR;
+}
+
+@object GenInteractionClass FResetDialog = {
+    GI_visMoniker = "Lernstand l\232schen";
+    GI_comp = @FResetText, @FResetYes;
+    GII_type = GIT_COMMAND;
+    GII_visibility = GIV_DIALOG;
+    GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
+}
+@object GenGlyphClass FResetText = {
+    GI_visMoniker = "Lernstand aller Fragen und die Bestenliste l\232schen?";
+}
+@object GenTriggerClass FResetYes = {
+    GI_visMoniker = "L\232schen";
+    GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_RESET;
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE;
+    HINT_SEEK_REPLY_BAR;
+}
+
+@end Interface;
+
+/* Inhalt der Ansicht: immer so gross wie sie, mit FPanel als Kind */
+@start Content;
+
+@object FContentClass FContent = {
+    VCI_comp = @FPanel;
+    VCNI_view = FView;
+    VCNI_attrs = @default | VCNA_SAME_WIDTH_AS_VIEW | VCNA_SAME_HEIGHT_AS_VIEW;
+}
+@object FPanelClass FPanel = {
+}
+
+@end Content;
+
+/***********************************************************************
+ *              Globaler Zustand
+ ***********************************************************************/
+
+/* Rechteck fuer Mausklicks */
+typedef struct {
+    sword l, t, r, b;
+} Box;
+
+/* Die geladene Frage (gefuellt von LoadQuestion) */
+static char    qBuf[QBUF_MAX];          /* Text, in Teile zerlegt */
+static char   *qText;                   /* Zeiger in qBuf: die Frage */
+static char   *qAns[MAX_ANS];           /* ... die Antworten */
+static char   *qExpl;                   /* ... die Erklaerung */
+static char    qPic[12];                /* Bild-Kuerzel oder "-" */
+static byte    qNum;                    /* Zahl der Antworten */
+static byte    qRight;                  /* Bitmaske der richtigen Antworten */
+static byte    qPoints;                 /* 2 bis 5 */
+
+/* Eigene Fragen: der Text der Datei und wo jede Frage darin beginnt */
+static MemHandle ownBlk;
+static word    ownOfs[MAX_OWN];
+static word    ownNum;
+
+/* Lernstand, Einstellungen, Bestenliste (stehen in GEOS.INI) */
+static byte    qState[MAX_Q];           /* ST_... je Frage */
+static byte    sOpts = OPT_SOUND | OPT_MIX;
+static word    sBest[QUIZ_BEST];        /* beste Quiz-Punkte, absteigend */
+
+/* Die laufende Runde. sList[pos] ist die Fragennummer; sGiven, sDone,
+ * sMark und sPerm gehoeren zur selben Position. */
+static byte    sMode = M_START;
+static byte    sLast;                   /* Betriebsart vor dem Ergebnis */
+static word    sTheme;                  /* Thema beim Lernen */
+static word    sCount, sPos;            /* Fragen in der Runde, aktuelle */
+static word    sList[MAX_Q];
+static byte    sGiven[MAX_Q];           /* angekreuzt (Bitmaske) */
+static byte    sDone[MAX_Q];            /* D_... */
+static byte    sPerm[MAX_Q];            /* Reihenfolge, 2 Bit je Antwort */
+static byte    sMark[EXAM_NUM];         /* gemerkt */
+static byte    sStruck;                 /* vom Joker gestrichene Antworten */
+static optr    sHint;                   /* Hinweis in der Fussleiste oder 0 */
+static word    sHintNum = 0xffff;       /* Zahl vor dem Hinweis */
+
+/* Zeit: sEnd ist der Tick, an dem die Zeit um ist (Quiz und Pruefung) */
+static dword   sEnd;
+static Boolean sTimeUp;
+static TimerHandle sTimer;
+static word    sTimerId;
+static Boolean sTimerOn;
+
+/* Quiz */
+static byte    sLives, sJoker;
+static word    sScore, sStreak;
+static byte    sRank;                   /* neuer Platz in der Bestenliste, 0xff */
+
+/* Auswertung der Pruefung */
+static word    sErrPoints, sFives, sNumRight;
+
+/* Zeichnen: GState, Groesse und Nullpunkt der Flaeche, Aufteilung */
+static GStateHandle curGs;
+static word    sW = VIEW_W, sH = VIEW_H;
+static sword   sOrgX, sOrgY;
+static Boolean sOpen;                   /* Fenster ist zu sehen */
+static Boolean sRgb;                    /* mindestens 256 Farben */
+static Boolean sFitted;                 /* Aufteilung der Frage gilt */
+static word    sFont;                   /* Schriftgroesse der Frage */
+static sword   sColW;                   /* Breite der Antwortspalte */
+static sword   sAnsY[MAX_ANS], sAnsH[MAX_ANS], sExplY;
+static Box     sCard[4];                /* Uebersicht: vier Felder */
+static Box     sRow[NUM_THEMES + 1];    /* Uebersicht: Themenzeilen */
+
+/* Zufall (siehe Random); beim Start mit der Uhr verruehrt */
+static dword   sSeed = 20261223UL;
+
+/* Text aus StringsUI; der Block ist waehrend der Laufzeit gesperrt, siehe
+ * MSG_GEN_PROCESS_OPEN_APPLICATION */
+#define STR(o)       ((char *) LMemDeref(o))
+
+/* Prozent mit 32-Bit-Zwischenwert: int hat unter GEOS nur 16 Bit */
+#define PCT(v, p)    ((sword) ((sdword) (v) * (p) / 100))
+
+/* Alle Fragen zusammen; eigene Fragen folgen auf die eingebauten */
+#define NUM_ALL      (NUM_BUILTIN + ownNum)
+
+/* Funktionen, die schon vor ihrer Definition gebraucht werden. Die
+ * code_seg-Zeilen muessen zu den Dateien passen: Der Compiler merkt sich
+ * das Segment (und damit die Art des Aufrufs) schon hier. */
+#pragma code_seg("LogicCode")
+static Boolean ExamPassed(void);
+static sword   ResultBoxY(void);
+static void    WriteSettings(void);
+static void    StopClock(void);
+#pragma code_seg()
+
+@include "ffrage.goh"
+@include "fbild.goh"
+@include "fanzeig.goh"
+@include "flogik.goh"
+
+/***********************************************************************
+ *              Prozess: Start und Ende
+ ***********************************************************************/
+
+/***********************************************************************
+ *              MSG_GEN_PROCESS_OPEN_APPLICATION (FProcessClass)
+ ***********************************************************************
+ * ZWECK:       Programmstart: Texte sperren, eigene Fragen und
+ *              Einstellungen lesen, Farbtiefe feststellen.
+ * AUFGERUFEN:  System beim Programmstart
+ * PARAMETER:   attachFlags, launchBlock, extraState (nicht benutzt)
+ ***********************************************************************/
+@method FProcessClass, MSG_GEN_PROCESS_OPEN_APPLICATION
+{
+    DisplayScheme ds;
+    byte          dc;
+
+    MemLock(OptrToHandle(@StrModi));
+    ReadOwnFile();
+    ReadSettings();                 /* nach ReadOwnFile: braucht NUM_ALL */
+    sSeed ^= TimerGetCount();
+
+    @callsuper();
+
+    @call FApp::MSG_GEN_APPLICATION_GET_DISPLAY_SCHEME(&ds);
+    dc = (ds.DS_displayType & DT_DISP_CLASS) >> DT_DISP_CLASS_OFFSET;
+    sRgb = (dc == DC_COLOR_8 || dc == DC_CF_RGB);
+    @call FOptList::MSG_GEN_BOOLEAN_GROUP_SET_GROUP_STATE(sOpts, 0);
+    @send FPanel::MSG_FP_HOME_NOW();
+}
+
+/***********************************************************************
+ *              MSG_GEN_PROCESS_CLOSE_APPLICATION (FProcessClass)
+ ***********************************************************************
+ * ZWECK:       Programmende: Zeitgeber anhalten, Lernstand sichern,
+ *              Speicher freigeben.
+ * AUFGERUFEN:  System beim Programmende
+ * RUECKGABE:   MemHandle der Oberklasse
+ ***********************************************************************/
+@method FProcessClass, MSG_GEN_PROCESS_CLOSE_APPLICATION
+{
+    StopClock();
+    WriteSettings();
+    if (ownBlk) {
+        MemFree(ownBlk);
+        ownBlk = NullHandle;
+    }
+    MemUnlock(OptrToHandle(@StrModi));
+    return @callsuper();
+}
+
+/***********************************************************************
+ *              Inhalt (FContentClass): Fenster und Tastatur
+ ***********************************************************************/
+
+/* Ansicht geoeffnet: Groesse merken, ab jetzt darf gezeichnet werden */
+@method FContentClass, MSG_META_CONTENT_VIEW_WIN_OPENED
+{
+    sW = viewWidth;
+    sH = viewHeight;
+    sFitted = FALSE;
+    @callsuper();
+    sOpen = TRUE;
+}
+
+/* Ansicht geschlossen (Programmende oder verkleinert) */
+@method FContentClass, MSG_META_CONTENT_VIEW_WIN_CLOSED
+{
+    sOpen = FALSE;
+    @callsuper();
+}
+
+/* Fenstergroesse geaendert: Schriftgroesse und Umbruch neu bestimmen */
+@method FContentClass, MSG_META_CONTENT_VIEW_SIZE_CHANGED
+{
+    sW = viewWidth;
+    sH = viewHeight;
+    sFitted = FALSE;
+    @callsuper();
+    @call FPanel::MSG_VIS_MARK_INVALID(VOF_GEOMETRY_INVALID, VUM_NOW);
+    Redraw();
+}
+
+/* Taste: ohne Alt/Strg zuerst selbst auswerten (HandleKey), alles andere
+ * - Menuekuerzel, Loslassen - an die Oberklasse */
+@method FContentClass, MSG_META_KBD_CHAR
+{
+    if (!(flags & CF_RELEASE) && !(flags & CF_STATE_KEY) &&
+        !((flags >> 8) & (SS_LALT | SS_RALT | SS_LCTRL | SS_RCTRL))) {
+        if (HandleKey(character)) return;
+    }
+    @callsuper();
+}
+
+/***********************************************************************
+ *              Zeichenflaeche (FPanelClass)
+ ***********************************************************************/
+
+/* Groesse: so gross wie die Ansicht */
+@method FPanelClass, MSG_VIS_RECALC_SIZE
+{
+    return MAKE_SIZE_DWORD(sW, sH);
+}
+
+/* GEOS will die Flaeche neu gezeichnet haben */
+@method FPanelClass, MSG_VIS_DRAW
+{
+    sOrgX = pself->VI_bounds.R_left;
+    sOrgY = pself->VI_bounds.R_top;
+    curGs = gstate;
+    GrSaveState(gstate);
+    GrApplyTranslation(gstate, MakeWWFixed(sOrgX), MakeWWFixed(sOrgY));
+    PaintAll();
+    GrRestoreState(gstate);
+    curGs = NullHandle;
+}
+
+/* Mausklick: Tastatur zur Ansicht holen, Klick auswerten */
+@method FPanelClass, MSG_META_START_SELECT
+{
+    retVal->flags = MRF_PROCESSED;
+    @send FView::MSG_META_GRAB_FOCUS_EXCL();
+    HandleClick((sword) xPosition - pself->VI_bounds.R_left,
+                (sword) yPosition - pself->VI_bounds.R_top);
+}
+
+/* ---------- Menues und Knoepfe ---------- */
+
+/* Uebersicht; waehrend Quiz und Pruefung erst nachfragen */
+@method FPanelClass, MSG_FP_HOME
+{
+    if (sMode == M_EXAM || sMode == M_QUIZ) {
+        @call FAbortDialog::MSG_GEN_INTERACTION_INITIATE();
+    } else {
+        GoHome();
+    }
+}
+@method FPanelClass, MSG_FP_HOME_NOW
+{
+    GoHome();
+}
+
+/* Runde starten; theme = Themennummer oder THEME_ALL */
+@method FPanelClass, MSG_FP_LEARN
+{
+    StartRound(M_LEARN, theme);
+}
+@method FPanelClass, MSG_FP_ERRORS
+{
+    StartRound(M_ERROR, THEME_ALL);
+}
+@method FPanelClass, MSG_FP_QUIZ
+{
+    StartRound(M_QUIZ, THEME_ALL);
+}
+@method FPanelClass, MSG_FP_EXAM
+{
+    StartRound(M_EXAM, THEME_ALL);
+}
+
+/* Bedienung innerhalb einer Runde */
+@method FPanelClass, MSG_FP_CHECK
+{
+    CheckAnswer();
+}
+@method FPanelClass, MSG_FP_NEXT
+{
+    GoNext();
+}
+@method FPanelClass, MSG_FP_PREV
+{
+    GoPrev();
+}
+@method FPanelClass, MSG_FP_MARK
+{
+    ToggleMark();
+}
+@method FPanelClass, MSG_FP_JOKER
+{
+    UseJoker();
+}
+@method FPanelClass, MSG_FP_SUBMIT
+{
+    if (sMode == M_EXAM) FinishExam();
+}
+
+/* Optionen aus dem Menue; "Mischen" wirkt ab der naechsten Runde */
+@method FPanelClass, MSG_FP_SET_OPTIONS
+{
+    sOpts = (byte) selectedBooleans;
+    WriteSettings();
+}
+
+/* Lernstand und Bestenliste loeschen (nach Rueckfrage) */
+@method FPanelClass, MSG_FP_RESET
+{
+    memset(qState, ST_NEW, sizeof(qState));
+    memset(sBest, 0, sizeof(sBest));
+    WriteSettings();
+    Redraw();
+}
+
+/* FRAGEN.TXT neu lesen. Eine laufende Runde endet dabei, weil sich die
+ * Fragennummern aendern koennen. */
+@method FPanelClass, MSG_FP_READ_OWN
+{
+    ReadOwnFile();
+    memset(qState + NUM_BUILTIN, ST_NEW, sizeof(qState) - NUM_BUILTIN);
+    GoHome();
+    sHint = @StrGelesen;
+    sHintNum = ownNum;
+    Redraw();
+}
+
+/* Zeitgeber: einmal je Sekunde, solange Quiz oder Pruefung laeuft */
+@method FPanelClass, MSG_FP_TICK
+{
+    ClockTick();
+}
