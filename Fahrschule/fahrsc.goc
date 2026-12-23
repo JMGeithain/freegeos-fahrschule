@@ -239,7 +239,10 @@
 
 @start Interface;
 
+/* GA_KBD_SEARCH_PATH: GEOS sucht Tastenkuerzel (GI_kbdAccelerator) nur in
+ * Zweigen, die so gekennzeichnet sind - vom Fenster bis zum Menuepunkt. */
 @object GenPrimaryClass FPrimary = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_comp = @FFileMenu, @FPracticeMenu, @FOptMenu, @FView, @FToolbar,
               @FAboutDialog, @FSubmitDialog, @FAbortDialog, @FResetDialog;
     HINT_SIZE_WINDOW_AS_DESIRED;
@@ -291,6 +294,7 @@
 /* ---------- Modus ---------- */
 
 @object GenInteractionClass FPracticeMenu = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'M', "Modus";
     GI_comp = @FHomeTrigger, @FThemeMenu, @FErrTrigger, @FQuizTrigger,
               @FExamTrigger;
@@ -306,18 +310,21 @@
 @object GenTriggerClass FErrTrigger = {
     GI_visMoniker = 'F', "Fehler \237ben";
     GI_kbdAccelerator = control 'f';
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GTI_destination = @FPanel;
     GTI_actionMsg = MSG_FP_ERRORS;
 }
 @object GenTriggerClass FQuizTrigger = {
     GI_visMoniker = 'Q', "Quiz";
     GI_kbdAccelerator = control 'q';
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GTI_destination = @FPanel;
     GTI_actionMsg = MSG_FP_QUIZ;
 }
 @object GenTriggerClass FExamTrigger = {
     GI_visMoniker = 'P', "Pr\237fung";
     GI_kbdAccelerator = control 'p';
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GTI_destination = @FPanel;
     GTI_actionMsg = MSG_FP_EXAM;
 }
@@ -325,6 +332,7 @@
 /* Untermenue der Themen. ATTR_GEN_TRIGGER_ACTION_DATA geht als Parameter
  * theme mit MSG_FP_LEARN mit; Reihenfolge wie in fragen/fragen.txt. */
 @object GenInteractionClass FThemeMenu = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'L', "Lernen";
     GI_comp = @FTAll, @FT0, @FT1, @FT2, @FT3, @FT4, @FT5, @FT6, @FT7, @FT8,
               @FT9, @FT10;
@@ -333,6 +341,7 @@
 @object GenTriggerClass FTAll = {
     GI_visMoniker = 'A', "Alle Themen gemischt";
     GI_kbdAccelerator = control 'l';
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GTI_destination = @FPanel;  GTI_actionMsg = MSG_FP_LEARN;
     ATTR_GEN_TRIGGER_ACTION_DATA = (THEME_ALL);
 }
