@@ -1,12 +1,17 @@
-FAHRSCHULE 1.0 FöR FREEGEOS
-===========================
+FAHRSCHULE 1.0.4 FöR FREEGEOS
+=============================
 
 öbungsprogramm fÅr die TheorieprÅfung (Klasse B): 171 eigene öbungsfragen,
 Lernen mit ErklÑrung, Fehler Åben, Quiz und PrÅfung.
 Es ist NICHT der amtliche Fragenkatalog. Ohne GewÑhr, Stand Dezember 2026.
 
 INSTALLATION
-  FAHRSC.GEO in den Ordner WORLD kopieren und "Fahrschule" îffnen.
+  FAHRSC.GEO (78.860 Byte) in den Ordner WORLD kopieren und
+  "Fahrschule" îffnen. FAHRSCEC.GEO (86.084 Byte) ist die
+  FehlerprÅf-Version - nur eine der beiden Fassungen nach WORLD.
+  Dazu FAHRH.000 ("Fahrschule Hilfe", 16.440 Byte) nach
+  USERDATA\HELP kopieren, sonst bleiben F1 und Fragezeichen
+  ohne Hilfe.
   Einstellungen und Lernstand: GEOS.INI, Abschnitt [Fahrschule]
 
 EIGENE FRAGEN
@@ -22,5 +27,18 @@ TASTEN
 HILFE
   Hilfedatei "Fahrschule Hilfe" (USERDATA\HELP), Kontext TOC.
   Vorschlag: HILFE\HILFE-VORSCHLAG.TXT
+  Neu in 1.0.1: F1 lîst die Hilfe nicht mehr selbst aus (das
+  konnte mit KR-09 abstÅrzen), sondern gibt die Taste an die
+  OberflÑche weiter, die die Hilfe wie der Fragezeichen-Knopf
+  îffnet. In Basebox geprÅft, noch nicht hochgeladen.
 
+NEU IN 1.0.3
+  Das JME-Logo im Info-Fenster ist jetzt durchsichtig
+  (transparent) statt auf einem grauen Quadrat zu
+  stehen: Es hat eine Masken-Ebene (BMT_MASK) vom
+  GeoWeihnacht-Logo bekommen, die Farb-Ebene ist
+  unverÑndert, kein Logo-Pixel wurde geÑndert.
+  Sonst unverÑndert.
+
+Programmiert mit Hilfe von KI (Muse, ChatGPT und Claude)
 2026 (c) Johannes Mîller, Syhra - Apache-Lizenz 2.0
