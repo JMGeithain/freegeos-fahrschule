@@ -1,0 +1,26 @@
+Fahrschule 1.0.4 testen
+========================
+
+INSTALLATION
+  fertig\FAHRSC.GEO (78.860 Byte) ODER fertig\FAHRSCEC.GEO
+  (86.084 Byte, EC) nach WORLD kopieren - nur eine Fassung,
+  alte 1.0 ersetzen, PC/GEOS neu starten.
+  Dazu fertig\FAHRH.000 (Fahrschule Hilfe, 16.440 Byte)
+  nach USERDATA\HELP kopieren.
+
+TEST (Reihenfolge einhalten, bei Fehler hier stoppen und
+Fehlercode/Screenshot melden)
+  1. Fahrschule starten, öbersicht erscheint.
+  2. In die öbersicht klicken, F1 drÅcken: Hilfe îffnet sich
+     (Inhaltsverzeichnis), kein Absturz. (In 1.0 stÅrzte F1
+     einmal mit KR-09 ab, sonst wirkungslos.)
+  3. Contents anklicken (ein Thema, dieselbe Seite), Hilfe
+     schlie·en.
+  4. "?" oben rechts: dieselbe Hilfe, wieder schlie·en.
+  5. Lernen anklicken, Antwort ankreuzen, "PrÅfen": richtig/
+     falsch mit ErklÑrung. F1 auch mitten in der Frage.
+  6. File > Info Åber Fahrschule: Version 1.0.4, KI-Zeile vollstaendig sichtbar, ESC schlie·t.
+  7. Fahrschule schlie·en.
+
+In Basebox (800x600, normal und EC) so geprÅft am
+25.12.2026; auf dem Zielsystem steht der Test noch aus.
