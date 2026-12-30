@@ -1,6 +1,6 @@
 /***********************************************************************
  *
- *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  PROJEKT:   Fahrschule 1.0.4 fuer FreeGEOS
  *  DATEI:     fanzeig.goh  -  Bildschirmseiten zeichnen
  *
  *  PaintAll zeichnet je nach sMode eine ganze Seite. Fuer kleine

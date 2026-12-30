@@ -1,6 +1,6 @@
 /***********************************************************************
  *
- *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  PROJEKT:   Fahrschule 1.0.4 fuer FreeGEOS
  *  DATEI:     flogik.goh  -  Ablauf der Runden, Bedienung, Sichern
  *
  *  Eine "Runde" ist eine Liste von Fragen (sList) mit einer aktuellen
@@ -574,7 +574,9 @@ HandleClick(sword x, sword y)
  *              HandleKey
  ***********************************************************************
  * ZWECK:       Taste auswerten: 1-4 ankreuzen, Enter pruefen/weiter,
- *              Pfeile blaettern, M merken, J Joker, F1 Hilfe.
+ *              Pfeile blaettern, M merken, J Joker. F1 bleibt
+ *              unbehandelt (FALSE), damit die Oberflaeche die
+ *              Hilfe oeffnet (1.0.1, siehe Kopf von fahrsc.goc).
  * AUFGERUFEN:  MSG_META_KBD_CHAR
  * PARAMETER:   ch  Zeichen, im oberen Byte die Zeichenklasse
  * RUECKGABE:   TRUE, wenn die Taste verbraucht ist
@@ -604,8 +606,27 @@ HandleKey(word ch)
             GoPrev();
             return quest;
         case VC_F1:
-            HelpSendHelpNotification(HT_NORMAL_HELP, "TOC", HELP_FILE);
-            return TRUE;
+            /* Hilfe NICHT selbst ausloesen (1.0.1): Bis 1.0 stand
+             * hier HelpSendHelpNotification() mit den Literalen
+             * "TOC" und HELP_FILE. Diese Routine alloziert zuerst
+             * ihren Benachrichtigungs-Block - dabei koennen
+             * bewegliche Ressourcen verschoben werden - und
+             * kopiert die Texte erst danach ueber die alten
+             * Zeiger; sie zeigen dann ins Leere. HandleKey liegt
+             * aber im beweglichen, verwerfbaren LogicCode-Segment,
+             * und F1 konnte so mit KR-09 abstuerzen, sobald eine
+             * Hilfedatei da war (bei Fahrschule 1.0 einmal
+             * gesehen, sonst blieb F1 wirkungslos; bei
+             * GeoWeihnacht 1.3 in 1.3.1 behoben). Der Frage-
+             * zeichen-Knopf ging immer, weil die Oberflaeche die
+             * Hilfe selbst oeffnet. Darum F1 als unbehandelt
+             * melden (FALSE): MSG_META_KBD_CHAR in fahrsc.goc
+             * reicht die Taste per MSG_META_FUP_KBD_CHAR an die
+             * Oberflaeche weiter, die ueber ATTR_GEN_HELP_CONTEXT
+             * "TOC" am Hauptfenster und ATTR_GEN_HELP_FILE am
+             * Programmobjekt dieselbe Hilfe oeffnet - ein Weg
+             * fuer F1 und Fragezeichen, kein Doppel-Oeffnen. */
+            return FALSE;
         }
         return FALSE;
     }

@@ -1,6 +1,6 @@
 /***********************************************************************
  *
- *  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+ *  PROJEKT:   Fahrschule 1.0.4 fuer FreeGEOS
  *  DATEI:     fahrsc.goc  -  Hauptdatei: Klassen, Oberflaeche, Nachrichten
  *
  *  Uebungsprogramm fuer die theoretische Fuehrerscheinpruefung
@@ -32,10 +32,33 @@
  * Fragen. Danach geht alles ueber das Objekt FPanel: Menues und Knoepfe
  * schicken ihm Nachrichten, Maus und Tastatur kommen ueber FContent. FPanel
  * aendert den Zustand (flogik.goh) und laesst neu zeichnen (fanzeig.goh).
+ *
+ * Version 1.0.1 (25. Dezember 2026): F1 loeste die Hilfe noch
+ * selbst aus (HandleKey in flogik.goh), wie GeoWeihnacht bis 1.3 -
+ * dort stuerzte F1 mit KR-09 ab, sobald die Hilfedatei installiert
+ * war, der Fragezeichen-Knopf oeffnete dieselbe Hilfe dagegen
+ * sauber; bei Fahrschule 1.0 war F1 einmal mit KR-09 abgestuerzt,
+ * sonst wirkungslos. Ursache: Der eigene F1-Zweig rief
+ * HelpSendHelpNotification() mit den String-Literalen "TOC" und
+ * HELP_FILE aus dem beweglichen, verwerfbaren LogicCode-Segment
+ * auf. Diese Routine alloziert zuerst ihren Benachrichtigungs-
+ * Block - dabei koennen bewegliche Ressourcen verschoben werden -
+ * und kopiert die Texte erst danach ueber die alten Zeiger; sie
+ * zeigen dann ins Leere. Darum loest Fahrschule die Hilfe jetzt
+ * gar nicht mehr selbst aus: HandleKey meldet F1 als unbehandelt,
+ * MSG_META_KBD_CHAR reicht die Taste per MSG_META_FUP_KBD_CHAR an
+ * die Oberflaeche weiter, und die oeffnet die Hilfe selbst (wie
+ * beim Fragezeichen-Knopf) ueber ATTR_GEN_HELP_FILE am Programm-
+ * objekt und ATTR_GEN_HELP_CONTEXT "TOC" am Hauptfenster. Das
+ * Programm uebergibt keine Textzeiger mehr, und es gibt nur noch
+ * eine einzige Hilfe-Ausloesung, also kein Doppel-Oeffnen.
  */
 
 @include <stdapp.goh>
-@include <Objects/helpCC.goh>
+/* helpCC.goh wird seit 1.0.1 nicht mehr gebraucht: Die Hilfe loest
+ * allein die Oberflaeche aus (siehe F1-Zweig in HandleKey,
+ * flogik.goh), das Programm ruft keine Hilfe-Routine mehr selbst
+ * auf. */
 #include <timer.h>
 #include <string.h>
 #include <input.h>
@@ -273,16 +296,21 @@
 @object GenInteractionClass FAboutDialog = {
     GI_visMoniker = "Info \237ber Fahrschule";
     GI_comp = @FAboutLine1, @FAboutLine2, @FAboutLogoGlyph,
-              @FAboutLine4, @FAboutLine5, @FAboutOK;
+              @FAboutLine4, @FAboutLine5, @FAboutLine6, @FAboutOK;
     GII_visibility = GIV_DIALOG;
     GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
     HINT_CENTER_CHILDREN_HORIZONTALLY;
 }
 @object GenGlyphClass FAboutLine1 = { GI_visMoniker = "Fahrschule"; }
-@object GenGlyphClass FAboutLine2 = { GI_visMoniker = "Version 1.0"; }
+@object GenGlyphClass FAboutLine2 = { GI_visMoniker = "Version 1.0.4"; }
 @object GenGlyphClass FAboutLogoGlyph = { GI_visMoniker = list { @FAboutLogo }; }
 @object GenGlyphClass FAboutLine4 = { GI_visMoniker = "2026 \251 by M\232llerjaner"; }
 @object GenGlyphClass FAboutLine5 = { GI_visMoniker = "Johannes M\232ller, Syhra"; }
+/* KI-Zeile (Johannes, 28. Dezember 2026): In jedem Info-Fenster steht
+ * jetzt woertlich, dass das Programm mit Hilfe von KI entstanden ist.
+ * Sie steht als letzte Textzeile vor dem OK-Knopf; Logo, die uebrigen
+ * Info-Zeilen und ESC/OK bleiben unveraendert. */
+@object GenGlyphClass FAboutLine6 = { GI_visMoniker = "Programmiert mit Hilfe von KI (Muse, ChatGPT und Claude)"; }
 /* VMO_CANCEL: auch Esc schliesst das Fenster */
 @object GenTriggerClass FAboutOK = {
     GI_visMoniker = @VMO_CANCEL, "OK";
@@ -739,6 +767,19 @@ static void    StopClock(void);
  * - Menuekuerzel, Loslassen - an die Oberklasse */
 @method FContentClass, MSG_META_KBD_CHAR
 {
+    /* F1 (1.0.1): nur beim ersten Druck an die Oberflaeche
+     * weiterreichen, die daraus ueber ATTR_GEN_HELP_FILE und
+     * ATTR_GEN_HELP_CONTEXT "TOC" die Hilfe oeffnet (siehe
+     * ausfuehrlich beim F1-Zweig in HandleKey, flogik.goh).
+     * Wiederholung und Loslassen werden geschluckt, damit die
+     * Hilfe nicht mehrfach aufgeht. Mit Alt/Strg bleibt F1 eine
+     * normale Taste fuer die Oberklasse (Menuekuerzel). */
+    if ((character >> 8) == CS_CONTROL && (byte) character == VC_F1 &&
+        !((flags >> 8) & (SS_LALT | SS_RALT | SS_LCTRL | SS_RCTRL))) {
+        if ((flags & CF_FIRST_PRESS) && !(flags & CF_RELEASE))
+            @send self::MSG_META_FUP_KBD_CHAR(character, flags, state);
+        return;
+    }
     if (!(flags & CF_RELEASE) && !(flags & CF_STATE_KEY) &&
         !((flags >> 8) & (SS_LALT | SS_RALT | SS_LCTRL | SS_RCTRL))) {
         if (HandleKey(character)) return;

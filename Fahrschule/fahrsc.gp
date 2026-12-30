@@ -1,6 +1,6 @@
 ##############################################################################
 #
-#  PROJEKT:   Fahrschule 1.0 fuer FreeGEOS
+#  PROJEKT:   Fahrschule 1.0.4 fuer FreeGEOS
 #  DATEI:     fahrsc.gp  -  Geode-Parameter fuer den GLUE-Linker
 #
 ##############################################################################
