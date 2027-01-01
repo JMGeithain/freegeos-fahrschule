@@ -90,9 +90,9 @@ pmake fahrsc.geo
 
 ## F1-Hilfe (1.0.1, 25. Dezember 2026)
 
-Aus `hilfe/HILFE-VORSCHLAG.TXT` wurde die compilierte Hilfedatei
+Aus `hilfe/fahrschule.txt` wurde die compilierte Hilfedatei
 `fertig/FAHRH.000` („Fahrschule Hilfe“, 16.440 Byte) erzeugt
-(Berkeley-Systemschrift, Umlaute korrekt). Sie gehört nach
+(mit `tools/hilfe.py`; Inhaltsverzeichnis mit blauen Pfeilen). Sie gehört nach
 `USERDATA\HELP`; nur eine Sprachfassung mit demselben Langnamen
 darf dort liegen.
 

@@ -1,0 +1,28 @@
+# TOC | Fahrschule – Hilfe
+Fahrschule hilft beim Üben für die theoretische Führerscheinprüfung der Klasse B. Die Fragen sind eigene Übungsfragen, nicht der amtliche Katalog.
+> Lernen und Fehler üben -> Lernen
+> Quiz -> Quiz
+> Prüfung -> Pruefung
+> Tasten -> Tasten
+
+# Lernen | Lernen und Fehler üben
+**Lernen:** Kreuzen Sie alle richtigen Antworten an und wählen Sie **Prüfen**. Grün ist richtig, rot haben Sie falsch angekreuzt. Darunter steht, warum.
+**Fehler üben** zeigt nur Fragen, die zuletzt falsch waren.
+
+# Quiz | Quiz
+Das Quiz hat 15 Fragen, für jede haben Sie 45 Sekunden.
+* Jede falsche Antwort kostet eine der drei grünen Lampen.
+* Der **Joker** streicht eine falsche Antwort.
+* Schnelle Antworten und Serien ab drei richtigen bringen mehr Punkte.
+
+# Pruefung | Prüfung
+Die Prüfung hat 30 Fragen in 45 Minuten. **Merken** setzt eine gelbe Ecke an die Nummer.
+Bestanden ist sie mit höchstens 10 Fehlerpunkten, aber nicht mit zwei falschen 5-Punkte-Fragen.
+Danach zeigt ein Klick auf die Nummern die Lösung.
+
+# Tasten | Tasten
+* **1 bis 4:** ankreuzen
+* **Eingabetaste:** prüfen und weiter
+* **Pfeile:** blättern
+* **M:** merken
+* **J:** Joker
